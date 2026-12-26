@@ -22,7 +22,7 @@ Open `index.html` in a browser. The CV link opens `cv.html` in a new tab. No pac
 
 ## Images
 
-The brain illustration in the introduction is AI-generated. The four selected publications use the original figures from the papers and project page. Each preview opens a larger view.
+The profile photograph is in `images/yiheng-zhong.webp`. The brain illustration in the introduction is AI-generated. The four selected publications use the original figures from the papers and project page. Each preview opens a larger view.
 
 - `segmentation.webp` — [PG-SAM](https://doi.org/10.1109/BIBM66473.2025.11356599), Figure 2.
 - `memory.webp` — [WorldMemArena](https://worldmemarena-mem.github.io/), Action–World Interaction Loop overview.

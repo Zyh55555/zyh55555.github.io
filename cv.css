@@ -27,6 +27,9 @@
 .resume-contact {justify-content: start; margin-top: .9rem}
 .resume-contact a, .resume-home, .resume-sub {color: var(--blue)}
 .resume a:hover {color: var(--blue); text-decoration: underline; text-underline-offset: .2em}
+.resume section a {text-decoration:underline;text-underline-offset:.17em;text-decoration-color:#bbcfe9;text-decoration-thickness:1px}
+.resume section p a,.resume section dd a {color:#1a4faa}
+.resume section a:hover {color:var(--blue);text-decoration-color:currentColor}
 .resume h2 {
   font-size: clamp(1.65rem,4vw,2rem);
   letter-spacing: -.032em;
