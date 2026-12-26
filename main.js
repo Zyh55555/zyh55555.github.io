@@ -119,3 +119,48 @@
   });
   updateNavigation();
 })();
+
+(() => {
+  const movie = document.querySelector('.campus video');
+  const button = document.querySelector('.campus-toggle');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let wanted = !reduce.matches && !navigator.connection?.saveData;
+  let visible = !('IntersectionObserver' in window);
+  function paint() {
+    const playing = !movie.paused;
+    button.dataset.playing = String(playing);
+    const label = (playing ? 'Pause' : 'Play') + ' campus video';
+    button.setAttribute('aria-label', label);
+    button.title = label;
+  }
+  function refresh() {
+    if (!wanted || !visible || document.hidden || location.hash === '#cv') {
+      movie.pause();
+    } else {
+      movie.muted = true;
+      movie.play().catch(paint);
+    }
+  }
+  button.addEventListener('click', () => {
+    wanted = movie.paused;
+    visible = true;
+    refresh();
+  });
+  movie.addEventListener('play', paint);
+  movie.addEventListener('pause', paint);
+  movie.addEventListener('error', () => { button.hidden = true; });
+  button.hidden = false;
+  paint();
+  if (reduce.addEventListener) reduce.addEventListener('change', () => {
+    wanted = !reduce.matches && !navigator.connection?.saveData;
+    refresh();
+  });
+  document.addEventListener('visibilitychange', refresh);
+  window.addEventListener('hashchange', refresh);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      refresh();
+    }).observe(movie);
+  } else refresh();
+})();
