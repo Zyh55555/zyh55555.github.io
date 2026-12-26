@@ -89,5 +89,33 @@
   }
   if (!revealHash()) setFilter('selected');
   window.addEventListener('hashchange',revealHash);
+  const viewer = find('#figure-viewer');
+  const canvas = find('#figure-canvas');
+  const zoom = find('#figure-zoom');
+  function setZoom(on) {
+    canvas.classList.toggle('zoomed', on);
+    zoom.textContent = on ? 'Fit' : 'Zoom in';
+    zoom.setAttribute('aria-pressed', String(on));
+    canvas.scrollLeft = 0;
+    canvas.scrollTop = 0;
+  }
+  for (const cover of all('.cover')) {
+    cover.addEventListener('click', () => {
+      const image = cover.querySelector('img').cloneNode();
+      image.loading = 'eager';
+      find('#figure-title').textContent = cover.dataset.caption;
+      canvas.replaceChildren(image);
+      setZoom(false);
+      viewer.showModal();
+    });
+  }
+  zoom.addEventListener('click', () => setZoom(!canvas.classList.contains('zoomed')));
+  canvas.addEventListener('click', ev => {
+    if (ev.target.tagName === 'IMG') zoom.click();
+  });
+  find('#figure-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', ev => {
+    if (ev.target === viewer) viewer.close();
+  });
   updateNavigation();
 })();

@@ -19,4 +19,12 @@ Open `index.html` in a browser. The CV link opens `cv.html` in a new tab. No pac
 - For a new paper, copy a similar article and give it a unique ID. Match its detail button’s aria-controls attribute to the detail panel ID. Use the class `paper published` for accepted or published work and `paper review` for submissions. Set `data-selected` to `1` for featured work and `0` otherwise.
 - Update the two filter counts and the View all button when adding a paper or changing its status. Keep the CV in sync by editing `cv.html`. The CV uses `cv.css` and the shared stylesheet and has no PDF dependency.
 - The layout lives in `style.css`. The filters, navigation and detail buttons use `main.js`.
-- The illustrations are AI-generated editorial artwork. They do not contain patient data or portray experimental findings.
+
+## Images
+
+The brain illustration in the introduction is AI-generated. The four selected publications use the original figures from the papers and project page. Each preview opens a larger view.
+
+- `segmentation.webp` — [PG-SAM](https://doi.org/10.1109/BIBM66473.2025.11356599), Figure 2.
+- `memory.webp` — [WorldMemArena](https://worldmemarena-mem.github.io/), Action–World Interaction Loop overview.
+- `stability.webp` — [SAIF](https://arxiv.org/abs/2603.13533), Figure 2.
+- `contrastive.webp` — [Neighbor Does Matter](https://doi.org/10.1609/aaai.v39i7.32776), Figure 2.

@@ -7,8 +7,8 @@
   <title>Yiheng Zhong | Biomedical Machine Learning at Yale</title>
   <meta name="description" content="Yiheng Zhong is a Health Informatics master’s student at Yale University. Explore his work in medical image segmentation, multimodal representation learning, and AI evaluation.">
   <link rel="icon" href="images/yz.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="main.js"></script>
+  <link rel="stylesheet" href="style.css?v=figures">
+  <script defer src="main.js?v=figures"></script>
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
@@ -57,8 +57,7 @@
       <div id="papers">
 
         <!-- pg-sam -->
-        <article id="pg-sam" class="paper published" data-selected="1">
-            <img class="cover" alt="" title="Conceptual illustration" loading="lazy" width="720" height="480" src="images/segmentation.webp">
+        <article id="pg-sam" class="paper published" data-selected="1"><button type="button" class="cover" data-caption="PG-SAM · Figure 2" aria-haspopup="dialog" aria-label="Enlarge PG-SAM · Figure 2" title="Enlarge PG-SAM · Figure 2"><img alt="PG-SAM aligns text and image features, fuses them at multiple scales and iteratively refines a segmentation mask." width="2592" height="788" loading="lazy" src="images/segmentation.webp?v=figures"></button>
             <div class="entry">
             <div class="meta"><span class="venue">IEEE BIBM 2025</span><span><span class="status">Published · </span>Regular paper</span></div>
             <h3><a target="_blank" rel="noopener" href="https://doi.org/10.1109/BIBM66473.2025.11356599">PG-SAM: A Fine-Grained Prior-Guided SAM Framework for Prompt-Free Medical Image Segmentation</a></h3>
@@ -70,8 +69,7 @@
 
 
         <!-- worldmemarena -->
-        <article id="worldmemarena" class="paper published" data-selected="1">
-            <img class="cover" alt="" title="Conceptual illustration" loading="lazy" width="720" height="480" src="images/memory.webp">
+        <article id="worldmemarena" class="paper published" data-selected="1"><button type="button" class="cover" data-caption="WorldMemArena · Action–World Interaction Loop" aria-haspopup="dialog" aria-label="Enlarge WorldMemArena · Action–World Interaction Loop" title="Enlarge WorldMemArena · Action–World Interaction Loop"><img alt="The WorldMemArena cycle of observation, memory updates, retrieval and action, alongside example tasks and results." width="4554" height="2509" loading="lazy" src="images/memory.webp?v=figures"></button>
             <div class="entry">
             <div class="meta"><span class="venue">NeurIPS 2026</span><span><span class="status">Accepted · </span>Evaluations and Datasets · Poster</span></div>
             <h3><a target="_blank" rel="noopener" href="https://openreview.net/forum?id=o06F424mDf">WorldMemArena: Evaluating Multimodal Agent Memory Through Action–World Interaction</a></h3>
@@ -83,8 +81,7 @@
 
 
         <!-- saif -->
-        <article id="saif" class="paper published" data-selected="1">
-            <img class="cover" alt="" title="Conceptual illustration" loading="lazy" width="720" height="480" src="images/stability.webp">
+        <article id="saif" class="paper published" data-selected="1"><button type="button" class="cover" data-caption="SAIF · Figure 2" aria-haspopup="dialog" aria-label="Enlarge SAIF · Figure 2" title="Enlarge SAIF · Figure 2"><img alt="SAIF tests nearby prompts and thresholds, estimates stability risk and combines predictions using reliability weights." width="2604" height="1706" loading="lazy" src="images/stability.webp?v=figures"></button>
             <div class="entry">
             <div class="meta"><span class="venue">IEEE BIBM 2026</span><span><span class="status">Accepted · </span>Short paper</span></div>
             <h3><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2603.13533">SAIF: A Stability-Aware Inference Framework for Medical Image Segmentation with Segment Anything Model</a></h3>
@@ -96,8 +93,7 @@
 
 
         <!-- neighbor -->
-        <article id="neighbor" class="paper published" data-selected="1">
-            <img class="cover" alt="" title="Conceptual illustration" loading="lazy" width="720" height="480" src="images/contrastive.webp">
+        <article id="neighbor" class="paper published" data-selected="1"><button type="button" class="cover" data-caption="Neighbor Does Matter · Figure 2" aria-haspopup="dialog" aria-label="Enlarge Neighbor Does Matter · Figure 2" title="Enlarge Neighbor Does Matter · Figure 2"><img alt="The semi-supervised segmentation framework connects feature density estimation to soft density-guided contrastive learning." width="2420" height="1025" loading="lazy" src="images/contrastive.webp?v=figures"></button>
             <div class="entry">
             <div class="meta"><span class="venue">AAAI 2025</span><span><span class="status">Published · </span>Conference paper</span></div>
             <h3><a target="_blank" rel="noopener" href="https://doi.org/10.1609/aaai.v39i7.32776">Neighbor Does Matter: Density-Aware Contrastive Learning for Medical Semi-Supervised Segmentation</a></h3>
@@ -285,5 +281,13 @@
     <span>© 2026 Yiheng Zhong</span>
     <a href="#about">Back to top</a>
   </div></footer>
+  <dialog id="figure-viewer" aria-labelledby="figure-title">
+    <div class="figure-tools">
+      <strong id="figure-title"></strong>
+      <button id="figure-zoom" type="button" aria-pressed="false">Zoom in</button>
+      <button id="figure-close" type="button" aria-label="Close figure" autofocus>×</button>
+    </div>
+    <div id="figure-canvas" tabindex="0" role="region" aria-label="Paper figure"></div>
+  </dialog>
 </body>
 </html>
