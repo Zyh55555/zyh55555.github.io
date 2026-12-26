@@ -376,31 +376,62 @@ h2{letter-spacing:-.046em}
  .intro p{max-width:none}
 }
 
-/* A Tudor arch with carved tracery, sized relative to the video. */
-.stonework{display:none}
 .school-logo .yale{width:5.2rem;filter:url(#walnut-line)}
 .school-logo .xjtlu{width:4.35rem;mix-blend-mode:normal;filter:url(#walnut-solid)}
-@media screen and (min-width:741px){
-  .hero{padding-block:clamp(2.75rem,3.45vw,3.6rem) clamp(2.3rem,3.15vw,3.25rem);grid-template-columns:54.5% 45.5%}
-  .hero::before{content:"";position:absolute;inset:0 calc(50% - 50vw);pointer-events:none;z-index:-1;
-    background:linear-gradient(to top,var(--paper),transparent 26%),radial-gradient(ellipse 47% 88% at 80% 44%,#f2d6b7ad,transparent 93%),linear-gradient(177deg,#fbf5ea,transparent 69%)}
-  .campus{position:relative;width:91%;aspect-ratio:480/558;justify-self:center;transform:translateX(2%);isolation:isolate}
-  .campus-film{position:absolute;inset:0;overflow:hidden;clip-path:url(#cloister-clip);-webkit-clip-path:url(#cloister-clip);background:var(--faint)}
-  .campus video{width:99%;left:-6%;object-position:100% 44%}
-  .stonework{display:block;position:absolute;width:100%;height:100%;inset:0;pointer-events:none;overflow:visible;filter:drop-shadow(0 3px 3px #542e111c)}
-  .campus-toggle{right:11%;bottom:9%;width:clamp(2.25rem,3.1vw,2.55rem);height:clamp(2.25rem,3.1vw,2.55rem)}
-}
-@media screen and (min-width:741px) and (max-width:1100px){
-  .campus{width:96%}
-}
-@media screen and (min-width:741px) and (max-width:840px){
- .hero{grid-template-columns:55.5% 44.5%}
- .campus{width:100%;transform:translateX(1%)}
- .campus-toggle{right:12%;bottom:10%}
-}
 @media(max-width:740px){
  .school-logo .yale{width:3.75rem}
  .school-logo .xjtlu{width:3.15rem}
  .education .school-logo{height:3.85rem;justify-content:flex-end;padding-right:.25rem}
  .timeline.education article{grid-template-columns:1fr 4.2rem}
+}
+
+/* Old Campus postcard */
+.campus{margin-block:0}
+.print-mark{
+  position:absolute;
+  font:italic clamp(.8rem,1.14vw,1.05rem)/1.2 Georgia,serif;
+  color:#593f2c;
+  pointer-events:none
+}
+.print-mark small{
+  font:500 clamp(.52rem,.72vw,.66rem) var(--sans);
+  letter-spacing:.16em;text-transform:uppercase
+}
+@media screen and (min-width:741px){
+  .hero{
+    padding-block:clamp(3.2rem,4.2vw,4.1rem);
+    grid-template-columns:54.5% 45.5%;
+    min-height:clamp(31rem,44vw,40.5rem)
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0 calc(50% - 50vw);pointer-events:none;z-index:-1;
+    background:linear-gradient(to top,var(--paper),transparent 27%),
+      radial-gradient(ellipse 47% 88% at 80% 44%,#f4dec69c,transparent 93%),
+      linear-gradient(177deg,#fbf5ea,transparent 69%)
+  }
+  .campus{
+    position:relative;margin-inline:0;width:89%;aspect-ratio:.99;justify-self:center;
+    transform:translateX(3%);isolation:isolate;
+    background:#fffdf7;border:1px solid #e6dcd0;
+    box-shadow:0 16px 38px -13px #5f341724,0 2px 5px #532f1512
+  }
+  .campus-film{position:absolute;inset:3.2% 3.2% 11.5%;overflow:hidden}
+  .campus video{width:105%;left:-5%;object-position:100% 48%}
+  .campus-toggle{
+    right:6.4%;bottom:14.7%;
+    width:clamp(2.15rem,3vw,2.55rem);height:clamp(2.15rem,3vw,2.55rem)
+  }
+  .print-mark{display:flex;align-items:center;justify-content:space-between;inset:auto 3.4% 0;height:11.5%}
+}
+@media screen and (min-width:741px) and (max-width:1080px){
+  .campus{aspect-ratio:.83;width:91%}
+}
+@media screen and (max-width:740px){
+  .print-mark{
+    top:1.3rem;left:5.5%;padding:.42rem .75rem;
+    background:rgba(255,253,247,.91);
+    color:#442f20;font-size:.925rem;
+    box-shadow:0 1px 4px #35241317
+  }
+  .print-mark small{display:none}
 }

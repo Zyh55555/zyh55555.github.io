@@ -22,7 +22,7 @@ Open `index.html` in a browser. The CV link opens `cv.html` in a new tab. No pac
 
 ## Images
 
-The profile photograph is in `images/yiheng-zhong.webp`. The homepage uses a silent, stabilized three-second excerpt of autumn on campus. Its SVG tracery and video clip path are in `index.html`. The static poster is displayed for visitors who prefer reduced motion. The four selected publications use the original figures from the papers and project page. Each preview opens a larger view.
+The profile photograph is in `images/yiheng-zhong.webp`. The homepage uses a silent, stabilized three-second video of Yale Old Campus in autumn. Edit the postcard caption in `index.html` and the desktop frame and mobile placement in `style.css`. The static poster is displayed for visitors who prefer reduced motion. The four selected publications use the original figures from the papers and project page. Each preview opens a larger view.
 
 - `segmentation.webp` — [PG-SAM](https://doi.org/10.1109/BIBM66473.2025.11356599), Figure 2.
 - `memory.webp` — [WorldMemArena](https://worldmemarena-mem.github.io/), Action–World Interaction Loop overview.
@@ -31,7 +31,7 @@ The profile photograph is in `images/yiheng-zhong.webp`. The homepage uses a sil
 
 ## Education
 
-The Yale and XJTLU shields are decorative illustrations beside the corresponding degree entries. The stylesheet applies a warm monochrome treatment. This personal page has no institutional endorsement.
+The Yale and XJTLU shields are decorative illustrations beside the corresponding degree entries. The Yale shield appears in brown and the XJTLU shield in black. This personal page has no institutional endorsement.
 
 - [Yale shield and motto](https://freebiesupply.com/logos/yale-bulldogs-logo-2/)
 - [XJTLU shield](https://vismatrix.cn/mall/index/goodsinfo.html?id=451)
