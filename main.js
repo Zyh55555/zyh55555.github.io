@@ -63,7 +63,10 @@
       navigator.doNotTrack!=='1' && !navigator.globalPrivacyControl) {
     const img=visitors.querySelector('img');
     img.addEventListener('error',()=>{visitors.hidden=true;});
-    img.addEventListener('load',()=>{visitors.hidden=false;});
+    img.addEventListener('load',()=>{
+      visitors.hidden=false;
+      if (location.hash==='#visitors') visitors.scrollIntoView({block:'start',behavior:'instant'});
+    });
     img.src=img.dataset.map;
   }
 })();
@@ -75,6 +78,8 @@
   const menu = find('#menu');
   if (!menu) return;
   const nav = find('nav');
+  window.addEventListener('pageshow',()=>toggleMenu(false));
+  matchMedia('(max-width:740px)').addEventListener?.('change',()=>toggleMenu(false));
   function toggleMenu(open) {
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
@@ -84,6 +89,7 @@
     const open = !nav.classList.contains('open');
     toggleMenu(open);
     if (open) find('nav a').focus({preventScroll:true});
+  
   });
   document.addEventListener('click', ev => {
     if (!menu.contains(ev.target)) toggleMenu(false);
@@ -97,80 +103,71 @@
   document.addEventListener('focusin', ev => {
     if (!ev.target.closest('header')) toggleMenu(false);
   });
-  const navLinks = all('nav a');
-  const sections = navLinks.map(a=>find(a.hash));
-  let active = -1;
-  function updateNavigation() {
-    const threshold = find('header').offsetHeight + 65;
-    let current = 0;
-    sections.forEach((el,i) => { if(el.getBoundingClientRect().top < threshold) current = i; });
-    if (Math.ceil(window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 3) current = sections.length - 1;
-    if (current === active) return;
-    active = current;
-    navLinks.forEach((a,i) => i===active ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
-  }
-  let scrolled=false;
-  function queueNavigation() {
-    if (!scrolled) {
-      scrolled=true;
-      requestAnimationFrame(()=>{updateNavigation();scrolled=false;});
-    }
-  }
-  window.addEventListener('scroll',queueNavigation,{passive:true});
-  window.addEventListener('resize',queueNavigation);
-  const filters = all('[data-filter]');
-  const articles = all('.paper');
-  const showAll = find('.show-all');
-  const counts = {selected:'selected papers',all:'papers',published:'published and accepted papers',review:'manuscripts'};
-  const setFilter = mode => {
-    if (!counts[mode]) mode='selected';
-    filters.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===mode)));
-    find('#papers').dataset.mode = mode;
-    let count = 0;
-    for (const el of articles) {
-      el.hidden = !(mode === 'all' || (mode === 'selected' ? el.dataset.selected==='1' : el.classList.contains(mode)));
-      if (!el.hidden) count++;
-    }
-    showAll.hidden=mode!=='selected';
-    find('#result-count').textContent = count+' '+counts[mode];
-    queueNavigation();
-  };
+  // Details work on both the home page and the complete publication list.
   for (const button of all('.info')) {
     const details = document.getElementById(button.getAttribute('aria-controls'));
-    details.hidden=true;
-    button.hidden=false;
-    button.addEventListener('click',()=>{
-      details.hidden=!details.hidden;
-      button.setAttribute('aria-expanded',String(!details.hidden));
-    });
+    button.hidden = false;
+    function expand(open) {
+      details.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+    }
+    expand(location.hash === '#' + details.id);
+    button.addEventListener('click', () => expand(details.hidden));
   }
-  find('.filters').hidden=false;
-  for (const b of filters) {
-    const mode = b.dataset.filter;
-    if (mode !== 'selected') b.querySelector('span').textContent = articles.filter(el => mode === 'all' || el.classList.contains(mode)).length;
-    b.addEventListener('click',()=>setFilter(mode));
+
+  const papers = find('#papers');
+  if (papers) {
+    const filters = all('[data-filter]');
+    const articles = all('#papers .paper');
+    const labels = {selected:'selected papers', all:'papers', published:'published and accepted papers', review:'manuscripts'};
+    const matches = (article,mode) => mode==='all' || (mode==='selected' ?
+      article.dataset.selected==='1' : article.classList.contains(mode));
+    const targetPaper = () => document.getElementById(location.hash.slice(1))?.closest('.paper');
+    function setFilter(mode) {
+      if (!filters.some(button=>button.dataset.filter===mode)) mode='all';
+      filters.forEach(button=>button.setAttribute('aria-pressed', String(button.dataset.filter===mode)));
+      papers.dataset.mode = mode;
+      let count = 0;
+      for (const article of articles) {
+        article.hidden = !matches(article,mode);
+        if (!article.hidden) count++;
+      }
+      find('#published').hidden = mode!=='all';
+      find('#manuscripts').hidden = mode!=='all';
+      find('#result-count').textContent = count+' '+labels[mode];
+    }
+    function readURL() {
+      const paper = targetPaper();
+      let mode = new URL(location.href).searchParams.get('filter') || 'all';
+      if ((paper && !matches(paper, mode)) || ['#published','#manuscripts'].includes(location.hash)) mode='all';
+      setFilter(mode);
+      if (paper && location.hash.endsWith('-details')) {
+        const button = paper.querySelector('.info');
+        if (button?.getAttribute('aria-expanded')==='false') button.click();
+      }
+      if (paper) paper.scrollIntoView({block:'start',behavior:'instant'});
+    }
+    for (const b of filters) {
+      const mode = b.dataset.filter;
+      const number = b.querySelector('span');
+      if (number) number.textContent=articles.filter(el=>matches(el, mode)).length;
+      b.addEventListener('click', () => {
+        const url = new URL(location.href);
+        url.hash='';
+        if (mode==='all') url.searchParams.delete('filter');
+        else url.searchParams.set('filter',mode);
+        setFilter(mode);
+        if (location.protocol!=='file:' && url.href!==location.href) history.pushState(null,'',url);
+      });
+    }
+    find('.filters').hidden=false;
+    readURL();
+    window.addEventListener('hashchange',readURL);
+    window.addEventListener('popstate',readURL);
   }
-  find('#show-all').firstChild.textContent = 'View all '+articles.length+' papers ';
-  find('#show-all').addEventListener('click',()=>{
-    setFilter('all');
-    find('[data-filter="all"]').focus({preventScroll:true});
-    find('#publications').scrollIntoView({block:'start'});
-  });
-  function revealHash() {
-    const paper = articles.find(el => el.id===location.hash.slice(1));
-    if(!paper) return false;
-    if(paper.hidden || !find('#papers').dataset.mode) setFilter(paper.classList.contains('review') ? 'review' : (paper.dataset.selected==='1' ? 'selected':'published'));
-    paper.scrollIntoView({block:'start'});
-    return true;
-  }
-  if (!revealHash()) setFilter('selected');
-  window.addEventListener('hashchange',revealHash);
-  for (const a of all('#news a[href^="#"]')) a.addEventListener('click', () => {
-    const paper=find(a.hash);
-    if (paper && paper.hidden) setFilter(paper.dataset.selected==='1'?'selected':'published');
-    if (a.hash===location.hash) revealHash();
-  });
+
   const viewer = find('#figure-viewer');
+  if (!viewer) return;
   const canvas = find('#figure-canvas');
   const zoom = find('#figure-zoom');
   function setZoom(on) {
@@ -198,7 +195,6 @@
   viewer.addEventListener('click', ev => {
     if (ev.target === viewer) viewer.close();
   });
-  updateNavigation();
 })();
 
 (() => {

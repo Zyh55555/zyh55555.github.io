@@ -29,12 +29,77 @@
         document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
+  <script>
+    // Keep links to sections of the former single page working, including bookmarks.
+    (() => {
+      const pages = {
+        "publications": [
+          "publications",
+          "papers",
+          "papers-title",
+          "pg-sam",
+          "worldmemarena",
+          "saif",
+          "neighbor",
+          "sam-dce",
+          "shta",
+          "dpft",
+          "ct",
+          "pet",
+          "verification",
+          "hpr-sam",
+          "vcdp",
+          "scdl",
+          "pg-sam-details",
+          "worldmemarena-details",
+          "saif-details",
+          "neighbor-details",
+          "shta-details",
+          "ct-details",
+          "hpr-sam-details",
+          "vcdp-details",
+          "scdl-details"
+        ],
+        "experience": [
+          "experience",
+          "exp-title",
+          "suzhou"
+        ],
+        "honors": [
+          "honors",
+          "honors-title"
+        ],
+        "beyond": [
+          "beyond",
+          "beyond-title",
+          "music",
+          "clumsy",
+          "celn",
+          "d3022",
+          "office-title"
+        ],
+        "cv": [
+          "cv"
+        ]
+      };
+      function followBookmark() {
+        const id=location.hash.slice(1);
+        for (const [page, ids] of Object.entries(pages)) {
+          if (!ids.includes(id)) continue;
+          location.replace(page+'.html'+location.search+(id === page ? '' : '#'+id));
+          break;
+        }
+      }
+      followBookmark();
+      window.addEventListener('hashchange',followBookmark);
+    })();
+  </script>
   <link rel="icon" href="images/yz.svg?v=cloister" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=d3022-1">
-  <script defer src="main.js?v=d3022-1"></script>
+  <link rel="stylesheet" href="style.css?v=folio-1">
+  <script defer src="main.js?v=folio-1"></script>
 </head>
-<body>
-  <a class="skip" href="#about">Skip to content</a>
+<body id="top" data-page="index">
+  <a class="skip" href="#content">Skip to content</a>
   <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0"><defs>
       <filter x="0%" y="0%" width="100%" height="100%" id="walnut-line" color-interpolation-filters="sRGB">
         <feColorMatrix type="matrix" values="0 0 0 0 .32  0 0 0 0 .165  0 0 0 0 .085  -1.55 0 0 1.52 0"/>
@@ -54,16 +119,15 @@
       <filter id="walnut-solid" color-interpolation-filters="sRGB">
         <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
       </filter><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2.75H6A1.75 1.75 0 0 0 4.25 4.5v15A1.75 1.75 0 0 0 6 21.25h12a1.75 1.75 0 0 0 1.75-1.75v-11L14 2.75Z"/><path d="M14 3v6h5M8 13h8M8 17h6"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.25" y="4.5" width="19.5" height="15" rx="2.5"/><path d="m3.5 6 8.5 7L20.5 6"/></symbol><symbol id="i-scholar" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1 0 9.4l5 4a7.5 7.5 0 0 1 14 0l5-4L12 1Z"/><circle stroke="none" fill="currentColor" cx="12" cy="16" r="6.1"/></symbol><symbol id="i-orcid" viewBox="0 0 24 24"><circle stroke="none" fill="currentColor" cx="12" cy="12" r="11.5"/><g stroke="white" stroke-linecap="butt" stroke-width="1.6"><path d="M7.6 9.2V18M11 7h2.5c6.6 0 6.6 10 0 10H11Z"/><circle cx="7.6" cy="6.85" r=".35" fill="white"/></g></symbol><symbol id="i-code" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.57.11.78-.25.78-.55v-2.15c-3.19.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.09 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.74 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04a4.47 4.47 0 0 1 1.18 3.08c0 4.42-2.7 5.39-5.25 5.68.41.36.78 1.05.78 2.13v3.18c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol><symbol id="i-arxiv" viewBox="0 0 24 24"><path d="M4 3.5 19.8 20M19 5.1 5 20.5M7 1.5 21 16"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-7-2-10-1.5v15.6c4-1 7-.5 10 1 3-1.5 6-2 10-1V3.5C19 3 15 3 12 5Zm0 0v15"/></symbol></defs></svg>
-  <header id="top">
+  <header>
     <div class="container header-inner">
-      <a class="wordmark" href="#about" aria-label="Yiheng Zhong home">YZ<span>.</span></a>
+      <a class="wordmark" href="index.html" aria-label="Yiheng Zhong home">YZ<span>.</span></a>
       <nav aria-label="Main" id="navigation">
-        <a href="#about" aria-current="location">About</a>
-        <a href="#news">News</a>
-        <a href="#publications">Publications</a>
-        <a href="#experience">Experience</a>
-        <a href="#honors">Honors &amp; Service</a>
-        <a href="#beyond">Beyond Research</a>
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="publications.html">Publications</a>
+        <a href="experience.html">Experience</a>
+        <a href="honors.html">Honors &amp; Service</a>
+        <a href="beyond.html">Beyond Research</a>
       </nav>
       <a class="cv" href="cv.html" target="_blank" rel="noopener" aria-label="Open curriculum vitae in a new tab"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg> CV</a>
       <button type="button" class="theme" aria-label="Switch to dark mode" hidden>
@@ -72,7 +136,7 @@
       <button id="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><svg class="icon i-menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon i-close" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
   </header>
-  <main class="container">
+  <main class="container" id="content" tabindex="-1">
     <section id="about" class="hero" aria-labelledby="name">
       <div class="intro">
         <div class="identity">
@@ -103,43 +167,35 @@
       <h2 id="news-title">Recent News</h2>
       <ul class="dispatches">
         <li><time datetime="2026-11">Nov 2026</time><span>I received the <a href="https://www3.cs.stonybrook.edu/~bibm2026/Studenttravelawards.html" target="_blank" rel="noopener">IEEE BIBM Student Travel Award</a>.</span></li>
-        <li><time datetime="2026-10">Oct 2026</time><span>SPIE Medical Imaging 2027 accepted our paper on <a href="#sam-dce">SAM-DCE</a>.</span></li>
-        <li><time datetime="2026-10">Oct 2026</time><span>We submitted the final versions of <a href="#saif">SAIF</a> and <a href="#shta">SHTA</a>, both accepted as short papers at IEEE BIBM 2026.</span></li>
-        <li><time datetime="2026-09">Sep 2026</time><span>NeurIPS 2026 accepted <a href="#worldmemarena">WorldMemArena</a> in the Evaluations and Datasets track.</span></li>
+        <li><time datetime="2026-10">Oct 2026</time><span>SPIE Medical Imaging 2027 accepted our paper on <a href="publications.html#sam-dce">SAM-DCE</a>.</span></li>
+        <li><time datetime="2026-10">Oct 2026</time><span>We submitted the final versions of <a href="publications.html#saif">SAIF</a> and <a href="publications.html#shta">SHTA</a>, both accepted as short papers at IEEE BIBM 2026.</span></li>
+        <li><time datetime="2026-09">Sep 2026</time><span>NeurIPS 2026 accepted <a href="publications.html#worldmemarena">WorldMemArena</a> in the Evaluations and Datasets track.</span></li>
         <li><time datetime="2026-09">Sep 2026</time><span>I started my master’s in <a href="https://ysph.yale.edu/school-of-public-health/graduate-programs/master-of-science-in-public-health-msph/health-informatics/" target="_blank" rel="noopener">Health Informatics</a> at Yale University.</span></li>
       </ul>
       <details class="prior">
         <summary><span>Earlier news</span><span>Show less</span><svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></summary>
         <ul class="dispatches">
           <li><time datetime="2026-07">Jul 2026</time><span>I graduated with First Class Honours from Xi’an Jiaotong-Liverpool University and the University of Liverpool.</span></li>
-          <li><time datetime="2025">2025</time><span>My first-author paper <a href="#pg-sam">PG-SAM</a> appeared at IEEE BIBM.</span></li>
+          <li><time datetime="2025">2025</time><span>My first-author paper <a href="publications.html#pg-sam">PG-SAM</a> appeared at IEEE BIBM.</span></li>
           <li><time datetime="2024">2024</time><span>I joined the <a href="https://cosas.grand-challenge.org/organizers/" target="_blank" rel="noopener">MICCAI COSAS Challenge</a> as a student contributor.</span></li>
         </ul>
       </details>
     </section>
-    <section id="publications" aria-labelledby="papers-title" class="section">
+    <section id="selected" aria-labelledby="selected-title" class="section">
       <div class="section-head">
-        <h2 id="papers-title">Publications</h2>
-        <div class="filters" role="group" aria-label="Filter publications" hidden>
-          <button type="button" data-filter="selected" aria-pressed="true">Selected</button>
-          <button type="button" data-filter="published" aria-pressed="false">Published &amp; Accepted <span>8</span></button>
-          <button type="button" data-filter="review" aria-pressed="false">Manuscripts <span>5</span></button>
-          <button type="button" data-filter="all" aria-pressed="false">All <span>13</span></button>
-        </div>
+        <h2 id="selected-title">Selected Publications</h2>
       </div>
-      <span class="sr" id="result-count" role="status"></span>
-      <div id="papers">
-
+      <div id="featured-papers">
         <!-- pg-sam -->
-        <article id="pg-sam" class="paper published" data-selected="1"><button type="button" class="cover" data-caption="PG-SAM · Figure 2" aria-haspopup="dialog" aria-label="Enlarge PG-SAM · Figure 2" title="Enlarge PG-SAM · Figure 2"><img alt="PG-SAM aligns text and image features, fuses them at multiple scales and iteratively refines a segmentation mask." width="2592" height="788" loading="lazy" src="images/segmentation.webp?v=figures"></button>
+        <article id="featured-pg-sam" class="paper published" data-selected="1"><button type="button" class="cover" data-caption="PG-SAM · Figure 2" aria-haspopup="dialog" aria-label="Enlarge PG-SAM · Figure 2" title="Enlarge PG-SAM · Figure 2"><img alt="PG-SAM aligns text and image features, fuses them at multiple scales and iteratively refines a segmentation mask." width="2592" height="788" loading="lazy" src="images/segmentation.webp?v=figures"></button>
             <div class="entry">
             <div class="meta"><span class="venue">IEEE BIBM 2025</span><span><span class="status">Published · </span>Regular paper</span></div>
             <h3><a target="_blank" rel="noopener" href="https://doi.org/10.1109/BIBM66473.2025.11356599">PG-SAM: A Fine-Grained Prior-Guided SAM Framework for Prompt-Free Medical Image Segmentation</a></h3>
             <p class="authors"><strong>Yiheng Zhong</strong>, Zihong Luo, Chengzhi Liu, Feilong Tang, et al.</p>
             <p class="takeaway">We use anatomical descriptions to segment organs without manual prompts, reaching 84.79% mean Dice on the Synapse CT benchmark.</p>
             <div class="actions"><a href="https://doi.org/10.1109/BIBM66473.2025.11356599" target="_blank" rel="noopener" aria-label="Paper for pg-sam"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>Paper</a><a href="https://arxiv.org/abs/2503.18227" target="_blank" rel="noopener" aria-label="arXiv for pg-sam"><svg class="icon i-arxiv" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a><a href="https://github.com/logan-0623/PG-SAM" target="_blank" rel="noopener" aria-label="Code for pg-sam"><svg class="icon i-code" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
-            <button type="button" class="cite" aria-label="Copy BibTeX for pg-sam (paper)" title="Copy BibTeX for this paper" hidden><span aria-hidden="true">{ }</span> BibTeX</button><button type="button" class="info" aria-controls="pg-sam-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
-            <div class="description" id="pg-sam-details"><p>How can a model outline organs without a person drawing a box around each one? I used detailed anatomical descriptions to guide the Segment Anything Model (SAM), built a decoder that combines features at multiple scales, and designed a step that refines the masks. PG-SAM reached 84.79% mean Dice on the Synapse multi-organ CT benchmark.</p><p class="byline"><b>Authors</b> <strong>Yiheng Zhong</strong>, Zihong Luo, Chengzhi Liu, Feilong Tang, Yingzhen Hu, Zelin Peng, Ming Hu, Jionglong Su, Zongyuan Ge, Imran Razzak</p></div></div>
+            <button type="button" class="cite" aria-label="Copy BibTeX for pg-sam (paper)" title="Copy BibTeX for this paper" hidden><span aria-hidden="true">{ }</span> BibTeX</button><button type="button" class="info" aria-controls="featured-pg-sam-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+            <div class="description" id="featured-pg-sam-details"><p>How can a model outline organs without a person drawing a box around each one? I used detailed anatomical descriptions to guide the Segment Anything Model (SAM), built a decoder that combines features at multiple scales, and designed a step that refines the masks. PG-SAM reached 84.79% mean Dice on the Synapse multi-organ CT benchmark.</p><p class="byline"><b>Authors</b> <strong>Yiheng Zhong</strong>, Zihong Luo, Chengzhi Liu, Feilong Tang, Yingzhen Hu, Zelin Peng, Ming Hu, Jionglong Su, Zongyuan Ge, Imran Razzak</p></div></div>
         
             <template class="bib-entry">@inproceedings{zhong2025pgsam,
   title = {{PG-SAM: A Fine-Grained Prior-Guided SAM Framework for Prompt-Free Medical Image Segmentation}},
@@ -150,18 +206,16 @@
   url = {https://doi.org/10.1109/BIBM66473.2025.11356599}
 }</template>
         </article>
-
-
         <!-- worldmemarena -->
-        <article id="worldmemarena" class="paper published" data-selected="1"><button type="button" class="cover" data-caption="WorldMemArena · Action–World Interaction Loop" aria-haspopup="dialog" aria-label="Enlarge WorldMemArena · Action–World Interaction Loop" title="Enlarge WorldMemArena · Action–World Interaction Loop"><img alt="The WorldMemArena cycle of observation, memory updates, retrieval and action, alongside example tasks and results." width="4554" height="2509" loading="lazy" src="images/memory.webp?v=figures"></button>
+        <article id="featured-worldmemarena" class="paper published" data-selected="1"><button type="button" class="cover" data-caption="WorldMemArena · Action–World Interaction Loop" aria-haspopup="dialog" aria-label="Enlarge WorldMemArena · Action–World Interaction Loop" title="Enlarge WorldMemArena · Action–World Interaction Loop"><img alt="The WorldMemArena cycle of observation, memory updates, retrieval and action, alongside example tasks and results." width="4554" height="2509" loading="lazy" src="images/memory.webp?v=figures"></button>
             <div class="entry">
             <div class="meta"><span class="venue">NeurIPS 2026</span><span><span class="status">Accepted · </span>Evaluations and Datasets · Poster</span></div>
             <h3><a target="_blank" rel="noopener" href="https://openreview.net/forum?id=o06F424mDf">WorldMemArena: Evaluating Multimodal Agent Memory Through Action–World Interaction</a></h3>
             <p class="authors">Chengzhi Liu, Yuzhe Yang, Sophia Xiao Pu, …, <strong>Yiheng Zhong</strong>, et al.</p>
             <p class="takeaway">We test whether multimodal agents remember how their own actions changed a virtual world.</p>
             <div class="actions"><a href="https://openreview.net/forum?id=o06F424mDf" target="_blank" rel="noopener" aria-label="Paper for worldmemarena"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>Paper</a><a href="https://neurips.cc/virtual/2026/poster/139051" target="_blank" rel="noopener" aria-label="Poster for worldmemarena"><svg class="icon i-globe" aria-hidden="true"><use href="#i-globe"/></svg>Poster</a><a href="https://worldmemarena-mem.github.io/" target="_blank" rel="noopener" aria-label="Project for worldmemarena"><svg class="icon i-globe" aria-hidden="true"><use href="#i-globe"/></svg>Project</a><a href="https://github.com/UCSB-AI/WorldMemArena" target="_blank" rel="noopener" aria-label="Code for worldmemarena"><svg class="icon i-code" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
-            <button type="button" class="cite" aria-label="Copy BibTeX for worldmemarena (paper)" title="Copy BibTeX for this paper" hidden><span aria-hidden="true">{ }</span> BibTeX</button><button type="button" class="info" aria-controls="worldmemarena-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
-            <div class="description" id="worldmemarena-details"><p>Can an agent remember what changed as it interacts with the world? I reviewed benchmark questions for clues that could give away the answer without testing memory. I also designed figures to explain how we evaluate an agent’s use of past observations.</p><p class="byline"><b>Authors</b> Chengzhi Liu, Yuzhe Yang, Sophia Xiao Pu, Yepeng Liu, Lin Long, Yichen Guo, Nuo Chen, Zhaotian Weng, <strong>Yiheng Zhong</strong>, Angxiao Zong, Elena Kochkina, Simerjot Kaur, Charese Smiley, Xiaomo Liu, James Zou, Sheng Liu, Yuheng Bu, Songyou Peng, Xin Eric Wang</p></div></div>
+            <button type="button" class="cite" aria-label="Copy BibTeX for worldmemarena (paper)" title="Copy BibTeX for this paper" hidden><span aria-hidden="true">{ }</span> BibTeX</button><button type="button" class="info" aria-controls="featured-worldmemarena-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+            <div class="description" id="featured-worldmemarena-details"><p>Can an agent remember what changed as it interacts with the world? I reviewed benchmark questions for clues that could give away the answer without testing memory. I also designed figures to explain how we evaluate an agent’s use of past observations.</p><p class="byline"><b>Authors</b> Chengzhi Liu, Yuzhe Yang, Sophia Xiao Pu, Yepeng Liu, Lin Long, Yichen Guo, Nuo Chen, Zhaotian Weng, <strong>Yiheng Zhong</strong>, Angxiao Zong, Elena Kochkina, Simerjot Kaur, Charese Smiley, Xiaomo Liu, James Zou, Sheng Liu, Yuheng Bu, Songyou Peng, Xin Eric Wang</p></div></div>
         
             <template class="bib-entry">@inproceedings{liu2026worldmemarena,
   title = {{WorldMemArena: Evaluating Multimodal Agent Memory Through Action--World Interaction}},
@@ -172,18 +226,16 @@
   url = {https://openreview.net/forum?id=o06F424mDf}
 }</template>
         </article>
-
-
         <!-- saif -->
-        <article id="saif" class="paper published" data-selected="1"><button type="button" class="cover" data-caption="SAIF · Figure 2" aria-haspopup="dialog" aria-label="Enlarge SAIF · Figure 2" title="Enlarge SAIF · Figure 2"><img alt="SAIF tests nearby prompts and thresholds, estimates stability risk and combines predictions using reliability weights." width="2604" height="1706" loading="lazy" src="images/stability.webp?v=figures"></button>
+        <article id="featured-saif" class="paper published" data-selected="1"><button type="button" class="cover" data-caption="SAIF · Figure 2" aria-haspopup="dialog" aria-label="Enlarge SAIF · Figure 2" title="Enlarge SAIF · Figure 2"><img alt="SAIF tests nearby prompts and thresholds, estimates stability risk and combines predictions using reliability weights." width="2604" height="1706" loading="lazy" src="images/stability.webp?v=figures"></button>
             <div class="entry">
             <div class="meta"><span class="venue">IEEE BIBM 2026</span><span><span class="status">Accepted · </span>Short paper</span></div>
             <h3><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2603.13533">SAIF: A Stability-Aware Inference Framework for Medical Image Segmentation with Segment Anything Model</a></h3>
             <p class="authors">Ke Wu, Shiqi Chen, <strong>Yiheng Zhong</strong><sup>†</sup>, Hengxian Liu, et al. <span class="preprint-credit">† Corresponding author on arXiv</span></p>
             <p class="takeaway">We make SAM more robust to shifts in bounding boxes and mask thresholds without retraining the model.</p>
             <div class="actions"><a href="https://arxiv.org/abs/2603.13533" target="_blank" rel="noopener" aria-label="arXiv for saif"><svg class="icon i-arxiv" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a><a href="https://arxiv.org/pdf/2603.13533" target="_blank" rel="noopener" aria-label="PDF for saif"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a><a href="https://www3.cs.stonybrook.edu/~bibm2026/BIBM2026_Program_Schedule.html#:~:text=SAIF%3A%20A%20Stability-Aware%20Inference%20Framework" target="_blank" rel="noopener" aria-label="Program for saif"><svg class="icon i-book" aria-hidden="true"><use href="#i-book"/></svg>Program</a>
-            <button type="button" class="cite" aria-label="Copy BibTeX for saif (paper)" title="Copy BibTeX for this paper" hidden><span aria-hidden="true">{ }</span> BibTeX</button><button type="button" class="info" aria-controls="saif-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
-            <div class="description" id="saif-details"><p>Slight changes to a bounding box can shift the outline a model predicts. I helped design a method that checks which predictions stay consistent as the box and decision threshold change. I also helped plan tests across datasets with the model weights held fixed.</p><p class="byline"><b>IEEE BIBM authors</b> Ke Wu, Shiqi Chen, <strong>Yiheng Zhong</strong>, Hengxian Liu, Yingxue Su, Yifang Wang, Junhao Jin, Di Zhang</p><p class="byline"><b>arXiv preprint</b> Yiheng Zhong<sup>†</sup> and Guangyu Ren<sup>†</sup> · † Corresponding authors</p></div></div>
+            <button type="button" class="cite" aria-label="Copy BibTeX for saif (paper)" title="Copy BibTeX for this paper" hidden><span aria-hidden="true">{ }</span> BibTeX</button><button type="button" class="info" aria-controls="featured-saif-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+            <div class="description" id="featured-saif-details"><p>Slight changes to a bounding box can shift the outline a model predicts. I helped design a method that checks which predictions stay consistent as the box and decision threshold change. I also helped plan tests across datasets with the model weights held fixed.</p><p class="byline"><b>IEEE BIBM authors</b> Ke Wu, Shiqi Chen, <strong>Yiheng Zhong</strong>, Hengxian Liu, Yingxue Su, Yifang Wang, Junhao Jin, Di Zhang</p><p class="byline"><b>arXiv preprint</b> Yiheng Zhong<sup>†</sup> and Guangyu Ren<sup>†</sup> · † Corresponding authors</p></div></div>
         
             <template class="bib-entry">@inproceedings{wu2026saif,
   title = {{SAIF: A Stability-Aware Inference Framework for Medical Image Segmentation with Segment Anything Model}},
@@ -194,18 +246,16 @@
   url = {https://www3.cs.stonybrook.edu/~bibm2026/BIBM2026_Accepted_Papers.html}
 }</template>
         </article>
-
-
         <!-- neighbor -->
-        <article id="neighbor" class="paper published" data-selected="1"><button type="button" class="cover" data-caption="Neighbor Does Matter · Figure 2" aria-haspopup="dialog" aria-label="Enlarge Neighbor Does Matter · Figure 2" title="Enlarge Neighbor Does Matter · Figure 2"><img alt="The semi-supervised segmentation framework connects feature density estimation to soft density-guided contrastive learning." width="2420" height="1025" loading="lazy" src="images/contrastive.webp?v=figures"></button>
+        <article id="featured-neighbor" class="paper published" data-selected="1"><button type="button" class="cover" data-caption="Neighbor Does Matter · Figure 2" aria-haspopup="dialog" aria-label="Enlarge Neighbor Does Matter · Figure 2" title="Enlarge Neighbor Does Matter · Figure 2"><img alt="The semi-supervised segmentation framework connects feature density estimation to soft density-guided contrastive learning." width="2420" height="1025" loading="lazy" src="images/contrastive.webp?v=figures"></button>
             <div class="entry">
             <div class="meta"><span class="venue">AAAI 2025</span><span><span class="status">Published · </span>Conference paper</span></div>
             <h3><a target="_blank" rel="noopener" href="https://doi.org/10.1609/aaai.v39i7.32776">Neighbor Does Matter: Density-Aware Contrastive Learning for Medical Semi-Supervised Segmentation</a></h3>
             <p class="authors">Feilong Tang, Zhongxing Xu, Ming Hu, Wenxue Li, Peng Xia, <strong>Yiheng Zhong</strong>, et al.</p>
             <p class="takeaway">We use the density of neighboring features to learn from scans with limited expert annotations.</p>
             <div class="actions"><a href="https://doi.org/10.1609/aaai.v39i7.32776" target="_blank" rel="noopener" aria-label="Paper for neighbor"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>Paper</a><a href="https://arxiv.org/abs/2412.19871" target="_blank" rel="noopener" aria-label="arXiv for neighbor"><svg class="icon i-arxiv" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a><a href="https://ojs.aaai.org/index.php/AAAI/article/download/32776/34931" target="_blank" rel="noopener" aria-label="PDF for neighbor"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
-            <button type="button" class="cite" aria-label="Copy BibTeX for neighbor (paper)" title="Copy BibTeX for this paper" hidden><span aria-hidden="true">{ }</span> BibTeX</button><button type="button" class="info" aria-controls="neighbor-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
-            <div class="description" id="neighbor-details"><p>This work uses the density of neighboring features to help a segmentation model learn from images with few expert annotations. I visualized the predictions, analyzed the experimental results, and contributed to the manuscript.</p><p class="byline"><b>Authors</b> Feilong Tang, Zhongxing Xu, Ming Hu, Wenxue Li, Peng Xia, <strong>Yiheng Zhong</strong>, Hanjun Wu, Jionglong Su, Zongyuan Ge</p></div></div>
+            <button type="button" class="cite" aria-label="Copy BibTeX for neighbor (paper)" title="Copy BibTeX for this paper" hidden><span aria-hidden="true">{ }</span> BibTeX</button><button type="button" class="info" aria-controls="featured-neighbor-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+            <div class="description" id="featured-neighbor-details"><p>This work uses the density of neighboring features to help a segmentation model learn from images with few expert annotations. I visualized the predictions, analyzed the experimental results, and contributed to the manuscript.</p><p class="byline"><b>Authors</b> Feilong Tang, Zhongxing Xu, Ming Hu, Wenxue Li, Peng Xia, <strong>Yiheng Zhong</strong>, Hanjun Wu, Jionglong Su, Zongyuan Ge</p></div></div>
         
             <template class="bib-entry">@article{tang2025neighbor,
   title = {{Neighbor Does Matter: Density-Aware Contrastive Learning for Medical Semi-Supervised Segmentation}},
@@ -218,233 +268,14 @@
   url = {https://doi.org/10.1609/aaai.v39i7.32776}
 }</template>
         </article>
-
-
-        <!-- sam-dce -->
-        <article id="sam-dce" class="paper published" data-selected="0">
-            <div class="entry">
-            <div class="meta"><span class="venue">SPIE Medical Imaging 2027</span><span>Accepted</span></div>
-            <h3><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2509.16886">SAM-DCE: Addressing Token Uniformity and Semantic Over-Smoothing in Medical Segmentation</a></h3>
-            <p class="authors">Yingzhen Hu, <strong>Yiheng Zhong</strong>, et al.</p>
-            <div class="actions"><a href="https://arxiv.org/abs/2509.16886" target="_blank" rel="noopener" aria-label="arXiv for sam-dce"><svg class="icon i-arxiv" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a><a href="https://arxiv.org/pdf/2509.16886" target="_blank" rel="noopener" aria-label="PDF for sam-dce"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a><button type="button" class="cite" aria-label="Copy BibTeX for sam-dce (arXiv preprint)" title="Copy BibTeX for this arXiv preprint" hidden><span aria-hidden="true">{ }</span> BibTeX</button></div></div>
-        
-            <template class="bib-entry">@misc{hu2025samdce,
-  title = {{SAM-DCE: Decoupled Context Enhancement for Prompt-Free Medical Image Segmentation}},
-  author = {Yingzhen Hu and Yiheng Zhong and Aijing Yang and Georges El Fakhri and Xiaofeng Liu},
-  year = {2025},
-  eprint = {2509.16886},
-  archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/2509.16886}
-}</template>
-        </article>
-
-
-        <!-- shta -->
-        <article id="shta" class="paper published" data-selected="0">
-            <div class="entry">
-            <div class="meta"><span class="venue">IEEE BIBM 2026</span><span>Accepted</span></div>
-            <h3><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2607.07019">SHTA: Semantic Hard Token Correction and Center Alignment for Semi-Supervised Medical Image Segmentation</a></h3>
-            <p class="authors">Zhuoru Zhang, <strong>Yiheng Zhong</strong>, Zimu Zhang, Xiaofeng Liu</p>
-            <div class="actions"><a href="https://arxiv.org/abs/2607.07019" target="_blank" rel="noopener" aria-label="arXiv for shta"><svg class="icon i-arxiv" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a><a href="https://arxiv.org/pdf/2607.07019" target="_blank" rel="noopener" aria-label="PDF for shta"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a><a href="https://www3.cs.stonybrook.edu/~bibm2026/BIBM2026_Program_Schedule.html#:~:text=SHTA%3A%20Semantic%20Hard%20Token%20Correction" target="_blank" rel="noopener" aria-label="Program for shta"><svg class="icon i-book" aria-hidden="true"><use href="#i-book"/></svg>Program</a>
-            <button type="button" class="cite" aria-label="Copy BibTeX for shta (paper)" title="Copy BibTeX for this paper" hidden><span aria-hidden="true">{ }</span> BibTeX</button><button type="button" class="info" aria-controls="shta-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
-            <div class="description" id="shta-details"><p>I proposed using annotated examples to correct how a model assigns image regions to anatomical classes. We evaluated the method with four semi-supervised segmentation frameworks on the Synapse and AMOS datasets.</p></div></div>
-        
-            <template class="bib-entry">@inproceedings{zhang2026shta,
-  title = {{SHTA: Semantic Hard Token Correction and Center Alignment for Semi-Supervised Medical Image Segmentation}},
-  author = {Zhuoru Zhang and Yiheng Zhong and Zimu Zhang and Xiaofeng Liu},
-  booktitle = {2026 IEEE International Conference on Bioinformatics and Biomedicine (BIBM)},
-  year = {2026},
-  note = {Accepted},
-  url = {https://www3.cs.stonybrook.edu/~bibm2026/BIBM2026_Accepted_Papers.html}
-}</template>
-        </article>
-
-
-        <!-- dpft -->
-        <article id="dpft" class="paper published" data-selected="0">
-            <div class="entry">
-            <div class="meta"><span class="venue">ICIC 2026</span><span>Published</span></div>
-            <h3><a target="_blank" rel="noopener" href="https://doi.org/10.1007/978-981-92-3450-9_22">DPFT: A Framework for Decomposed Probabilistic Forecasting with Transformers</a></h3>
-            <p class="authors">Yifang Wang, Boliang Yuan, Mengjie Mao, Xinyun Zhang, <strong>Yiheng Zhong</strong>, Xinkun Wang, Senwei Liang</p>
-            <div class="actions"><a href="https://doi.org/10.1007/978-981-92-3450-9_22" target="_blank" rel="noopener" aria-label="Paper for dpft"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>Paper</a><button type="button" class="cite" aria-label="Copy BibTeX for dpft (paper)" title="Copy BibTeX for this paper" hidden><span aria-hidden="true">{ }</span> BibTeX</button></div></div>
-        
-            <template class="bib-entry">@inproceedings{wang2026dpft,
-  title = {{DPFT: A Framework for Decomposed Probabilistic Forecasting with Transformers}},
-  author = {Yifang Wang and Boliang Yuan and Mengjie Mao and Xinyun Zhang and Yiheng Zhong and Xinkun Wang and Senwei Liang},
-  booktitle = {Advanced Intelligent Computing Technology and Applications},
-  year = {2026},
-  pages = {264--275},
-  doi = {10.1007/978-981-92-3450-9_22},
-  url = {https://doi.org/10.1007/978-981-92-3450-9_22}
-}</template>
-        </article>
-
-
-        <!-- ct -->
-        <article id="ct" class="paper published" data-selected="0">
-            <div class="entry">
-            <div class="meta"><span class="venue">IEEE ISBI 2025</span><span>Published</span></div>
-            <h3><a target="_blank" rel="noopener" href="https://doi.org/10.1109/ISBI60581.2025.10980796">Salience-Enhanced Network for Metal Artifact Reduction in CT Imaging</a></h3>
-            <p class="authors">Jiahao Wang, Yingxue Su, Keying Zhu, Michelle Avery Basarah, <strong>Yiheng Zhong</strong>, et al.</p>
-            <div class="actions"><a href="https://doi.org/10.1109/ISBI60581.2025.10980796" target="_blank" rel="noopener" aria-label="Paper for ct"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>Paper</a>
-            <button type="button" class="cite" aria-label="Copy BibTeX for ct (paper)" title="Copy BibTeX for this paper" hidden><span aria-hidden="true">{ }</span> BibTeX</button><button type="button" class="info" aria-controls="ct-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
-            <div class="description" id="ct-details"><p>Metal implants can leave streaks in a CT scan. I worked on a two-stage network that locates these artifacts and uses a map of the affected regions to guide reconstruction. I tested where to introduce the map in the network.</p><p class="byline"><b>Authors</b> Jiahao Wang, Yingxue Su, Keying Zhu, Michelle Avery Basarah, <strong>Yiheng Zhong</strong>, Yangchuan Liu, Yuxuan Zhao, Angelos Stefanidis, Jingxin Liu</p></div></div>
-        
-            <template class="bib-entry">@inproceedings{wang2025ct,
-  title = {{Salience-Enhanced Network for Metal Artifact Reduction in CT Imaging}},
-  author = {Jiahao Wang and Yingxue Su and Keying Zhu and Michelle Avery Basarah and Yiheng Zhong and Yangchuan Liu and Yuxuan Zhao and Angelos Stefanidis and Jingxin Liu},
-  booktitle = {2025 IEEE 22nd International Symposium on Biomedical Imaging (ISBI)},
-  year = {2025},
-  doi = {10.1109/ISBI60581.2025.10980796},
-  url = {https://doi.org/10.1109/ISBI60581.2025.10980796}
-}</template>
-        </article>
-
-
-        <!-- pet -->
-        <article id="pet" class="paper review" data-selected="0">
-            <div class="entry">
-            <div class="meta"><span class="venue">Submitted</span><span><a href="https://www.science.org/journal/sciadv" target="_blank" rel="noopener">Science Advances</a></span></div><h3>Scan reuse changes the evaluation of machine learning forecasts in longitudinal brain PET</h3>
-            <p class="authors">Site Li, Xiaobing Yu, Ian Zhang, <strong>Yiheng Zhong</strong>, Fangzheng Zhang, Yongsong Huang, Georges El Fakhri, Xiaofeng Liu</p></div>
-        </article>
-
-
-        <!-- verification -->
-        <article id="verification" class="paper review" data-selected="0">
-            <div class="entry">
-            <div class="meta"><span class="venue">Submitted</span><span><a href="https://www.nature.com/natmachintell/" target="_blank" rel="noopener">Nature Machine Intelligence</a></span></div><h3>Separating claim interpretation from statistical testing in AI agents for scientific verification</h3>
-            <p class="authors"><strong>Yiheng Zhong</strong> (co-author)</p></div>
-        </article>
-
-
-        <!-- hpr-sam -->
-        <article id="hpr-sam" class="paper review" data-selected="0">
-            <div class="entry">
-            <div class="meta"><span class="venue">Under review</span><span>arXiv · 2026</span></div>
-            <h3><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2607.06972">HPR-SAM: Hierarchical Probabilistic Representation Learning for Prompt-Free SAM-Based Medical Image Segmentation</a></h3>
-            <p class="authors">Yingzhen Hu, <strong>Yiheng Zhong</strong>, et al.</p>
-            <div class="actions"><a href="https://arxiv.org/abs/2607.06972" target="_blank" rel="noopener" aria-label="arXiv for hpr-sam"><svg class="icon i-arxiv" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a><a href="https://arxiv.org/pdf/2607.06972" target="_blank" rel="noopener" aria-label="PDF for hpr-sam"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
-            <button type="button" class="cite" aria-label="Copy BibTeX for hpr-sam (arXiv preprint)" title="Copy BibTeX for this arXiv preprint" hidden><span aria-hidden="true">{ }</span> BibTeX</button><button type="button" class="info" aria-controls="hpr-sam-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
-            <div class="description" id="hpr-sam-details"><p>I proposed representing anatomy as a distribution so that a model can account for variation across patients when generating its own prompts. I helped design the experiments and develop the supporting modules.</p></div></div>
-        
-            <template class="bib-entry">@misc{hu2026hprsam,
-  title = {{HPR-SAM: Hierarchical Probabilistic Representation Learning for Prompt-Free SAM-Based Medical Image Segmentation}},
-  author = {Yingzhen Hu and Yiheng Zhong and Keying Zhu and Zimu Zhang and Zihan Ye and Sifan Song and Jionglong Su and Xiaofeng Liu},
-  year = {2026},
-  eprint = {2607.06972},
-  archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/2607.06972}
-}</template>
-        </article>
-
-
-        <!-- vcdp -->
-        <article id="vcdp" class="paper review" data-selected="0">
-            <div class="entry">
-            <div class="meta"><span class="venue">Under review</span><span>arXiv · 2026</span></div>
-            <h3><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2607.07416">VCDP: Variation-Conditioned Distributional Proxy Learning for Semi-Supervised Medical Image Segmentation</a></h3>
-            <p class="authors">Zimu Zhang, <strong>Yiheng Zhong</strong>, Zhuoru Zhang, Yingzhen Hu, Yanan He, Fanliang Meng, Xiaofeng Liu</p>
-            <div class="actions"><a href="https://arxiv.org/abs/2607.07416" target="_blank" rel="noopener" aria-label="arXiv for vcdp"><svg class="icon i-arxiv" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a><a href="https://arxiv.org/pdf/2607.07416" target="_blank" rel="noopener" aria-label="PDF for vcdp"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
-            <button type="button" class="cite" aria-label="Copy BibTeX for vcdp (arXiv preprint)" title="Copy BibTeX for this arXiv preprint" hidden><span aria-hidden="true">{ }</span> BibTeX</button><button type="button" class="info" aria-controls="vcdp-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
-            <div class="description" id="vcdp-details"><p>I combined a distribution for each anatomical class with learned examples of how that anatomy can vary. I designed experiments across seven segmentation frameworks to test how well the approach handles difficult structures.</p></div></div>
-        
-            <template class="bib-entry">@misc{zhang2026vcdp,
-  title = {{VCDP: Variation-Conditioned Distributional Proxy Learning for Semi-Supervised Medical Image Segmentation}},
-  author = {Zimu Zhang and Yiheng Zhong and Zhuoru Zhang and Yingzhen Hu and Yanan He and Fanliang Meng and Xiaofeng Liu},
-  year = {2026},
-  eprint = {2607.07416},
-  archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/2607.07416}
-}</template>
-        </article>
-
-
-        <!-- scdl -->
-        <article id="scdl" class="paper review" data-selected="0">
-            <div class="entry">
-            <div class="meta"><span class="venue">Under review</span><span>arXiv · 2026</span></div>
-            <h3><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2603.05202">Semantic Class Distribution Learning for Debiasing Semi-Supervised Medical Image Segmentation</a></h3>
-            <p class="authors">Yingxue Su, <strong>Yiheng Zhong</strong>, Keying Zhu, et al.</p>
-            <div class="actions"><a href="https://arxiv.org/abs/2603.05202" target="_blank" rel="noopener" aria-label="arXiv for scdl"><svg class="icon i-arxiv" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a><a href="https://arxiv.org/pdf/2603.05202" target="_blank" rel="noopener" aria-label="PDF for scdl"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a><a href="https://github.com/Zyh55555/SCDL" target="_blank" rel="noopener" aria-label="Code for scdl"><svg class="icon i-code" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
-            <button type="button" class="cite" aria-label="Copy BibTeX for scdl (arXiv preprint)" title="Copy BibTeX for this arXiv preprint" hidden><span aria-hidden="true">{ }</span> BibTeX</button><button type="button" class="info" aria-controls="scdl-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
-            <div class="description" id="scdl-details"><p>I developed a way to represent each anatomical class as a distribution, with the goal of helping models distinguish structures that appear less often in labeled images. I implemented the method in Transformer-based segmentation models.</p></div></div>
-        
-            <template class="bib-entry">@misc{su2026scdl,
-  title = {{Semantic Class Distribution Learning for Debiasing Semi-Supervised Medical Image Segmentation}},
-  author = {Yingxue Su and Yiheng Zhong and Keying Zhu and Zimu Zhang and Zhuoru Zhang and Yifang Wang and Yuxin Zhang and Xinyuan Zheng and Jingxin Liu and Xiaofeng Liu},
-  year = {2026},
-  eprint = {2603.05202},
-  archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/2603.05202}
-}</template>
-        </article>
-</div>
-      <div class="show-all" hidden><button type="button" id="show-all">View all 13 papers <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
-    </section>
-    <section id="experience" aria-labelledby="exp-title" class="section">
-      <h2 id="exp-title">Experience</h2>
-      <div class="timeline">
-        <article>
-          <div class="date">Expected Jan 2027</div>
-          <div>
-            <h3>Incoming Data Scientist Intern</h3>
-            <div class="place"><a href="https://www.massgeneralbrigham.org/en/about/massachusetts-general-hospital" target="_blank" rel="noopener">Massachusetts General Hospital</a> &amp; <a href="https://hms.harvard.edu/" target="_blank" rel="noopener">Harvard Medical School</a></div>
-            <p>I’ll work with <a href="https://xiangli-shaun.github.io/" target="_blank" rel="noopener">Prof. Xiang Li</a> at the <a href="https://camca.mgh.harvard.edu/" target="_blank" rel="noopener">Center for Advanced Medical Computing and Analysis (CAMCA)</a> on prostate MRI lesion segmentation and radiology report generation.</p>
-          </div>
-        </article>
-        <article>
-          <div class="date">Jul 2026 – Present</div>
-          <div>
-            <h3>Medical image representation learning</h3>
-            <div class="place"><a href="https://www.yale.edu/" target="_blank" rel="noopener">Yale University</a> · <a href="https://medicine.yale.edu/profile/xiaofeng-liu/" target="_blank" rel="noopener">Prof. Xiaofeng Liu</a></div>
-            <p>I study how to capture anatomical differences between patients when only a small fraction of scans have expert annotations. I’ve tested models that combine visual features and anatomical descriptions across six datasets.</p>
-          </div>
-        </article>
-        <article>
-          <div class="date">Mar – May 2026</div>
-          <div>
-            <h3>Multimodal agent evaluation</h3>
-            <div class="place"><a href="https://worldmemarena-mem.github.io/" target="_blank" rel="noopener">WorldMemArena</a> · <a href="https://cs.ucsb.edu/people/faculty/xin-eric-wang" target="_blank" rel="noopener">Prof. Xin Eric Wang</a></div>
-            <p>I refined benchmark questions to test what agents remember across sessions and designed figures to show how the evaluation works.</p>
-          </div>
-        </article>
-        <article id="suzhou">
-          <div class="date">May – Dec 2024</div>
-          <div>
-            <h3>Health informatics field visits</h3>
-            <div class="place">XJTLU External Mentor Program</div>
-            <div class="visit">
-              <div>
-                <p>My mentor, Yi Sun <span lang="zh-Hans">(孙颐)</span>, took me to the Information Office of the Suzhou Municipal Health Commission. There, I learned how officials use health data and medical AI to inform public health decisions.</p>
-                <p>I also explored how hospital information systems work and where they fall short. At Innovent Biologics, I learned what the team needed from its data and models.</p>
-              </div>
-              <figure>
-                <button class="cover snapshot" type="button" aria-label="Enlarge the photo from our visit to the Suzhou Municipal Health Commission" data-caption="With Yi Sun’s group at the Suzhou Municipal Health Commission. I’m on the far right.">
-                  <img src="images/suzhou-visit.jpg" width="1440" height="1080" loading="lazy" alt="Our group in front of a public health map at the Suzhou Municipal Health Commission">
-                </button>
-                <figcaption>Suzhou Municipal Health Commission</figcaption>
-              </figure>
-            </div>
-          </div>
-        </article>
-        <article>
-          <div class="date">Jun – Aug 2024</div>
-          <div>
-            <h3>Research Intern</h3>
-            <div class="place">Shanghai Shi Cha Intelligent Technology</div>
-            <p>I worked with cardiologists to standardize how they collected and labeled physiological signals, then trained models on heart rate variability and exercise testing data.</p>
-          </div>
-        </article>
-        <article>
-          <div class="date">Jun – Sep 2023</div>
-          <div>
-            <h3>Research Intern</h3>
-            <div class="place">Zhongke Intelligent Education Intelligent Technology</div>
-            <p>I built Python prototypes for educational software and tested computer vision models with PyTorch and OpenCV.</p>
-          </div>
-        </article>
       </div>
-      <h2 id="education">Education</h2>
+      <div class="all-link"><a class="more-link" href="publications.html">View all 13 papers <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h16M13 5.5 19.5 12 13 18.5"/></svg></a></div>
+    </section>
+    <section class="section degrees" id="education" aria-labelledby="degree-title">
+      <div class="section-head">
+        <h2 id="degree-title">Education</h2>
+        <a class="more-link" href="experience.html">View experience <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h16M13 5.5 19.5 12 13 18.5"/></svg></a>
+      </div>
       <div class="timeline education">
         <article><div class="date">2026 – 2028 <small>Expected</small></div>
           <div class="school-logo"><img class="yale" src="images/yale-shield.png" alt="" width="256" height="256" loading="lazy"></div>
@@ -456,84 +287,6 @@
         </article>
       </div>
     </section>
-    <section id="honors" aria-labelledby="honors-title" class="section">
-      <h2 id="honors-title">Honors &amp; Service</h2>
-      <div class="honors-content">
-        <div>
-          <h3>Honors &amp; fellowships</h3>
-          <ul>
-            <li><span>2026</span><div><a href="https://www3.cs.stonybrook.edu/~bibm2026/Studenttravelawards.html" target="_blank" rel="noopener">IEEE BIBM Student Travel Award</a> (US$800)</div></li>
-            <li><span>2026</span><div><a href="https://airtable.com/app8pSfOHHr0YTAZY/shrE0awTtw1URaxPL" target="_blank" rel="noopener">Yale Effective Altruism Summer Fellowship</a> · <a href="https://www.yaleeffectivealtruism.com/fellowship/" target="_blank" rel="noopener">Program</a></div></li>
-            <li><span>2026</span><div>First Prize, Capstone Project Final Pitch, <a href="https://www.xjtlu.edu.cn/en/study/departments/entrepreneur-college-taicang/" target="_blank" rel="noopener">XJTLU Entrepreneur College</a></div></li>
-            <li><span>2026</span><div>Second Prize, Final Year Project Showcase, <a href="https://www.xjtlu.edu.cn/en/study/departments/academy-of-artificial-intelligence-and-advanced-technology" target="_blank" rel="noopener">XJTLU School of AI and Advanced Computing</a></div></li>
-            <li><span>2024, 2025</span><div><a href="https://www.xjtlu.edu.cn/en/study/surf" target="_blank" rel="noopener">Summer Undergraduate Research Fellowship</a>, XJTLU (RMB 6,000 per year)</div></li>
-            <li><span>2023</span><div>First Prize, <a href="https://engage.xjtlu.edu.cn/en/709" target="_blank" rel="noopener">Win in XJTLU Leadership Training Program</a>, Season 25</div></li>
-          </ul>
-          <h3>Academic service</h3>
-          <ul>
-            <li><span>2026</span><div>Reviewer, <a href="https://cis.ieee.org/publications/ieee-transactions-on-artificial-intelligence" target="_blank" rel="noopener">IEEE Transactions on Artificial Intelligence (IEEE TAI)</a></div></li>
-            <li><span>2026</span><div>Reviewer, <a href="https://spie.org/publications/journals/journal-of-medical-imaging" target="_blank" rel="noopener">Journal of Medical Imaging</a></div></li>
-            <li><span>2024</span><div>Student contributor, <a href="https://cosas.grand-challenge.org/organizers/" target="_blank" rel="noopener">MICCAI Cross-Organ and Cross-Scanner Adenocarcinoma Segmentation Challenge (COSAS)</a></div></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Student leadership</h3>
-          <ul>
-            <li><span>2026–27</span><div>Senator, <a href="https://www.gpsenate.yale.edu/" target="_blank" rel="noopener">Yale Graduate &amp; Professional Student Senate</a>, GSAS Life Sciences Division</div></li>
-            <li><span>2023–25</span><div>Founder &amp; President, <a href="https://celn.notion.site/Welcome-to-CELN-78d09e2fc1644fec85d5d143e700944d?pvs=143" target="_blank" rel="noopener">Collaborative Explorers’ Learning Network</a> (<a href="https://engage.xjtlu.edu.cn/en/club/439415d3-80f9-41de-959d-228df019bbe2" target="_blank" rel="noopener">CELN</a>), XJTLU</div></li>
-            <li><span>2023–24</span><div>Vice President, <a href="https://engage.xjtlu.edu.cn/zh/club/092267ae-3d3a-498d-ac80-9ea33734eb32" target="_blank" rel="noopener">Collaborative Campus Engagement Club (CCEC)</a>, XJTLU</div></li>
-            <li><span>2022–24</span><div>Class Monitor, <a href="https://www.xjtlu.edu.cn/en" target="_blank" rel="noopener">Xi’an Jiaotong-Liverpool University</a></div></li>
-          </ul>
-          <h3>Community service</h3>
-          <ul>
-            <li><span>2025</span><div>Volunteer, <a href="https://engage.xjtlu.edu.cn/en/topic/volunteer_academy" target="_blank" rel="noopener">XJTLU Volunteer Academy</a></div></li>
-            <li><span>2022</span><div>Volunteer math teacher, Tonghai County Special Education School, Yunnan, China<p class="service-note">I taught two math classes and helped provide home instruction to 18 students with disabilities in rural communities.</p><p class="service-note"><strong><a href="https://finance.sina.com.cn/roll/2024-09-25/doc-incqkhfr0673253.shtml" target="_blank" rel="noopener">2024 Yunnan Information Literacy Competition</a></strong></p><p class="service-note">I received the Outstanding Instructor award. One student project I mentored won first prize in Yuxi. Another won third prize at the provincial level, as did a project I co-created.</p></div></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-    <section id="beyond" class="section" aria-labelledby="beyond-title">
-      <h2 id="beyond-title">Beyond Research</h2>
-      <div class="stories">
-        <article>
-          <figure><button class="cover snapshot" type="button" aria-label="Enlarge the Aranya photo" data-caption="Migratory Birds 300, Aranya Theater Festival"><img src="images/aranya.jpg" width="1267" height="713" alt="Our team on the beach with the installation at the Aranya Theater Festival" loading="lazy"></button></figure>
-          <h3>Music by the sea</h3>
-          <p>At the Aranya Theater Festival, I played saxophone to accompany the artists in <em>Migratory Birds 300</em>. I worked with actors and directors on the installation you see here, right on the beach.</p>
-        </article>
-        <article id="celn">
-          <figure><button class="cover snapshot" type="button" aria-label="Enlarge the CELN workshop photo" data-caption="A CELN workshop at XJTLU"><img src="images/workshop.jpg" width="1267" height="950" alt="Students with laptops gathered around a table at a CELN workshop" loading="lazy"></button></figure>
-          <h3>From shared notes to <a href="https://engage.xjtlu.edu.cn/en/club/439415d3-80f9-41de-959d-228df019bbe2" target="_blank" rel="noopener">CELN</a></h3>
-          <p>At XJTLU, Taimingwang Liu<span lang="zh-Hans">（刘太明望）</span>, Yingxue Su<span lang="zh-Hans">（苏映雪）</span> and I started swapping course notes. That’s how our club began.</p>
-          <p>As vice president, Taimingwang helped me structure the club, ran our website and led workshops. Yingxue headed the academic team, compiled study guides and introduced members to research.</p>
-        </article>
-        <article>
-          <figure><img class="clumsy" src="images/clumsy.png" width="497" height="408" alt="Our illustration of Clumsy, a small wheeled robot with a square head" loading="lazy"></figure>
-          <h3>Clumsy <span lang="zh-Hans">笨笨</span></h3>
-          <p>Inspired by <em>The Wandering Earth</em>, Taimingwang Liu led our team in building a little robot in the makerspace on XJTLU’s Taicang campus. We taught Clumsy to follow voice commands and began experimenting with computer vision.</p>
-        </article>
-      </div>
-      <article id="d3022" aria-labelledby="office-title">
-        <div>
-          <h3 id="office-title">Life in D3022</h3>
-          <p>We’ve since moved out of our office at XJTLU. You could always tell which desk was mine by the crowd of stuffed animals around the keyboard.</p>
-          <blockquote>“We leave pieces of ourselves in every corner here.”<cite>From the wall in D3022</cite></blockquote>
-        </div>
-        <div class="album">
-          <figure>
-            <button class="cover snapshot" type="button" aria-label="Enlarge the group photo in D3022" data-caption="My friends and I in D3022, XJTLU">
-              <img src="images/d3022-friends.jpg" width="1266" height="839" loading="lazy" alt="Six of us in the office in front of a wall covered in handwritten farewell messages">
-            </button>
-            <figcaption>Friends in D3022</figcaption>
-          </figure>
-          <figure>
-            <button class="cover snapshot" type="button" aria-label="Enlarge the photo of my desk" data-caption="My desk in D3022, XJTLU">
-              <img src="images/d3022-desk.jpg" width="1267" height="950" loading="lazy" alt="My corner desk in D3022, with two monitors surrounded by plush toys and campus souvenirs">
-            </button>
-            <figcaption>My corner of the office</figcaption>
-          </figure>
-        </div>
-      </article>
-    </section>
     <aside id="visitors" aria-labelledby="visitor-title" hidden>
       <div class="map-copy">
         <h2 id="visitor-title">Visitors</h2>
@@ -542,14 +295,14 @@
         <p class="privacy">Flag Counter estimates countries by IP address. <a href="https://www.flagcounter.com/privacy.html" target="_blank" rel="noopener noreferrer">Privacy policy</a></p>
       </div>
       <a class="map" href="https://info.flagcounter.com/HeoI" target="_blank" rel="noopener noreferrer" aria-label="Open the world map and page views on Flag Counter">
-        <img data-map="https://s05.flagcounter.com/map/HeoI/size_m/txt_583625/border_FFFFFF/pageviews_1/viewers_3/flags_0/" alt="World map of visitor countries and page views for Yiheng Zhong’s website" referrerpolicy="no-referrer" width="600" height="305">
+        <img data-map="https://s05.flagcounter.com/map/HeoI/size_m/txt_583625/border_FFFFFF/pageviews_1/viewers_3/flags_0/" alt="World map of visitor countries and page views for Yiheng Zhong’s website" referrerpolicy="no-referrer" width="600" height="291">
       </a>
     </aside>
   </main>
   <footer><div class="container">
     <span class="email-group"><a href="mailto:yiheng.zhong@yale.edu"><svg class="icon i-mail" aria-hidden="true"><use href="#i-mail"/></svg>yiheng.zhong@yale.edu</a><button type="button" class="copy-mail" aria-label="Copy email address" title="Copy email address" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></svg></button></span>
     <span>© 2026 Yiheng Zhong</span>
-    <a href="#about">Back to top</a>
+    <a href="#top">Back to top</a>
   </div></footer>
   <dialog id="figure-viewer" aria-labelledby="figure-title">
     <div class="figure-tools">
@@ -557,7 +310,7 @@
       <button id="figure-zoom" type="button" aria-pressed="false">Zoom in</button>
       <button id="figure-close" type="button" aria-label="Close figure" autofocus>×</button>
     </div>
-    <div id="figure-canvas" tabindex="0" role="region" aria-label="Paper figure"></div>
+    <div id="figure-canvas" tabindex="0" role="region" aria-label="Enlarged image"></div>
   </dialog>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog id="manual-copy" aria-labelledby="copy-title"><h3 id="copy-title">Copy text</h3><textarea readonly aria-labelledby="copy-title"></textarea><form method="dialog"><button>Close</button></form></dialog>

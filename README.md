@@ -1,24 +1,24 @@
 # Yiheng Zhong
 
-Personal website for biomedical machine learning research at Yale University.
+Personal academic website hosted at [zyh55555.github.io](https://zyh55555.github.io/). The six documents are regular HTML pages with relative links. No build step or server-side framework is required.
 
-## Preview
+| Page | Contents |
+| ---- | -------- |
+| `index.html` | Introduction, recent news, four featured papers, education and the visitor map |
+| `publications.html` | Full bibliography, figures, filters, paper details and copyable BibTeX |
+| `experience.html` | Education, research, internships and health informatics field visits |
+| `honors.html` | Awards, reviewing, leadership and community service |
+| `beyond.html` | Aranya, CELN, Clumsy and D3022 |
+| `cv.html` | Printable online CV, opened in a new tab |
 
-Open `index.html` in a browser. The CV link opens `cv.html` in a new tab. No package manager or build step is needed.
+## Editing
 
-## Publish on GitHub Pages
-
-1. Use a repository named `zyh55555.github.io` on the Zyh55555 account. For another account, substitute that account’s lowercase username.
-2. Place the contents of this folder at the root of the main branch. Keep the images folder intact. The entry point is `index.html`.
-3. In the repository settings, select **Pages**, choose **Deploy from a branch**, then **main** and **/(root)**. Save.
-4. After deployment, use the address shown in Pages settings. The default for this account is `https://zyh55555.github.io/`.
-
-## Maintain
-
-- Edit the biography, appointments, awards, and research entries in `index.html`. Each publication has a comment with its short name.
-- For a new paper, copy a similar article and give it a unique ID. Match its detail button’s aria-controls attribute to the detail panel ID. Use the class `paper published` for accepted or published work and `paper review` for submissions. Set `data-selected` to `1` for featured work and `0` otherwise.
-- Filter counts update automatically. Check the fallback labels in the HTML and add a BibTeX template only when there is a public bibliographic record. Keep the CV in sync by editing `cv.html`. The CV uses `cv.css` and the shared stylesheet and has no PDF dependency.
-- The layout lives in `style.css`. The filters, navigation and detail buttons use `main.js`.
+- Open `index.html` locally or serve this folder as static files. Publish the repository root on the main branch in GitHub Pages.
+- The six pages share `style.css` and `main.js`. Keep navigation links and the active page attribute in sync. The CV also uses `cv.css`.
+- For a new paper, copy a similar article in `publications.html` and choose a unique ID. Use `paper published` for accepted papers and `paper review` for manuscripts. Set `data-selected` to `1` for featured papers. Update each details ID, its button and the citation. Link new items from Recent News with `publications.html#paper-id`.
+- Keep the four home page selections in sync with the bibliography. Use the `featured-` ID prefix on the home page. Update the total in the home page link and fallback button counts. Keep both Education sections and the CV in sync when an appointment changes.
+- The script at the top of the home page routes old fragment links to the corresponding full page. Preserve old IDs, including paper IDs, when editing. Filters can be linked with `?filter=published`, `?filter=review` and `?filter=selected`.
+- The five most recent news items appear above the expandable archive. Use the same theme preference on each page. When moving to a custom domain, update canonical and social preview URLs and the public-host check in `main.js`.
 
 ## Images
 
@@ -35,12 +35,6 @@ The Yale and XJTLU shields are decorative illustrations beside the corresponding
 
 - [Yale shield and motto](https://freebiesupply.com/logos/yale-bulldogs-logo-2/)
 - [XJTLU shield](https://vismatrix.cn/mall/index/goodsinfo.html?id=451)
-
-## News, stories and appearance
-
-Keep the five newest items in the first list in #news. Put older entries in the disclosure below. Use the article ID as the link target for a research update. Keep arXiv and conference metadata distinct if the versions differ.
-
-The homepage and CV share the theme preference and copy controls. The Suzhou field visit is listed under the external mentor program in Experience. Beyond Research includes the Aranya installation, a CELN workshop, Clumsy and two photographs from D3022. Photo buttons reuse the paper figure viewer. The 1200 × 630 preview uses a still from the campus loop. When moving domains, change the canonical, Open Graph and social image URLs on both pages and the public-host check in main.js.
 
 ## Visitor statistics
 
