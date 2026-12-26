@@ -17,7 +17,7 @@ Open `index.html` in a browser. The CV link opens `cv.html` in a new tab. No pac
 
 - Edit the biography, appointments, awards, and research entries in `index.html`. Each publication has a comment with its short name.
 - For a new paper, copy a similar article and give it a unique ID. Match its detail button’s aria-controls attribute to the detail panel ID. Use the class `paper published` for accepted or published work and `paper review` for submissions. Set `data-selected` to `1` for featured work and `0` otherwise.
-- Update the two filter counts and the View all button when adding a paper or changing its status. Keep the CV in sync by editing `cv.html`. The CV uses `cv.css` and the shared stylesheet and has no PDF dependency.
+- Filter counts update automatically. Check the fallback labels in the HTML and add a BibTeX template only when there is a public bibliographic record. Keep the CV in sync by editing `cv.html`. The CV uses `cv.css` and the shared stylesheet and has no PDF dependency.
 - The layout lives in `style.css`. The filters, navigation and detail buttons use `main.js`.
 
 ## Images
@@ -35,3 +35,13 @@ The Yale and XJTLU shields are decorative illustrations beside the corresponding
 
 - [Yale shield and motto](https://freebiesupply.com/logos/yale-bulldogs-logo-2/)
 - [XJTLU shield](https://vismatrix.cn/mall/index/goodsinfo.html?id=451)
+
+## News, stories and appearance
+
+Keep the five newest items in the first list in #news. Put older entries in the disclosure below. Use the article ID as the link target for a research update. Keep arXiv and conference metadata distinct if the versions differ.
+
+The homepage and CV share the theme preference and copy controls. The media in Beyond Research shows the Aranya installation, a CELN workshop and Clumsy. The 1200 × 630 preview uses a still from the campus loop. When moving domains, change the canonical, Open Graph and social image URLs on both pages and the public-host check in main.js.
+
+## Visitor statistics
+
+The public homepage loads a Flag Counter image for country-level visits and page views. It is disabled for local previews and when the browser signals Do Not Track or Global Privacy Control. The map is omitted if the provider fails to load. No external analytics JavaScript runs. The counter starts with deployment and does not include historical traffic.
