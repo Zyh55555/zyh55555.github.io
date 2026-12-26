@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Yiheng Zhong | Biomedical Machine Learning at Yale</title>
+  <meta name="description" content="Yiheng Zhong is a Health Informatics master’s student at Yale University. Explore his work in medical image segmentation, multimodal representation learning, and AI evaluation.">
+  <link rel="icon" href="images/yz.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+  <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0"><defs><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2.75H6A1.75 1.75 0 0 0 4.25 4.5v15A1.75 1.75 0 0 0 6 21.25h12a1.75 1.75 0 0 0 1.75-1.75v-11L14 2.75Z"/><path d="M14 3v6h5M8 13h8M8 17h6"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.25" y="4.5" width="19.5" height="15" rx="2.5"/><path d="m3.5 6 8.5 7L20.5 6"/></symbol><symbol id="i-scholar" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1 0 9.4l5 4a7.5 7.5 0 0 1 14 0l5-4L12 1Z"/><circle stroke="none" fill="currentColor" cx="12" cy="16" r="6.1"/></symbol><symbol id="i-orcid" viewBox="0 0 24 24"><circle stroke="none" fill="currentColor" cx="12" cy="12" r="11.5"/><g stroke="white" stroke-linecap="butt" stroke-width="1.6"><path d="M7.6 9.2V18M11 7h2.5c6.6 0 6.6 10 0 10H11Z"/><circle cx="7.6" cy="6.85" r=".35" fill="white"/></g></symbol><symbol id="i-code" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.57.11.78-.25.78-.55v-2.15c-3.19.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.09 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.74 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04a4.47 4.47 0 0 1 1.18 3.08c0 4.42-2.7 5.39-5.25 5.68.41.36.78 1.05.78 2.13v3.18c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol><symbol id="i-arxiv" viewBox="0 0 24 24"><path d="M4 3.5 19.8 20M19 5.1 5 20.5M7 1.5 21 16"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-7-2-10-1.5v15.6c4-1 7-.5 10 1 3-1.5 6-2 10-1V3.5C19 3 15 3 12 5Zm0 0v15"/></symbol></defs></svg>
+  <header id="top">
+    <div class="container header-inner">
+      <a class="wordmark" href="#about" aria-label="Yiheng Zhong home">YZ<span>.</span></a>
+      <nav aria-label="Main" id="navigation">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
+        <a href="#honors">Honors &amp; Service</a>
+      </nav>
+      <a class="cv" href="cv.html" target="_blank" rel="noopener" aria-label="Open curriculum vitae in a new tab"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg> CV</a>
+      <button id="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><svg class="icon i-menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon i-close" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </header>
+  <main class="container">
+    <section id="about" class="hero" aria-labelledby="name">
+      <div class="intro">
+        <div class="eyebrow">Biomedical Machine Learning</div>
+        <h1 id="name">Yiheng Zhong</h1>
+        <p>I’m a master’s student in Health Informatics at <a href="https://www.yale.edu/" target="_blank" rel="noopener">Yale&nbsp;University</a>, where I work with <a href="https://medicine.yale.edu/profile/xiaofeng-liu/" target="_blank" rel="noopener">Prof.&nbsp;Xiaofeng&nbsp;Liu</a>.</p>
+        <p>My research focuses on multimodal representation learning for medical imaging. I study how models can segment organs with few labeled scans and how to evaluate forecasts from brain PET images.</p>
+        <div class="profiles" aria-label="Contact and academic profiles">
+          <a href="mailto:yiheng.zhong@yale.edu"><svg class="icon i-mail" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+          <a href="https://scholar.google.com/citations?user=tglyTv4AAAAJ&amp;hl=en" rel="noopener" target="_blank"><svg class="icon i-scholar" aria-hidden="true"><use href="#i-scholar"/></svg>Google Scholar</a>
+          <a href="https://github.com/Zyh55555" rel="me noopener" target="_blank"><svg class="icon i-code" aria-hidden="true"><use href="#i-code"/></svg>GitHub</a>
+          <a href="https://orcid.org/0009-0000-0270-1458" rel="me noopener" target="_blank"><svg class="icon i-orcid" aria-hidden="true"><use href="#i-orcid"/></svg>ORCID</a>
+        </div>
+      </div>
+      <div class="hero-art" title="Conceptual illustration">
+        <img src="images/brain.webp" alt="Pointillist illustration of a brain in blue and orange" width="1536" height="1024" fetchpriority="high">
+      </div>
+    </section>
+    <section id="publications" aria-labelledby="papers-title" class="section">
+      <div class="section-head">
+        <h2 id="papers-title">Publications</h2>
+        <div class="filters" role="group" aria-label="Filter publications" hidden>
+          <button type="button" data-filter="selected" aria-pressed="true">Selected</button>
+          <button type="button" data-filter="all" aria-pressed="false">All <span>13</span></button>
+          <button type="button" data-filter="review" aria-pressed="false">Under review <span>5</span></button>
+        </div>
+      </div>
+      <span class="sr" id="result-count" role="status"></span>
+      <div id="papers">
+
+        <!-- pg-sam -->
+        <article id="pg-sam" class="paper published" data-selected="1">
+            <img class="cover" alt="" title="Conceptual illustration" loading="lazy" width="720" height="480" src="images/segmentation.webp">
+            <div class="entry">
+            <div class="meta"><span class="venue">IEEE BIBM 2025</span><span><span class="status">Published · </span>Regular paper</span></div>
+            <h3><a target="_blank" rel="noopener" href="https://doi.org/10.1109/BIBM66473.2025.11356599">PG-SAM: A Fine-Grained Prior-Guided SAM Framework for Prompt-Free Medical Image Segmentation</a></h3>
+            <p class="authors"><strong>Yiheng Zhong</strong>, Zihong Luo, Chengzhi Liu, Feilong Tang, et al.</p>
+            <div class="actions"><a href="https://doi.org/10.1109/BIBM66473.2025.11356599" target="_blank" rel="noopener" aria-label="Paper for pg-sam"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>Paper</a><a href="https://arxiv.org/abs/2503.18227" target="_blank" rel="noopener" aria-label="arXiv for pg-sam"><svg class="icon i-arxiv" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a><a href="https://github.com/logan-0623/PG-SAM" target="_blank" rel="noopener" aria-label="Code for pg-sam"><svg class="icon i-code" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
+            <button type="button" class="info" aria-controls="pg-sam-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+            <div class="description" id="pg-sam-details"><p>How can a model outline organs without a person drawing a box around each one? I used detailed anatomical descriptions to guide the Segment Anything Model (SAM), built a decoder that combines features at multiple scales, and designed a step that refines the masks. PG-SAM reached 84.79% mean Dice on the Synapse multi-organ CT benchmark.</p><p class="byline"><b>Authors</b> <strong>Yiheng Zhong</strong>, Zihong Luo, Chengzhi Liu, Feilong Tang, Yingzhen Hu, Zelin Peng, Ming Hu, Jionglong Su, Zongyuan Ge, Imran Razzak</p></div></div>
+        </article>
+
+
+        <!-- worldmemarena -->
+        <article id="worldmemarena" class="paper published" data-selected="1">
+            <img class="cover" alt="" title="Conceptual illustration" loading="lazy" width="720" height="480" src="images/memory.webp">
+            <div class="entry">
+            <div class="meta"><span class="venue">NeurIPS 2026</span><span><span class="status">Accepted · </span>Evaluations and Datasets · Poster</span></div>
+            <h3><a target="_blank" rel="noopener" href="https://openreview.net/forum?id=o06F424mDf">WorldMemArena: Evaluating Multimodal Agent Memory Through Action–World Interaction</a></h3>
+            <p class="authors">Chengzhi Liu, Yuzhe Yang, Sophia Xiao Pu, …, <strong>Yiheng Zhong</strong>, et al.</p>
+            <div class="actions"><a href="https://openreview.net/forum?id=o06F424mDf" target="_blank" rel="noopener" aria-label="Paper for worldmemarena"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>Paper</a><a href="https://worldmemarena-mem.github.io/" target="_blank" rel="noopener" aria-label="Project for worldmemarena"><svg class="icon i-globe" aria-hidden="true"><use href="#i-globe"/></svg>Project</a><a href="https://github.com/UCSB-AI/WorldMemArena" target="_blank" rel="noopener" aria-label="Code for worldmemarena"><svg class="icon i-code" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
+            <button type="button" class="info" aria-controls="worldmemarena-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+            <div class="description" id="worldmemarena-details"><p>Can an agent remember what changed as it interacts with the world? I reviewed benchmark questions for clues that could give away the answer without testing memory. I also designed figures to explain how we evaluate an agent’s use of past observations.</p><p class="byline"><b>Authors</b> Chengzhi Liu, Yuzhe Yang, Sophia Xiao Pu, Yepeng Liu, Lin Long, Yichen Guo, Nuo Chen, Zhaotian Weng, <strong>Yiheng Zhong</strong>, Angxiao Zong, Elena Kochkina, Simerjot Kaur, Charese Smiley, Xiaomo Liu, James Zou, Sheng Liu, Yuheng Bu, Songyou Peng, Xin Eric Wang</p></div></div>
+        </article>
+
+
+        <!-- saif -->
+        <article id="saif" class="paper published" data-selected="1">
+            <img class="cover" alt="" title="Conceptual illustration" loading="lazy" width="720" height="480" src="images/stability.webp">
+            <div class="entry">
+            <div class="meta"><span class="venue">IEEE BIBM 2026</span><span><span class="status">Accepted · </span>Short paper</span></div>
+            <h3><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2603.13533">SAIF: A Stability-Aware Inference Framework for Medical Image Segmentation with Segment Anything Model</a></h3>
+            <p class="authors">Ke Wu, Shiqi Chen, <strong>Yiheng Zhong</strong>, Hengxian Liu, et al.</p>
+            <div class="actions"><a href="https://arxiv.org/abs/2603.13533" target="_blank" rel="noopener" aria-label="arXiv for saif"><svg class="icon i-arxiv" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a><a href="https://arxiv.org/pdf/2603.13533" target="_blank" rel="noopener" aria-label="PDF for saif"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
+            <button type="button" class="info" aria-controls="saif-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+            <div class="description" id="saif-details"><p>Slight changes to a bounding box can shift the outline a model predicts. I helped design a method that checks which predictions stay consistent as the box and decision threshold change. I also helped plan tests across datasets with the model weights held fixed.</p><p class="byline"><b>Authors</b> Ke Wu, Shiqi Chen, <strong>Yiheng Zhong</strong>, Hengxian Liu, Yingxue Su, Yifang Wang, Junhao Jin, Guangyu Ren</p></div></div>
+        </article>
+
+
+        <!-- neighbor -->
+        <article id="neighbor" class="paper published" data-selected="1">
+            <img class="cover" alt="" title="Conceptual illustration" loading="lazy" width="720" height="480" src="images/contrastive.webp">
+            <div class="entry">
+            <div class="meta"><span class="venue">AAAI 2025</span><span><span class="status">Published · </span>Conference paper</span></div>
+            <h3><a target="_blank" rel="noopener" href="https://doi.org/10.1609/aaai.v39i7.32776">Neighbor Does Matter: Density-Aware Contrastive Learning for Medical Semi-Supervised Segmentation</a></h3>
+            <p class="authors">Feilong Tang, Zhongxing Xu, Ming Hu, Wenxue Li, Peng Xia, <strong>Yiheng Zhong</strong>, et al.</p>
+            <div class="actions"><a href="https://doi.org/10.1609/aaai.v39i7.32776" target="_blank" rel="noopener" aria-label="Paper for neighbor"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>Paper</a><a href="https://ojs.aaai.org/index.php/AAAI/article/download/32776/34931" target="_blank" rel="noopener" aria-label="PDF for neighbor"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
+            <button type="button" class="info" aria-controls="neighbor-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+            <div class="description" id="neighbor-details"><p>This work uses the density of neighboring features to help a segmentation model learn from images with few expert annotations. I visualized the predictions, analyzed the experimental results, and contributed to the manuscript.</p><p class="byline"><b>Authors</b> Feilong Tang, Zhongxing Xu, Ming Hu, Wenxue Li, Peng Xia, <strong>Yiheng Zhong</strong>, Hanjun Wu, Jionglong Su, Zongyuan Ge</p></div></div>
+        </article>
+
+
+        <!-- sam-dce -->
+        <article id="sam-dce" class="paper published" data-selected="0">
+            <div class="entry">
+            <div class="meta"><span class="venue">SPIE Medical Imaging 2027</span><span>Accepted</span></div>
+            <h3><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2509.16886">SAM-DCE: Addressing Token Uniformity and Semantic Over-Smoothing in Medical Segmentation</a></h3>
+            <p class="authors">Yingzhen Hu, <strong>Yiheng Zhong</strong>, et al.</p>
+            <div class="actions"><a href="https://arxiv.org/abs/2509.16886" target="_blank" rel="noopener" aria-label="arXiv for sam-dce"><svg class="icon i-arxiv" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a><a href="https://arxiv.org/pdf/2509.16886" target="_blank" rel="noopener" aria-label="PDF for sam-dce"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a></div></div>
+        </article>
+
+
+        <!-- shta -->
+        <article id="shta" class="paper published" data-selected="0">
+            <div class="entry">
+            <div class="meta"><span class="venue">IEEE BIBM 2026</span><span>Accepted</span></div>
+            <h3><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2607.07019">SHTA: Semantic Hard Token Correction and Center Alignment for Semi-Supervised Medical Image Segmentation</a></h3>
+            <p class="authors">Zhuoru Zhang, <strong>Yiheng Zhong</strong>, Zimu Zhang, Xiaofeng Liu</p>
+            <div class="actions"><a href="https://arxiv.org/abs/2607.07019" target="_blank" rel="noopener" aria-label="arXiv for shta"><svg class="icon i-arxiv" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a><a href="https://arxiv.org/pdf/2607.07019" target="_blank" rel="noopener" aria-label="PDF for shta"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
+            <button type="button" class="info" aria-controls="shta-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+            <div class="description" id="shta-details"><p>I proposed using annotated examples to correct how a model assigns image regions to anatomical classes. We evaluated the method with four semi-supervised segmentation frameworks on the Synapse and AMOS datasets.</p></div></div>
+        </article>
+
+
+        <!-- dpft -->
+        <article id="dpft" class="paper published" data-selected="0">
+            <div class="entry">
+            <div class="meta"><span class="venue">ICIC 2026</span><span>Published</span></div>
+            <h3><a target="_blank" rel="noopener" href="https://doi.org/10.1007/978-981-92-3450-9_22">DPFT: A Framework for Decomposed Probabilistic Forecasting with Transformers</a></h3>
+            <p class="authors">Yifang Wang, Boliang Yuan, Mengjie Mao, Xinyun Zhang, <strong>Yiheng Zhong</strong>, Xinkun Wang, Senwei Liang</p>
+            <div class="actions"><a href="https://doi.org/10.1007/978-981-92-3450-9_22" target="_blank" rel="noopener" aria-label="Paper for dpft"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>Paper</a></div></div>
+        </article>
+
+
+        <!-- ct -->
+        <article id="ct" class="paper published" data-selected="0">
+            <div class="entry">
+            <div class="meta"><span class="venue">IEEE ISBI 2025</span><span>Published</span></div>
+            <h3><a target="_blank" rel="noopener" href="https://doi.org/10.1109/ISBI60581.2025.10980796">Salience-Enhanced Network for Metal Artifact Reduction in CT Imaging</a></h3>
+            <p class="authors">Jiahao Wang, Yingxue Su, Keying Zhu, Michelle Avery Basarah, <strong>Yiheng Zhong</strong>, et al.</p>
+            <div class="actions"><a href="https://doi.org/10.1109/ISBI60581.2025.10980796" target="_blank" rel="noopener" aria-label="Paper for ct"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>Paper</a>
+            <button type="button" class="info" aria-controls="ct-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+            <div class="description" id="ct-details"><p>Metal implants can leave streaks in a CT scan. I worked on a two-stage network that locates these artifacts and uses a map of the affected regions to guide reconstruction. I tested where to introduce the map in the network.</p><p class="byline"><b>Authors</b> Jiahao Wang, Yingxue Su, Keying Zhu, Michelle Avery Basarah, <strong>Yiheng Zhong</strong>, Yangchuan Liu, Yuxuan Zhao, Angelos Stefanidis, Jingxin Liu</p></div></div>
+        </article>
+
+
+        <!-- pet -->
+        <article id="pet" class="paper review" data-selected="0">
+            <div class="entry">
+            <div class="meta"><span class="venue">Under review</span><span>Submitted to Science Advances</span></div><h3>Scan reuse changes the evaluation of machine learning forecasts in longitudinal brain PET</h3>
+            <p class="authors">Site Li, Xiaobing Yu, Ian Zhang, <strong>Yiheng Zhong</strong>, Fangzheng Zhang, Yongsong Huang, Georges El Fakhri, Xiaofeng Liu</p></div>
+        </article>
+
+
+        <!-- verification -->
+        <article id="verification" class="paper review" data-selected="0">
+            <div class="entry">
+            <div class="meta"><span class="venue">Under review</span><span>Submitted to Nature Machine Intelligence</span></div><h3>Separating claim interpretation from statistical testing in AI agents for scientific verification</h3>
+            <p class="authors"><strong>Yiheng Zhong</strong> (co-author)</p></div>
+        </article>
+
+
+        <!-- hpr-sam -->
+        <article id="hpr-sam" class="paper review" data-selected="0">
+            <div class="entry">
+            <div class="meta"><span class="venue">Under review</span><span>arXiv · 2026</span></div>
+            <h3><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2607.06972">HPR-SAM: Hierarchical Probabilistic Representation Learning for Prompt-Free SAM-Based Medical Image Segmentation</a></h3>
+            <p class="authors">Yingzhen Hu, <strong>Yiheng Zhong</strong>, et al.</p>
+            <div class="actions"><a href="https://arxiv.org/abs/2607.06972" target="_blank" rel="noopener" aria-label="arXiv for hpr-sam"><svg class="icon i-arxiv" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a><a href="https://arxiv.org/pdf/2607.06972" target="_blank" rel="noopener" aria-label="PDF for hpr-sam"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
+            <button type="button" class="info" aria-controls="hpr-sam-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+            <div class="description" id="hpr-sam-details"><p>I proposed representing anatomy as a distribution so that a model can account for variation across patients when generating its own prompts. I helped design the experiments and develop the supporting modules.</p></div></div>
+        </article>
+
+
+        <!-- vcdp -->
+        <article id="vcdp" class="paper review" data-selected="0">
+            <div class="entry">
+            <div class="meta"><span class="venue">Under review</span><span>arXiv · 2026</span></div>
+            <h3><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2607.07416">VCDP: Variation-Conditioned Distributional Proxy Learning for Semi-Supervised Medical Image Segmentation</a></h3>
+            <p class="authors">Zimu Zhang, <strong>Yiheng Zhong</strong>, Zhuoru Zhang, Yingzhen Hu, Yanan He, Fanliang Meng, Xiaofeng Liu</p>
+            <div class="actions"><a href="https://arxiv.org/abs/2607.07416" target="_blank" rel="noopener" aria-label="arXiv for vcdp"><svg class="icon i-arxiv" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a><a href="https://arxiv.org/pdf/2607.07416" target="_blank" rel="noopener" aria-label="PDF for vcdp"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
+            <button type="button" class="info" aria-controls="vcdp-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+            <div class="description" id="vcdp-details"><p>I combined a distribution for each anatomical class with learned examples of how that anatomy can vary. I designed experiments across seven segmentation frameworks to test how well the approach handles difficult structures.</p></div></div>
+        </article>
+
+
+        <!-- scdl -->
+        <article id="scdl" class="paper review" data-selected="0">
+            <div class="entry">
+            <div class="meta"><span class="venue">Under review</span><span>arXiv · 2026</span></div>
+            <h3><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2603.05202">Semantic Class Distribution Learning for Debiasing Semi-Supervised Medical Image Segmentation</a></h3>
+            <p class="authors">Yingxue Su, <strong>Yiheng Zhong</strong>, Keying Zhu, et al.</p>
+            <div class="actions"><a href="https://arxiv.org/abs/2603.05202" target="_blank" rel="noopener" aria-label="arXiv for scdl"><svg class="icon i-arxiv" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a><a href="https://arxiv.org/pdf/2603.05202" target="_blank" rel="noopener" aria-label="PDF for scdl"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a><a href="https://github.com/Zyh55555/SCDL" target="_blank" rel="noopener" aria-label="Code for scdl"><svg class="icon i-code" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
+            <button type="button" class="info" aria-controls="scdl-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+            <div class="description" id="scdl-details"><p>I developed a way to represent each anatomical class as a distribution, with the goal of helping models distinguish structures that appear less often in labeled images. I implemented the method in Transformer-based segmentation models.</p></div></div>
+        </article>
+</div>
+      <div class="show-all" hidden><button type="button" id="show-all">View all 13 papers <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+    </section>
+    <section id="experience" aria-labelledby="exp-title" class="section">
+      <h2 id="exp-title">Experience</h2>
+      <div class="timeline">
+        <article>
+          <div class="date">Expected Jan 2027</div>
+          <div>
+            <h3>Incoming Data Scientist Intern</h3>
+            <div class="place">Massachusetts General Hospital &amp; Harvard Medical School</div>
+            <p>At the Center for Advanced Medical Computing and Analysis (CAMCA), I’ll work with Dr. Xiang Li on prostate MRI lesion segmentation and radiology report generation.</p>
+          </div>
+        </article>
+        <article>
+          <div class="date">Jul 2026 – Present</div>
+          <div>
+            <h3>Medical image representation learning</h3>
+            <div class="place">Yale University · Prof. Xiaofeng Liu</div>
+            <p>I study how to capture anatomical differences between patients when only a small fraction of scans have expert annotations. I’ve tested models that combine visual features and anatomical descriptions across six datasets.</p>
+          </div>
+        </article>
+        <article>
+          <div class="date">Mar – May 2026</div>
+          <div>
+            <h3>Multimodal agent evaluation</h3>
+            <div class="place">WorldMemArena · Prof. Xin Eric Wang</div>
+            <p>I refined benchmark questions to test what agents remember across sessions and designed figures to show how the evaluation works.</p>
+          </div>
+        </article>
+        <article>
+          <div class="date">Jun – Aug 2024</div>
+          <div>
+            <h3>Research Intern</h3>
+            <div class="place">Shanghai Shi Cha Intelligent Technology</div>
+            <p>I worked with cardiologists to standardize how they collected and labeled physiological signals, then trained models on heart rate variability and exercise testing data.</p>
+          </div>
+        </article>
+        <article>
+          <div class="date">Jun – Sep 2023</div>
+          <div>
+            <h3>Research Intern</h3>
+            <div class="place">Zhongke Intelligent Education Intelligent Technology</div>
+            <p>I built Python prototypes for educational software and tested computer vision models with PyTorch and OpenCV.</p>
+          </div>
+        </article>
+      </div>
+      <h2>Education</h2>
+      <div class="timeline">
+        <article><div class="date">2026 – 2028 <small>Expected</small></div><div><h3>Yale University</h3><p>Master of Science in Public Health, Health Informatics</p></div>
+        </article>
+        <article><div class="date">2021 – 2026</div><div><h3>Xi’an Jiaotong-Liverpool University &amp; University of Liverpool</h3><p>BEng (Hons) in Data Science and Big Data Technology with Contemporary Entrepreneurialism · First Class Honours</p></div>
+        </article>
+      </div>
+    </section>
+    <section id="honors" aria-labelledby="honors-title" class="section">
+      <h2 id="honors-title">Honors &amp; Service</h2>
+      <div class="honors-content">
+        <div><h3>Honors &amp; fellowships</h3>
+          <ul>
+            <li><span>2026</span>IEEE BIBM Student Travel Award</li>
+            <li><span>2026</span>Yale Effective Altruism Summer Fellowship</li>
+            <li><span>2026</span>First Prize, XJTLU Capstone Project Final Pitch</li>
+            <li><span>2026</span>Second Prize, XJTLU Final Year Project Showcase</li>
+            <li><span>2024, 2025</span>Summer Undergraduate Research Fellowship</li>
+          </ul>
+        </div>
+        <div><h3>Academic &amp; community service</h3>
+          <ul>
+            <li><span>2026–27</span>Senator, Yale Graduate &amp; Professional Student Senate, GSAS Life Sciences Division</li>
+            <li><span>2026</span>Reviewer, Journal of Medical Imaging</li>
+            <li><span>2024</span>Student contributor, MICCAI Cross-Organ and Cross-Scanner Adenocarcinoma Segmentation Challenge</li>
+            <li><span>XJTLU</span>Founder &amp; President, Collaborative Explorers’ Learning Network</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container">
+    <a href="mailto:yiheng.zhong@yale.edu"><svg class="icon i-mail" aria-hidden="true"><use href="#i-mail"/></svg>yiheng.zhong@yale.edu</a>
+    <span>© 2026 Yiheng Zhong</span>
+    <a href="#about">Back to top</a>
+  </div></footer>
+</body>
+</html>

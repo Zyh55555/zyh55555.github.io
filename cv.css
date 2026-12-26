@@ -1,0 +1,64 @@
+.resume {
+  width: min(88%, 54rem);
+  margin: 0 auto;
+  color: var(--body);
+  line-height: 1.6;
+  padding: 0 0 4rem;
+  overflow-wrap: anywhere;
+}
+.resume-bar, .resume-row, .resume-contact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .55rem 1.3rem;
+  flex-wrap: wrap;
+}
+.resume-bar {
+  padding: 1.4rem 0;
+  font-size: .9375rem;
+  border-bottom: 1px solid var(--rule);
+}
+.resume-bar time, .resume-row span, .resume dt {color: var(--muted)}
+.resume-intro {padding: 2.8rem 0 .3rem}
+.resume h1, .resume h3, .resume strong {color: var(--ink)}
+.resume h1 {font-size: clamp(2.6rem, 7vw, 4.4rem); margin: .6rem 0 .6rem -.04em}
+.resume-intro p {font-size: 1.1rem}
+.resume-intro p span {margin-inline: .3rem}
+.resume-contact {justify-content: start; margin-top: .9rem}
+.resume-contact a, .resume-home, .resume-sub {color: var(--blue)}
+.resume a:hover {color: var(--blue); text-decoration: underline; text-underline-offset: .2em}
+.resume h2 {
+  font-size: clamp(1.65rem,4vw,2rem);
+  letter-spacing: -.032em;
+  color: var(--blue);
+  border-bottom: 1px solid var(--rule);
+  margin: 2.5rem 0 1.1rem;
+  padding-bottom: .55rem;
+}
+.resume article + article {margin-top: 1.25rem}
+.resume h3 {font-size: 1.11rem; line-height: 1.38; letter-spacing: -.013em}
+.resume-row h3 {flex: 1 1 20rem}
+.resume-row span, .resume dt {font-variant-numeric: tabular-nums; font-size: .93rem}
+.resume article p {margin: .24rem 0 0}
+.resume dl, .resume dd {margin: 0}
+.resume dl div {display: grid; grid-template-columns: 6.7rem 1fr; gap: .5rem; margin-top: .65rem}
+@media(max-width:640px) {
+  .resume-bar {font-size: .875rem; gap: .3rem .5rem}
+  .resume-intro {padding-top: 2rem}
+  .resume-row {display: block}
+  .resume-contact {display: grid; grid-template-columns: max-content max-content; column-gap: 1.2rem}
+  .resume-contact a:first-child, .resume-contact a:last-child {grid-column: 1/-1}
+  .resume dl div {grid-template-columns: 1fr; gap: .1rem}
+}
+@media print {
+  .resume {width: 100%; padding: 0; font-size: 10pt; line-height: 1.3}
+  .resume-intro {padding: .5rem 0 0}
+  .resume .resume-bar {display: none}
+  .resume h1 {font-size: 24pt}
+  .resume h2 {font-size: 15pt; break-after: avoid; margin: .8rem 0 .5rem; padding-bottom: .25rem}
+  .resume h3, .resume .resume-intro p {font-size: 11pt}
+  .resume-row span, .resume dt {font-size: 9pt}
+  .resume article, .resume dl div {break-inside: avoid}
+  .resume article + article {margin-top: .55rem}
+  .resume section:nth-of-type(4) {break-before:page}
+}
