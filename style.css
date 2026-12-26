@@ -116,7 +116,14 @@ html:has(#figure-viewer[open]){overflow:hidden}
 .place{color:var(--blue);font-weight:500;margin-top:.25rem;font-size:1rem}
 .timeline p{margin-top:.36rem;color:var(--body);max-width:47rem;line-height:1.65}
 .honors-content{display:grid;grid-template-columns:1fr 1fr;gap:3.6rem;margin-top:2.5rem}
-.honors-content h3{margin-bottom:1.3rem}
+.honors-content h3{margin-bottom:1.15rem}
+.honors-content ul+h3{margin-top:2rem}
+.honors-content li:last-child{margin-bottom:0}
+.resume dl+.service-title{margin-top:1.4rem}
+.service-title{break-after:avoid}
+.service-note{font-size:.93em;color:var(--muted);margin-top:.4rem;line-height:1.55}
+.service-note:has(strong){margin-top:.8rem}
+.service-note strong{font-weight:600}
 ul{padding:0;list-style:none}
 .honors-content li{display:grid;grid-template-columns:6rem 1fr;margin-bottom:1rem;line-height:1.52;color:var(--body)}
 .honors-content li span{font-size:.9rem}
