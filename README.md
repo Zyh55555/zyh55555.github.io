@@ -40,8 +40,8 @@ The Yale and XJTLU shields are decorative illustrations beside the corresponding
 
 Keep the five newest items in the first list in #news. Put older entries in the disclosure below. Use the article ID as the link target for a research update. Keep arXiv and conference metadata distinct if the versions differ.
 
-The homepage and CV share the theme preference and copy controls. The media in Beyond Research shows the Aranya installation, a CELN workshop and Clumsy. The 1200 × 630 preview uses a still from the campus loop. When moving domains, change the canonical, Open Graph and social image URLs on both pages and the public-host check in main.js.
+The homepage and CV share the theme preference and copy controls. The Suzhou field visit is listed under the external mentor program in Experience. Beyond Research includes the Aranya installation, a CELN workshop, Clumsy and two photographs from D3022. Photo buttons reuse the paper figure viewer. The 1200 × 630 preview uses a still from the campus loop. When moving domains, change the canonical, Open Graph and social image URLs on both pages and the public-host check in main.js.
 
 ## Visitor statistics
 
-The public homepage loads a Flag Counter image for country-level visits and page views. It is disabled for local previews and when the browser signals Do Not Track or Global Privacy Control. The map is omitted if the provider fails to load. No external analytics JavaScript runs. The counter starts with deployment and does not include historical traffic.
+The public homepage loads a Flag Counter image for country-level visits and page views. It is disabled for local previews and when the browser signals Do Not Track or Global Privacy Control. The map is omitted if the provider fails to load. The atlas filter is a display treatment. Hover or focus the map to see its original colors. No external analytics JavaScript runs. The counter starts with deployment and does not include historical traffic.

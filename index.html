@@ -30,14 +30,26 @@
     } catch {}
   </script>
   <link rel="icon" href="images/yz.svg?v=cloister" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=notebook-1">
-  <script defer src="main.js?v=notebook-1"></script>
+  <link rel="stylesheet" href="style.css?v=d3022-1">
+  <script defer src="main.js?v=d3022-1"></script>
 </head>
 <body>
   <a class="skip" href="#about">Skip to content</a>
   <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0"><defs>
       <filter x="0%" y="0%" width="100%" height="100%" id="walnut-line" color-interpolation-filters="sRGB">
         <feColorMatrix type="matrix" values="0 0 0 0 .32  0 0 0 0 .165  0 0 0 0 .085  -1.55 0 0 1.52 0"/>
+      </filter>
+      <filter x="0" y="0" width="100%" height="100%" id="atlas" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values=".56 .42 .02 0 0   .27 .67 .06 0 0   .19 .39 .42 0 0   0 0 0 1 0"/>
+        <feComponentTransfer result="print">
+          <feFuncR type="table" tableValues=".16 .26 .47 .61 .71 .81 .89 .93 .96 .98 1"/>
+          <feFuncG type="table" tableValues=".13 .21 .32 .45 .54 .65 .73 .81 .87 .91 .985"/>
+          <feFuncB type="table" tableValues=".10 .145 .215 .29 .34 .43 .51 .62 .71 .82 .945"/>
+        </feComponentTransfer>
+        <!-- Leave the top and bottom margins, including the view count, in the source palette. -->
+        <feFlood flood-color="white" x="0%" y="6%" width="100%" height="87.8%" result="terrain"/>
+        <feComposite in="print" in2="terrain" operator="in" result="tinted"/>
+        <feComposite in="tinted" in2="SourceGraphic" operator="over"/>
       </filter>
       <filter id="walnut-solid" color-interpolation-filters="sRGB">
         <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
@@ -396,6 +408,25 @@
             <p>I refined benchmark questions to test what agents remember across sessions and designed figures to show how the evaluation works.</p>
           </div>
         </article>
+        <article id="suzhou">
+          <div class="date">May – Dec 2024</div>
+          <div>
+            <h3>Health informatics field visits</h3>
+            <div class="place">XJTLU External Mentor Program</div>
+            <div class="visit">
+              <div>
+                <p>My mentor, Yi Sun <span lang="zh-Hans">(孙颐)</span>, took me to the Information Office of the Suzhou Municipal Health Commission. There, I learned how officials use health data and medical AI to inform public health decisions.</p>
+                <p>I also explored how hospital information systems work and where they fall short. At Innovent Biologics, I learned what the team needed from its data and models.</p>
+              </div>
+              <figure>
+                <button class="cover snapshot" type="button" aria-label="Enlarge the photo from our visit to the Suzhou Municipal Health Commission" data-caption="With Yi Sun’s group at the Suzhou Municipal Health Commission. I’m on the far right.">
+                  <img src="images/suzhou-visit.jpg" width="1440" height="1080" loading="lazy" alt="Our group in front of a public health map at the Suzhou Municipal Health Commission">
+                </button>
+                <figcaption>Suzhou Municipal Health Commission</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
         <article>
           <div class="date">Jun – Aug 2024</div>
           <div>
@@ -465,29 +496,53 @@
       <h2 id="beyond-title">Beyond Research</h2>
       <div class="stories">
         <article>
-          <figure><img src="images/aranya.jpg" width="1267" height="713" alt="Our team on the sand in front of the installation at the Aranya Theater Festival" loading="lazy"></figure>
+          <figure><button class="cover snapshot" type="button" aria-label="Enlarge the Aranya photo" data-caption="Migratory Birds 300, Aranya Theater Festival"><img src="images/aranya.jpg" width="1267" height="713" alt="Our team on the beach with the installation at the Aranya Theater Festival" loading="lazy"></button></figure>
           <h3>Music by the sea</h3>
-          <p>At the Aranya Theater Festival, I worked with artists, actors and directors on an installation for <em>Migratory Birds 300</em>. I used AI to help compose music for different parts of the installation.</p>
+          <p>At the Aranya Theater Festival, I played saxophone to accompany the artists in <em>Migratory Birds 300</em>. I worked with actors and directors on the installation you see here, right on the beach.</p>
+        </article>
+        <article id="celn">
+          <figure><button class="cover snapshot" type="button" aria-label="Enlarge the CELN workshop photo" data-caption="A CELN workshop at XJTLU"><img src="images/workshop.jpg" width="1267" height="950" alt="Students with laptops gathered around a table at a CELN workshop" loading="lazy"></button></figure>
+          <h3>From shared notes to <a href="https://engage.xjtlu.edu.cn/en/club/439415d3-80f9-41de-959d-228df019bbe2" target="_blank" rel="noopener">CELN</a></h3>
+          <p>At XJTLU, Taimingwang Liu<span lang="zh-Hans">（刘太明望）</span>, Yingxue Su<span lang="zh-Hans">（苏映雪）</span> and I started swapping course notes. That’s how our club began.</p>
+          <p>As vice president, Taimingwang helped me structure the club, ran our website and led workshops. Yingxue headed the academic team, compiled study guides and introduced members to research.</p>
         </article>
         <article>
-          <figure><img src="images/workshop.jpg" width="1267" height="950" alt="Students with laptops gathered around a table at a CELN workshop" loading="lazy"></figure>
-          <h3>From notes to workshops</h3>
-          <p>At XJTLU, two classmates and I started sharing our course notes. That small exchange grew into <a href="https://engage.xjtlu.edu.cn/en/club/439415d3-80f9-41de-959d-228df019bbe2" target="_blank" rel="noopener">CELN</a>, a student club where we ran workshops and taught one another what we were learning.</p>
-        </article>
-        <article>
-          <figure><img class="clumsy" src="images/clumsy.png" width="497" height="408" alt="Our illustration of Clumsy, a little wheeled robot with a square head" loading="lazy"></figure>
+          <figure><img class="clumsy" src="images/clumsy.png" width="497" height="408" alt="Our illustration of Clumsy, a small wheeled robot with a square head" loading="lazy"></figure>
           <h3>Clumsy <span lang="zh-Hans">笨笨</span></h3>
-          <p>In the makerspace on the Taicang campus, my friends and I built a little robot car. We got it moving, taught it to follow voice commands and began experimenting with computer vision.</p>
+          <p>Inspired by <em>The Wandering Earth</em>, Taimingwang Liu led our team in building a little robot in the makerspace on XJTLU’s Taicang campus. We taught Clumsy to follow voice commands and began experimenting with computer vision.</p>
         </article>
       </div>
+      <article id="d3022" aria-labelledby="office-title">
+        <div>
+          <h3 id="office-title">Life in D3022</h3>
+          <p>We’ve since moved out of our office at XJTLU. You could always tell which desk was mine by the crowd of stuffed animals around the keyboard.</p>
+          <blockquote>“We leave pieces of ourselves in every corner here.”<cite>From the wall in D3022</cite></blockquote>
+        </div>
+        <div class="album">
+          <figure>
+            <button class="cover snapshot" type="button" aria-label="Enlarge the group photo in D3022" data-caption="My friends and I in D3022, XJTLU">
+              <img src="images/d3022-friends.jpg" width="1266" height="839" loading="lazy" alt="Six of us in the office in front of a wall covered in handwritten farewell messages">
+            </button>
+            <figcaption>Friends in D3022</figcaption>
+          </figure>
+          <figure>
+            <button class="cover snapshot" type="button" aria-label="Enlarge the photo of my desk" data-caption="My desk in D3022, XJTLU">
+              <img src="images/d3022-desk.jpg" width="1267" height="950" loading="lazy" alt="My corner desk in D3022, with two monitors surrounded by plush toys and campus souvenirs">
+            </button>
+            <figcaption>My corner of the office</figcaption>
+          </figure>
+        </div>
+      </article>
     </section>
     <aside id="visitors" aria-labelledby="visitor-title" hidden>
-      <div><h2 id="visitor-title">Visitors</h2>
-        <p>Map and page views by <a href="https://info.flagcounter.com/HeoI" target="_blank" rel="noopener noreferrer">Flag Counter</a>.</p>
-        <p>The map uses IP addresses to estimate visitors’ countries. <a href="https://www.flagcounter.com/privacy.html" target="_blank" rel="noopener noreferrer">Privacy policy</a></p>
+      <div class="map-copy">
+        <h2 id="visitor-title">Visitors</h2>
+        <p>The flags show where my readers are around the world. Page views include repeat visits.</p>
+        <a class="map-stats" href="https://info.flagcounter.com/HeoI" target="_blank" rel="noopener noreferrer">View visitor statistics <span aria-hidden="true">↗</span></a>
+        <p class="privacy">Flag Counter estimates countries by IP address. <a href="https://www.flagcounter.com/privacy.html" target="_blank" rel="noopener noreferrer">Privacy policy</a></p>
       </div>
-      <a class="map" href="https://info.flagcounter.com/HeoI" target="_blank" rel="noopener noreferrer" aria-label="View visitor statistics on Flag Counter">
-        <img data-map="https://s05.flagcounter.com/map/HeoI/size_s/txt_583625/border_FFFFFF/pageviews_1/viewers_3/flags_0/" alt="World map and page views for Yiheng Zhong’s website" referrerpolicy="no-referrer" width="400" height="205">
+      <a class="map" href="https://info.flagcounter.com/HeoI" target="_blank" rel="noopener noreferrer" aria-label="Open the world map and page views on Flag Counter">
+        <img data-map="https://s05.flagcounter.com/map/HeoI/size_m/txt_583625/border_FFFFFF/pageviews_1/viewers_3/flags_0/" alt="World map of visitor countries and page views for Yiheng Zhong’s website" referrerpolicy="no-referrer" width="600" height="305">
       </a>
     </aside>
   </main>
