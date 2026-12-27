@@ -177,14 +177,65 @@
     canvas.scrollLeft = 0;
     canvas.scrollTop = 0;
   }
+  const album = find('#cb-album');
+  const slides = all('#cb-album .cb-strip button');
+  let current = 0;
+  function displayPhoto(button, label = '') {
+    const image = button.querySelector('img').cloneNode();
+    image.loading = 'eager';
+    find('#figure-title').textContent = label + button.dataset.caption;
+    canvas.replaceChildren(image);
+    setZoom(false);
+    if (!viewer.open) viewer.showModal();
+  }
+  function showSlide(index) {
+    slides[current].removeAttribute('aria-current');
+    current = (index + slides.length) % slides.length;
+    const slide = slides[current];
+    slide.setAttribute('aria-current', 'true');
+    album.hidden = false;
+    displayPhoto(slide, (current + 1) + ' / ' + slides.length + ' · ');
+    const strip = slide.parentElement;
+    strip.scrollLeft = slide.offsetLeft - (strip.clientWidth - slide.offsetWidth) / 2;
+  }
+  if (album && slides.length) {
+    const open = find('#cb-open');
+    open.hidden = false;
+    open.addEventListener('click', () => showSlide(0));
+    slides.forEach((slide, i) => slide.addEventListener('click', () => showSlide(i)));
+    find('#cb-prev').addEventListener('click', () => showSlide(current - 1));
+    find('#cb-next').addEventListener('click', () => showSlide(current + 1));
+    viewer.addEventListener('keydown', ev => {
+      if (album.hidden || canvas.classList.contains('zoomed') || ev.altKey || ev.metaKey) return;
+      if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+      ev.preventDefault();
+      showSlide(current + (ev.key === 'ArrowRight' ? 1 : -1));
+      if (ev.target.closest('.cb-strip')) slides[current].focus({preventScroll:true});
+    });
+    let start;
+    canvas.addEventListener('touchstart', ev => {
+      start = !album.hidden && !canvas.classList.contains('zoomed') && ev.touches.length === 1
+        ? ev.touches[0] : null;
+    }, {passive:true});
+    canvas.addEventListener('touchend', ev => {
+      if (!start || ev.touches.length) return;
+      const end = ev.changedTouches[0];
+      const dx = end.clientX - start.clientX;
+      if (Math.abs(dx) > Math.max(48, Math.abs(end.clientY - start.clientY) * 1.5)) {
+        showSlide(current + (dx < 0 ? 1 : -1));
+      }
+      start = null;
+    }, {passive:true});
+    viewer.addEventListener('close', () => { album.hidden = true; });
+  }
   for (const cover of all('.cover')) {
     cover.addEventListener('click', () => {
-      const image = cover.querySelector('img').cloneNode();
-      image.loading = 'eager';
-      find('#figure-title').textContent = cover.dataset.caption;
-      canvas.replaceChildren(image);
-      setZoom(false);
-      viewer.showModal();
+      if (cover.closest('#cb-basement')) {
+        const index = slides.findIndex(s => s.firstElementChild.src === cover.querySelector('img').src);
+        if (index !== -1) return showSlide(index);
+      }
+      if (album) album.hidden = true;
+      displayPhoto(cover);
     });
   }
   zoom.addEventListener('click', () => setZoom(!canvas.classList.contains('zoomed')));

@@ -728,8 +728,7 @@ nav a[aria-current=page]{font-weight:600}
 .stories{display:block;margin:0}
 .stories article{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center;gap:clamp(2.55rem,6.8vw,6rem);padding:0 .76rem .7rem}
 .stories article+article,#d3022{border-top:1px solid var(--rule);margin-top:clamp(2.4rem,5vw,4.2rem);padding-top:clamp(2.75rem,5.35vw,4.5rem)}
-.stories article:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.07fr)}
-.stories article:nth-child(even) figure{order:2;transform:rotate(1.6deg)}
+.stories article#celn figure{order:2;transform:rotate(1.6deg)}
 .stories figure{display:block;aspect-ratio:auto;padding:clamp(.54rem,1.05vw,.9rem);transform:rotate(-1.45deg);box-shadow:1px 3px 5px #4523150d,1px 12px 26px #45231512}
 .stories img{height:auto;object-fit:contain}
 .stories figcaption{margin:.9rem 0 .15rem;text-align:center;font:italic clamp(1.05rem,1.45vw,1.24rem)/1.25 var(--serif);color:#725137}
@@ -752,7 +751,7 @@ nav a[aria-current=page]{font-weight:600}
 }
 @media (max-width:740px){
  .stories article,.stories article#celn,#music,#clumsy,#d3022{grid-template-columns:minmax(0,1fr);padding-inline:0;gap:1.65rem}
- .stories article:nth-child(even) figure{order:0}
+ .stories article#celn figure{order:0}
  .stories article{padding-bottom:0}
  .stories figure{width:98%;max-width:28rem;margin:auto}
  .stories figcaption{margin:.63rem 0 .1rem;font-size:1rem}
@@ -764,7 +763,7 @@ nav a[aria-current=page]{font-weight:600}
 }
 @media print{
  .stories article,#d3022{break-inside:avoid}
- .stories figure,.stories article:nth-child(even) figure{transform:none}
+ .stories figure,.stories article#celn figure{transform:none}
  .all-link,.degrees .more-link{display:none}
 }
 /* Full-frame prints, with a shared image height for the two lead photographs. */
@@ -831,4 +830,48 @@ nav a[aria-current=page]{font-weight:600}
 @media print{
  #d3022 .album figure:nth-child(n){transform:none}
  .festival-roll{break-inside:avoid}
+}
+
+/* CB Basement — three prints and a browsable contact sheet. */
+#cb-basement{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(2.4rem,5.1vw,4.4rem)}
+.cb-prints{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:clamp(.9rem,1.4vw,1.35rem)}
+.cb-prints figure{width:100%;max-width:none;padding:clamp(.45rem,.8vw,.72rem);margin:0}
+.cb-prints figure:nth-child(2){transform:rotate(.9deg)}
+.cb-prints figure:last-child{grid-area:1/2/3/3;transform:rotate(1.6deg)}
+.cb-prints figcaption{font-size:clamp(1rem,1.4vw,1.2rem);margin:.65rem 0 .14rem}
+#cb-open .gallery-stack i:first-child{background-image:url("images/cb-session.jpg")}
+#cb-open .gallery-stack i:nth-child(2){background-image:url("images/cb-first-show.jpg")}
+#cb-open .gallery-stack i:last-child{background-image:url("images/cb-friends.jpg")}
+#figure-viewer[open]:has(#cb-album:not([hidden])){display:flex;flex-direction:column;background:var(--paper)}
+#figure-viewer[open]:has(#cb-album:not([hidden])) #figure-canvas{padding:.25rem .5rem;max-height:none;flex:1;min-height:0}
+#figure-viewer[open]:has(#cb-album:not([hidden])) #figure-canvas:not(.zoomed) img{max-height:calc(95dvh - 10rem);height:calc(95dvh - 10rem)}
+#cb-album{display:flex;align-items:center;gap:.4rem;order:3;flex:none;padding:.36rem .45rem;border-top:1px solid var(--rule);margin-top:.25rem}
+#cb-album>button{height:3rem;min-width:2.75rem;font-size:1.55rem;color:var(--accent)}
+.cb-strip{flex:1;min-width:0;position:relative;display:flex;gap:.38rem;overflow-x:auto;overscroll-behavior:contain;padding:.33rem;scrollbar-width:thin}
+#cb-album .cb-strip button{width:3.8rem;height:2.98rem;flex:none;padding:0;border-radius:.1rem;opacity:.68}
+#cb-album .cb-strip button:is([aria-current],:hover,:focus-visible){opacity:1}
+#cb-album .cb-strip button[aria-current]{outline:2px solid var(--accent);outline-offset:2px}
+.cb-strip img{width:100%;height:100%;display:block;object-fit:cover}
+@media(max-width:960px){
+ #cb-basement{grid-template-columns:minmax(0,1fr);padding-inline:0;gap:2rem}
+ .cb-prints,#cb-basement .story-text{width:min(100%,40rem);margin-inline:auto}
+ .cb-prints{max-width:32rem}
+}
+@media(max-width:740px){
+ #cb-basement{gap:1.7rem}
+ .cb-prints{gap:clamp(.59rem,2.75vw,1rem)}
+ .cb-prints figure{padding:clamp(.31rem,1.4vw,.56rem)}
+ .cb-prints figcaption{font-size:clamp(.86rem,3.6vw,1.06rem);margin:.46rem 0 .1rem}
+ .figure-tools{gap:.26rem;padding-inline:.64rem}
+ #cb-album{padding-inline:.18rem;gap:.18rem}
+ #cb-album .cb-strip button{width:3.35rem}
+}
+@media(max-height:470px){
+ #cb-album{padding-block:0;margin-top:0}
+ #cb-album .cb-strip button{height:2.4rem;min-height:0}
+ #figure-viewer[open]:has(#cb-album:not([hidden])) #figure-canvas:not(.zoomed) img{max-height:calc(95dvh - 7.9rem);height:calc(95dvh - 7.9rem)}
+}
+@media print{
+ #cb-open{display:none}
+ .cb-prints figure:nth-child(n){transform:none}
 }
