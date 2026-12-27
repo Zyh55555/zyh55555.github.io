@@ -30,7 +30,7 @@
     } catch {}
   </script>
   <link rel="icon" href="images/yz.svg?v=cloister" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=folio-2">
+  <link rel="stylesheet" href="style.css?v=folio-3">
   <script defer src="main.js?v=folio-1"></script>
 </head>
 <body id="top" data-page="beyond">
@@ -60,41 +60,49 @@
       <h1 class="page-title" id="beyond-title">Beyond Research</h1>
       <div class="stories">
         <article id="music">
-          <figure><button class="cover snapshot" type="button" aria-label="Enlarge the Aranya photo" data-caption="Migratory Birds 300, Aranya Theater Festival"><img src="images/aranya.jpg" width="1267" height="713" alt="Our team on the beach with the installation at the Aranya Theater Festival" fetchpriority="high"></button><figcaption>Aranya Theater Festival, June 2025</figcaption></figure>
+          <div class="festival-pair" role="group" aria-label="Live music and the Before and After poster">
+            <figure>
+              <button class="cover snapshot" type="button" aria-label="Enlarge the live performance photo" data-caption="Playing saxophone on the beach at Aranya">
+                <img src="images/aranya-live.jpg" width="1080" height="810" fetchpriority="high" alt="The saxophonist and guitarist seated on the sand facing a performer at Aranya">
+              </button>
+              <figcaption>Saxophone and guitar on the sand</figcaption>
+            </figure>
+            <figure>
+              <button class="cover snapshot" type="button" aria-label="Enlarge the Before and After poster" data-caption="Before and After (之前之后) · Migratory Birds 300">
+                <img src="images/before-and-after.jpg" width="1280" height="1708" loading="eager" alt="Poster for 之前之后 showing two figures balancing a glass sphere above the water">
+              </button>
+              <figcaption><span lang="zh-Hans">之前之后</span> · Poster</figcaption>
+            </figure>
+          </div>
           <div class="story-text">
             <h2>Music by the sea</h2>
             <p>At the 2025 Aranya Theater Festival, I joined <span lang="zh-Hans">七九〇二</span> (7902) as their saxophonist for <em>Migratory Birds 300</em> <span lang="zh-Hans">（候鸟300）</span>.</p>
             <p>I played alongside the group’s four members, <span lang="zh-Hans">李和</span>, <span lang="zh-Hans">陈凌云</span>, <span lang="zh-Hans">王晨旭</span> and <span lang="zh-Hans">刘帅儿</span>. We performed two pieces, <em>Before and After</em> <span lang="zh-Hans">（之前之后）</span> and <em>BOXING LOVE</em>.</p>
+            <button class="info gallery-toggle" type="button" aria-controls="aranya-gallery" aria-expanded="false" hidden>
+              <span class="gallery-stack" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="show-more">More from Aranya (3)</span><span class="show-less">Show less</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+            </button>
           </div>
-          <div class="festival-roll" role="group" aria-label="Posters and photographs from Aranya">
-            <div class="posters">
-              <figure>
-                <button class="cover snapshot" type="button" aria-label="Enlarge the Before and After poster" data-caption="Before and After (之前之后) · Migratory Birds 300">
-                  <img src="images/before-and-after.jpg" width="1280" height="1708" loading="lazy" alt="Poster for 之前之后 showing two figures balancing a glass sphere above the water">
-                </button>
-                <figcaption><span lang="zh-Hans">之前之后</span> · Poster</figcaption>
-              </figure>
-              <figure>
-                <button class="cover snapshot" type="button" aria-label="Enlarge the BOXING LOVE poster" data-caption="BOXING LOVE · Migratory Birds 300">
-                  <img src="images/boxing-love.jpg" width="1024" height="1024" loading="lazy" alt="A red boxing glove above rippling water, framed by painted animals on the BOXING LOVE poster">
-                </button>
-                <figcaption>BOXING LOVE · Poster</figcaption>
-              </figure>
-            </div>
-            <div class="performances">
-              <figure>
-                <button class="cover snapshot" type="button" aria-label="Enlarge the live performance photo" data-caption="Playing saxophone on the beach at Aranya">
-                  <img src="images/aranya-live.jpg" width="1080" height="810" loading="lazy" alt="The saxophonist and guitarist seated on the sand facing a performer at Aranya">
-                </button>
-                <figcaption>Saxophone and guitar on the sand</figcaption>
-              </figure>
-              <figure>
-                <button class="cover snapshot" type="button" aria-label="Enlarge the curtain call photo" data-caption="Curtain call at the Aranya Theater Festival">
-                  <img src="images/aranya-bows.jpg" width="1498" height="1080" loading="lazy" alt="Seven performers holding hands on the beach beneath a hazy sun">
-                </button>
-                <figcaption>Curtain call on the beach</figcaption>
-              </figure>
-            </div>
+          <div id="aranya-gallery" class="festival-roll" role="group" aria-label="More from the Aranya Theater Festival">
+            <figure>
+              <button class="cover snapshot" type="button" aria-label="Enlarge the Aranya photo" data-caption="Migratory Birds 300, Aranya Theater Festival">
+                <img src="images/aranya.jpg" width="1267" height="713" alt="Our team on the beach with the installation at the Aranya Theater Festival" loading="lazy">
+              </button>
+              <figcaption>Aranya Theater Festival, June 2025</figcaption>
+            </figure>
+            <figure>
+              <button class="cover snapshot" type="button" aria-label="Enlarge the BOXING LOVE poster" data-caption="BOXING LOVE · Migratory Birds 300">
+                <img src="images/boxing-love.jpg" width="1024" height="1024" loading="lazy" alt="A red boxing glove above rippling water, framed by painted animals on the BOXING LOVE poster">
+              </button>
+              <figcaption>BOXING LOVE · Poster</figcaption>
+            </figure>
+            <figure>
+              <button class="cover snapshot" type="button" aria-label="Enlarge the curtain call photo" data-caption="Curtain call at the Aranya Theater Festival">
+                <img src="images/aranya-bows.jpg" width="1498" height="1080" loading="lazy" alt="Seven performers holding hands on the beach beneath a hazy sun">
+              </button>
+              <figcaption>Curtain call on the beach</figcaption>
+            </figure>
           </div>
         </article>
         <article id="celn">
