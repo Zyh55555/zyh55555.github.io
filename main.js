@@ -84,7 +84,23 @@
       clearTimeout(deadline);
       visitors.hidden = !ready;
       visitors.style.removeProperty('visibility');
-      if (ready && location.hash === '#visitors') {
+      if (!ready) return;
+
+      // MapMyVisitors measures its graphic only once. Resize the whole drawing
+      // (including its markers) without reloading the counter on rotation.
+      const graphic = map.querySelector('.mapmyvisitors-map');
+      if (graphic && typeof ResizeObserver !== 'undefined') {
+        const fit = () => {
+          if (map.clientWidth && graphic.offsetWidth) {
+            graphic.style.zoom = Math.min(1, map.clientWidth / graphic.offsetWidth);
+          }
+        };
+        fit();
+        new ResizeObserver(fit).observe(map);
+      }
+      const stats = map.querySelector('a[href^="http://mapmyvisitors.com/"]');
+      if (stats) stats.protocol = 'https:';
+      if (location.hash === '#visitors') {
         visitors.scrollIntoView({block:'start',behavior:'instant'});
       }
     }

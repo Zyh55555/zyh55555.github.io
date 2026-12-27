@@ -38,4 +38,4 @@ The Yale and XJTLU shields are decorative illustrations beside the corresponding
 
 ## Visitor statistics
 
-The public home page loads MapMyVisitors once, only on zyh55555.github.io and only if Do Not Track and Global Privacy Control are off. Local previews do not count. If the widget cannot load, its section disappears. Pageviews include revisits and start from the switch to MapMyVisitors. The [old Flag Counter](https://info.flagcounter.com/HeoI) is a separate series. The data-map-id attribute holds the public ID for [this website’s map](https://mapmyvisitors.com/web/1ca8y).
+The public home page loads MapMyVisitors once, only on zyh55555.github.io and only if Do Not Track and Global Privacy Control are off. Resizing the map or switching themes reuses the loaded widget. Local previews do not count. If the widget cannot load, its section disappears. Pageviews include revisits and start from the switch to MapMyVisitors. The [old Flag Counter](https://info.flagcounter.com/HeoI) is a separate series. The data-map-id attribute holds the public ID for [this website’s map](https://mapmyvisitors.com/web/1ca8y).
