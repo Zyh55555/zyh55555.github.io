@@ -5,7 +5,7 @@ Personal academic website hosted at [zyh55555.github.io](https://zyh55555.github
 | Page | Contents |
 | ---- | -------- |
 | `index.html` | Introduction, recent news, four featured papers, education and the visitor map |
-| `publications.html` | Full bibliography, figures, filters, paper details and copyable BibTeX |
+| `publications.html` | Research focus, full bibliography, figures, filters, paper details and copyable BibTeX |
 | `experience.html` | Education, research, internships and health informatics field visits |
 | `honors.html` | Awards, reviewing, leadership and community service |
 | `beyond.html` | Aranya, CELN, Clumsy and D3022 |
@@ -22,7 +22,7 @@ Personal academic website hosted at [zyh55555.github.io](https://zyh55555.github
 
 ## Images
 
-The profile photograph is in `images/yiheng-zhong.webp`. The homepage uses a silent, stabilized three-second video of Yale Old Campus in autumn. Edit the postcard caption in `index.html` and the desktop frame and mobile placement in `style.css`. The static poster is displayed for visitors who prefer reduced motion. The four selected publications use the original figures from the papers and project page. Each preview opens a larger view.
+The profile photograph is in `images/yiheng-zhong.webp`. The homepage uses a silent, stabilized three-second video of Yale Old Campus in autumn. Edit the postcard caption in `index.html` and the desktop frame and mobile placement in `style.css`. The static poster is displayed for visitors who prefer reduced motion. The three research questions at the top of the publication list have inline, theme-aware SVG illustrations. These are schematics, not patient data or experiment results. The four selected papers use original vector summaries in images/ (named after each article ID). The picture source is the summary and its img points to the full paper figure, which main.js opens in the viewer. Keep both pages in sync.
 
 - `segmentation.webp` — [PG-SAM](https://doi.org/10.1109/BIBM66473.2025.11356599), Figure 2.
 - `memory.webp` — [WorldMemArena](https://worldmemarena-mem.github.io/), Action–World Interaction Loop overview.
