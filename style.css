@@ -856,7 +856,7 @@ nav a[aria-current=page]{font-weight:600}
 #figure-viewer.cb-view .figure-tools{
   grid-area:tools;padding:.54rem .35rem;gap:.8rem;border:0;background:transparent
 }
-.cb-view #figure-title{font:normal clamp(1rem,1.52vw,1.35rem)/1.2 var(--serif);text-wrap:balance}
+.cb-view #figure-title{word-break:keep-all;font:normal clamp(1rem,1.52vw,1.35rem)/1.2 var(--serif);text-wrap:balance}
 #cb-count{white-space:nowrap;color:#e3bd99;font-size:.87rem;letter-spacing:.055em;
   padding-right:.84rem;border-right:1px solid #f2dfc340;font-variant-numeric:tabular-nums}
 .cb-view .figure-tools button,#cb-album>button{
