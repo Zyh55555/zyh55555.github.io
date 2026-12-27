@@ -30,8 +30,8 @@
     } catch {}
   </script>
   <link rel="icon" href="images/yz.svg?v=cloister" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=cb-1">
-  <script defer src="main.js?v=cb-1"></script>
+  <link rel="stylesheet" href="style.css?v=cb-2">
+  <script defer src="main.js?v=cb-2"></script>
 </head>
 <body id="top" data-page="beyond">
   <a class="skip" href="#content">Skip to content</a>
@@ -108,16 +108,16 @@
         <article id="cb-basement" aria-labelledby="cb-title">
           <div class="cb-prints" role="group" aria-label="From CB Basement to the stage">
             <figure>
-              <button type="button" class="cover snapshot" aria-label="Enlarge photo · The shop in the North–South passage" aria-haspopup="dialog" data-caption="The shop in the North–South passage">
-                <img src="images/cb-door.jpg" width="1440" height="1080" loading="lazy" alt="The CB地下室 sign over glass doors covered in gig posters">
+              <button type="button" class="cover snapshot" aria-label="Enlarge photo · Recording at CB Basement" aria-haspopup="dialog" data-caption="Recording at CB Basement">
+                <img src="images/cb-session.jpg" width="1440" height="1080" loading="lazy" alt="Recording saxophone at CB Basement, with headphones and a microphone at the studio desk">
               </button>
-              <figcaption>The shopfront</figcaption>
+              <figcaption>Recording session</figcaption>
             </figure>
             <figure>
-              <button type="button" class="cover snapshot" aria-label="Enlarge photo · Rehearsal · September 22, 2022" aria-haspopup="dialog" data-caption="Rehearsal · September 22, 2022">
-                <img src="images/cb-practice.jpg" width="1620" height="1080" loading="lazy" alt="Black and white photograph of a saxophonist and drummer in a poster-lined rehearsal room">
+              <button type="button" class="cover snapshot" aria-label="Enlarge photo · Guitars in the studio" aria-haspopup="dialog" data-caption="Guitars in the studio">
+                <img src="images/cb-cases.jpg" width="940" height="940" loading="lazy" alt="Guitars and instrument cases leaning against the wall">
               </button>
-              <figcaption>In rehearsal</figcaption>
+              <figcaption>Guitars in the studio</figcaption>
             </figure>
             <figure>
               <button type="button" class="cover snapshot" aria-label="Enlarge photo · Nihilism Lab on stage" aria-haspopup="dialog" data-caption="Nihilism Lab on stage">
@@ -198,25 +198,27 @@
   </div></footer>
   <dialog id="figure-viewer" aria-labelledby="figure-title">
     <div class="figure-tools">
+      <span id="cb-count" hidden></span>
       <strong id="figure-title" aria-live="polite"></strong>
       <button id="figure-zoom" type="button" aria-pressed="false">Zoom in</button>
       <button id="figure-close" type="button" aria-label="Close figure" autofocus>×</button>
     </div>
+    <div id="figure-canvas" tabindex="0" role="region" aria-label="Enlarged image"></div>
     <div id="cb-album" aria-label="CB Basement photos and posters" role="group" hidden>
         <button type="button" id="cb-prev" aria-label="Previous photo">←</button>
         <div class="cb-strip">
+          <button type="button" data-caption="Recording at CB Basement" aria-label="Recording at CB Basement"><img src="images/cb-session.jpg" width="1440" height="1080" loading="lazy" alt="Recording saxophone at CB Basement, with headphones and a microphone at the studio desk"></button>
+          <button type="button" data-caption="Guitars in the studio" aria-label="Guitars in the studio"><img src="images/cb-cases.jpg" width="940" height="940" loading="lazy" alt="Guitars and instrument cases leaning against the wall"></button>
+          <button type="button" data-caption="Nihilism Lab on stage" aria-label="Nihilism Lab on stage"><img src="images/cb-live.jpg" width="1080" height="1620" loading="lazy" alt="A guitarist and a saxophonist playing back to back in front of red band artwork"></button>
           <button type="button" data-caption="The shop in the North–South passage" aria-label="The shop in the North–South passage"><img src="images/cb-door.jpg" width="1440" height="1080" loading="lazy" alt="The CB地下室 sign over glass doors covered in gig posters"></button>
           <button type="button" data-caption="A full house" aria-label="A full house"><img src="images/cb-friends.jpg" width="1080" height="1620" loading="lazy" alt="Friends gathered around the keyboard and sitting in the doorway of the studio"></button>
           <button type="button" data-caption="Rehearsal · September 22, 2022" aria-label="Rehearsal · September 22, 2022"><img src="images/cb-practice.jpg" width="1620" height="1080" loading="lazy" alt="Black and white photograph of a saxophonist and drummer in a poster-lined rehearsal room"></button>
-          <button type="button" data-caption="Nihilism Lab on stage" aria-label="Nihilism Lab on stage"><img src="images/cb-live.jpg" width="1080" height="1620" loading="lazy" alt="A guitarist and a saxophonist playing back to back in front of red band artwork"></button>
           <button type="button" data-caption="Nihilism Lab · Band artwork" aria-label="Nihilism Lab · Band artwork"><img src="images/cb-artwork.jpg" width="1080" height="1080" loading="lazy" alt="Black brushstrokes spelling 虚无实验室 against layers of red and pink"></button>
           <button type="button" data-caption="Our first show · December 12" aria-label="Our first show · December 12"><img src="images/cb-first-show.jpg" width="1080" height="1527" loading="lazy" alt="Red and white hand-drawn poster for the first Nihilism Lab show"></button>
           <button type="button" data-caption="Our second show · 盛放 · April 16, 2023" aria-label="Our second show · 盛放 · April 16, 2023"><img src="images/cb-showcase.jpg" width="683" height="1707" loading="lazy" alt="Pink programme for MOVIE@XJTLU’s theatre showcase, listing SS Music Studio at FB155"></button>
           <button type="button" data-caption="Playing together" aria-label="Playing together"><img src="images/cb-rehearsal.jpg" width="1440" height="1080" loading="lazy" alt="Musicians playing saxophone, bass, guitar, keyboards and drums in a rehearsal room"></button>
           <button type="button" data-caption="Two saxophones" aria-label="Two saxophones"><img src="images/cb-sax.jpg" width="1440" height="1080" loading="lazy" alt="A seated musician holding a large saxophone with another beside it"></button>
-          <button type="button" data-caption="At the microphone" aria-label="At the microphone"><img src="images/cb-session.jpg" width="1440" height="1080" loading="lazy" alt="A saxophonist wearing headphones plays into a microphone at the studio desk"></button>
           <button type="button" data-caption="Brass and keys" aria-label="Brass and keys"><img src="images/cb-trumpet.jpg" width="1080" height="1440" loading="lazy" alt="A trumpet on a stand in front of a keyboard, in black and white"></button>
-          <button type="button" data-caption="A parking spot for every guitar" aria-label="A parking spot for every guitar"><img src="images/cb-cases.jpg" width="940" height="940" loading="lazy" alt="Guitars and instrument cases leaning against the wall"></button>
           <button type="button" data-caption="Inside CB Basement" aria-label="Inside CB Basement"><img src="images/cb-studio.jpg" width="1441" height="1080" loading="lazy" alt="A keyboard, two speakers and a desk beneath the record collection"></button>
           <button type="button" data-caption="The record wall" aria-label="The record wall"><img src="images/cb-records.jpg" width="1441" height="1080" loading="lazy" alt="Rows of album covers and CDs on clear shelves"></button>
           <button type="button" data-caption="A corner of the studio" aria-label="A corner of the studio"><img src="images/cb-art.jpg" width="1080" height="1441" loading="lazy" alt="Black and white artwork above two record sleeves beside the projector"></button>
@@ -228,7 +230,6 @@
         </div>
         <button type="button" id="cb-next" aria-label="Next photo">→</button>
       </div>
-    <div id="figure-canvas" tabindex="0" role="region" aria-label="Enlarged image"></div>
   </dialog>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog id="manual-copy" aria-labelledby="copy-title"><h3 id="copy-title">Copy text</h3><textarea readonly aria-labelledby="copy-title"></textarea><form method="dialog"><button>Close</button></form></dialog>

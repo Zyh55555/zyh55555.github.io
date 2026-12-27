@@ -170,20 +170,40 @@
   if (!viewer) return;
   const canvas = find('#figure-canvas');
   const zoom = find('#figure-zoom');
-  function setZoom(on) {
+  function setZoom(on, point) {
+    const photo = canvas.querySelector('img');
+    const isAlbum = viewer.classList.contains('cb-view');
+    const before = on && isAlbum && photo ? photo.getBoundingClientRect() : null;
     canvas.classList.toggle('zoomed', on);
     zoom.textContent = on ? 'Fit' : 'Zoom in';
     zoom.setAttribute('aria-pressed', String(on));
-    canvas.scrollLeft = 0;
-    canvas.scrollTop = 0;
+    if (!before || !before.width || !before.height) {
+      canvas.style.removeProperty('--detail-width');
+      canvas.scrollLeft = canvas.scrollTop = 0;
+      return;
+    }
+    // Keep the point under the cursor in view. The toolbar zooms around the centre.
+    const x = point ? (point.clientX - before.left) / before.width : .5;
+    const y = point ? (point.clientY - before.top) / before.height : .5;
+    canvas.style.setProperty('--detail-width', Math.round(before.width * 2.25) + 'px');
+    const area = canvas.getBoundingClientRect();
+    canvas.scrollLeft = photo.offsetWidth * x - (point ? point.clientX - area.left : area.width / 2);
+    canvas.scrollTop = photo.offsetHeight * y - (point ? point.clientY - area.top : area.height / 2);
   }
   const album = find('#cb-album');
   const slides = all('#cb-album .cb-strip button');
   let current = 0;
-  function displayPhoto(button, label = '') {
+  function displayPhoto(button) {
     const image = button.querySelector('img').cloneNode();
     image.loading = 'eager';
-    find('#figure-title').textContent = label + button.dataset.caption;
+    const inAlbum = album && !album.hidden;
+    viewer.classList.toggle('cb-view', !!inAlbum);
+    if (album) {
+      const count = find('#cb-count');
+      count.hidden = !inAlbum;
+      count.textContent = inAlbum ? (current + 1) + ' / ' + slides.length : '';
+    }
+    find('#figure-title').textContent = button.dataset.caption;
     canvas.replaceChildren(image);
     setZoom(false);
     if (!viewer.open) viewer.showModal();
@@ -194,7 +214,7 @@
     const slide = slides[current];
     slide.setAttribute('aria-current', 'true');
     album.hidden = false;
-    displayPhoto(slide, (current + 1) + ' / ' + slides.length + ' · ');
+    displayPhoto(slide);
     const strip = slide.parentElement;
     strip.scrollLeft = slide.offsetLeft - (strip.clientWidth - slide.offsetWidth) / 2;
   }
@@ -226,7 +246,11 @@
       }
       start = null;
     }, {passive:true});
-    viewer.addEventListener('close', () => { album.hidden = true; });
+    viewer.addEventListener('close', () => {
+      album.hidden = true;
+      find('#cb-count').hidden = true;
+      viewer.classList.remove('cb-view');
+    });
   }
   for (const cover of all('.cover')) {
     cover.addEventListener('click', () => {
@@ -240,7 +264,10 @@
   }
   zoom.addEventListener('click', () => setZoom(!canvas.classList.contains('zoomed')));
   canvas.addEventListener('click', ev => {
-    if (ev.target.tagName === 'IMG') zoom.click();
+    if (ev.target.tagName !== 'IMG') return;
+    if (viewer.classList.contains('cb-view')) {
+      setZoom(!canvas.classList.contains('zoomed'), ev);
+    } else zoom.click();
   });
   find('#figure-close').addEventListener('click', () => viewer.close());
   viewer.addEventListener('click', ev => {
