@@ -30,7 +30,7 @@
     } catch {}
   </script>
   <link rel="icon" href="images/yz.svg?v=cloister" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=research-1">
+  <link rel="stylesheet" href="style.css?v=originals-1">
   <script defer src="main.js?v=folio-1"></script>
 </head>
 <body id="top" data-page="publications">
@@ -89,33 +89,30 @@
           <p>How can models learn features that transfer across biomedical datasets?</p></div>
         </div>
         <div>
-          <svg viewBox="0 0 260 116" role="img" aria-label="PET activity and MRI anatomy aligned in one representation">
-            <defs>
-              <g id="focus-hemi" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M-1 -26C-3 -32 -14 -29 -16 -23Q-24 -20 -23 -13C-31 -5 -27 2 -27 5Q-28 14 -21 18C-21 29 -10 33 -5 30Q-1 30 -1 22Z" fill="currentColor" fill-opacity=".12"/>
-                <path d="M-14 -24Q-15 -15 -9 -13M-23 -14Q-18 -16 -17 -8L-12 -5M-26 -4Q-17 -8 -16 1M-26 6Q-19 6 -17 12M-21 18Q-11 17 -11 24M-7 29Q-5 21 -9 17M-8 -24L-7 -18" fill="none"/>
-                <path d="M-5 -8Q-13 -1 -9 9L-4 11Z" fill="currentColor" stroke="none"/>
+          <svg viewBox="0 0 260 116" role="img" aria-label="Medical images, clinical notes and lab results combined into one feature vector">
+            <g stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" fill="none">
+              <g stroke="var(--line)">
+                <path d="M54 22C110 22 90 58 143 58M96 58H148M54 94C110 94 90 58 143 58M148 58l-6-5m6 5-6 5"/>
               </g>
-              <g id="focus-brain"><use href="#focus-hemi"/><use href="#focus-hemi" transform="scale(-1 1)"/></g>
-              <radialGradient id="focus-uptake"><stop stop-color="#f3c265"/><stop offset=".5" stop-color="#df8449" stop-opacity=".85"/><stop offset="1" stop-color="#c4642b" stop-opacity="0"/></radialGradient>
-              <g id="focus-pet">
-                <use href="#focus-brain" color="var(--copper)"/>
-                <g fill="url(#focus-uptake)"><ellipse cx="-12" cy="-15" rx="12" ry="15"/><ellipse cx="-15" cy="10" rx="13" ry="14"/><ellipse cx="14" cy="-11" rx="14" ry="17"/><circle cx="13" cy="16" r="13"/></g>
+              <use href="#focus-scan-tile" transform="translate(30 22) scale(.81)" color="var(--sea)"/>
+              <g stroke="var(--copper)" transform="translate(54 38)">
+                <path d="M0 3Q0 0 3 0H23L33 10V37Q33 40 30 40H3Q0 40 0 37Z" fill="var(--copper)" fill-opacity=".07"/>
+                <path d="M23 0V10H33M7 10H15M7 18H26M7 24H26M7 30H19"/>
               </g>
-            </defs>
-            <g color="var(--sea)">
-              <use href="#focus-pet" transform="translate(31 47)"/>
-              <use href="#focus-brain" transform="translate(107 47)"/>
-              <g transform="translate(217 55) scale(1.29)">
-                <use href="#focus-brain"/><path d="M0 -36V36M-33 0H33" stroke="var(--line)" stroke-opacity=".52" stroke-dasharray="2 3"/>
-                <g fill="url(#focus-uptake)"><circle cx="-12" cy="-15" r="11"/><circle cx="14" cy="-10" r="10"/><circle cx="13" cy="15" r="11"/><circle cx="-15" cy="11" r="10"/></g>
+              <g transform="translate(11 77)" stroke="var(--sea)">
+                <rect width="38" height="34" rx="4" fill="var(--sea)" fill-opacity=".05"/>
+                <path d="M6 9H32M6 17H32M6 25H32" opacity=".65"/>
+                <g fill="var(--sea)"><circle cx="13" cy="9" r="2.6"/><circle cx="26" cy="17" r="2.6"/><circle cx="20" cy="25" r="2.6"/></g>
+              </g>
+              <path stroke="var(--line)" d="M166 35h-7v46h7m77 0h7V35h-7"/>
+              <g stroke-width="7" stroke="var(--sea)">
+                <path d="M171 54v8m22-17v26m22-18v10m22-15v20"/>
+                <path d="M182 48v20m22-29v38m22-35v32" stroke="var(--copper)"/>
               </g>
             </g>
-            <path d="M64 47h10M69 42v10M142 51h25l-6 -5m6 5 -6 5" stroke="var(--line)" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <g text-anchor="middle" font-family="var(--sans)" font-size="13" font-weight="550" fill="var(--muted)"><text x="31" y="101">PET</text><text x="107" y="101">MRI</text></g>
           </svg>
           <div><h2>Multimodal Learning</h2>
-          <p>How can PET and MRI complement each other in a shared representation?</p></div>
+          <p>How can a shared representation capture what medical images, clinical notes, and lab results each reveal?</p></div>
         </div>
         <div>
           <svg viewBox="0 0 260 116" role="img" aria-label="From incomplete scans and sparse annotations to consistent organ boundaries">
@@ -152,7 +149,7 @@
 
         <h2 id="published">Published &amp; Accepted</h2>
         <!-- pg-sam -->
-        <article id="pg-sam" class="paper published" data-selected="1"><button type="button" class="cover" data-caption="PG-SAM · Figure 2" aria-haspopup="dialog" aria-label="Enlarge PG-SAM · Figure 2" title="Enlarge PG-SAM · Figure 2"><picture><source type="image/svg+xml" srcset="images/pg-sam.svg"><img alt="PG-SAM aligns text and image features, fuses them at multiple scales and iteratively refines a segmentation mask." width="2592" height="788" loading="lazy" src="images/segmentation.webp?v=figures"></picture></button>
+        <article id="pg-sam" class="paper published" data-selected="1">
             <div class="entry">
             <div class="meta"><span class="venue">IEEE BIBM 2025</span><span><span class="status">Published · </span>Regular paper</span></div>
             <h3><a target="_blank" rel="noopener" href="https://doi.org/10.1109/BIBM66473.2025.11356599">PG-SAM: A Fine-Grained Prior-Guided SAM Framework for Prompt-Free Medical Image Segmentation</a></h3>
@@ -161,6 +158,7 @@
             <div class="actions"><a href="https://doi.org/10.1109/BIBM66473.2025.11356599" target="_blank" rel="noopener" aria-label="Paper for pg-sam"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>Paper</a><a href="https://arxiv.org/abs/2503.18227" target="_blank" rel="noopener" aria-label="arXiv for pg-sam"><svg class="icon i-arxiv" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a><a href="https://github.com/logan-0623/PG-SAM" target="_blank" rel="noopener" aria-label="Code for pg-sam"><svg class="icon i-code" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
             <button type="button" class="cite" aria-label="Copy BibTeX for pg-sam (paper)" title="Copy BibTeX for this paper" hidden><span aria-hidden="true">{ }</span> BibTeX</button><button type="button" class="info" aria-controls="pg-sam-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
             <div class="description" id="pg-sam-details"><p>How can a model outline organs without a person drawing a box around each one? I used detailed anatomical descriptions to guide the Segment Anything Model (SAM), built a decoder that combines features at multiple scales, and designed a step that refines the masks. PG-SAM reached 84.79% mean Dice on the Synapse multi-organ CT benchmark.</p><p class="byline"><b>Authors</b> <strong>Yiheng Zhong</strong>, Zihong Luo, Chengzhi Liu, Feilong Tang, Yingzhen Hu, Zelin Peng, Ming Hu, Jionglong Su, Zongyuan Ge, Imran Razzak</p></div></div>
+            <button type="button" class="cover" data-caption="PG-SAM · Figure 2" aria-haspopup="dialog" aria-label="Enlarge PG-SAM · Figure 2" title="Enlarge PG-SAM · Figure 2"><img alt="PG-SAM aligns text and image features, fuses them at multiple scales and iteratively refines a segmentation mask." width="2592" height="788" loading="lazy" src="images/segmentation.webp?v=figures"><span aria-hidden="true">PG-SAM · Figure 2</span></button>
         
             <template class="bib-entry">@inproceedings{zhong2025pgsam,
   title = {{PG-SAM: A Fine-Grained Prior-Guided SAM Framework for Prompt-Free Medical Image Segmentation}},
@@ -174,7 +172,7 @@
 
 
         <!-- worldmemarena -->
-        <article id="worldmemarena" class="paper published" data-selected="1"><button type="button" class="cover" data-caption="WorldMemArena · Action–World Interaction Loop" aria-haspopup="dialog" aria-label="Enlarge WorldMemArena · Action–World Interaction Loop" title="Enlarge WorldMemArena · Action–World Interaction Loop"><picture><source type="image/svg+xml" srcset="images/worldmemarena.svg"><img alt="The WorldMemArena cycle of observation, memory updates, retrieval and action, alongside example tasks and results." width="4554" height="2509" loading="lazy" src="images/memory.webp?v=figures"></picture></button>
+        <article id="worldmemarena" class="paper published" data-selected="1">
             <div class="entry">
             <div class="meta"><span class="venue">NeurIPS 2026</span><span><span class="status">Accepted · </span>Evaluations and Datasets · Poster</span></div>
             <h3><a target="_blank" rel="noopener" href="https://openreview.net/forum?id=o06F424mDf">WorldMemArena: Evaluating Multimodal Agent Memory Through Action–World Interaction</a></h3>
@@ -183,6 +181,7 @@
             <div class="actions"><a href="https://openreview.net/forum?id=o06F424mDf" target="_blank" rel="noopener" aria-label="Paper for worldmemarena"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>Paper</a><a href="https://neurips.cc/virtual/2026/poster/139051" target="_blank" rel="noopener" aria-label="Poster for worldmemarena"><svg class="icon i-globe" aria-hidden="true"><use href="#i-globe"/></svg>Poster</a><a href="https://worldmemarena-mem.github.io/" target="_blank" rel="noopener" aria-label="Project for worldmemarena"><svg class="icon i-globe" aria-hidden="true"><use href="#i-globe"/></svg>Project</a><a href="https://github.com/UCSB-AI/WorldMemArena" target="_blank" rel="noopener" aria-label="Code for worldmemarena"><svg class="icon i-code" aria-hidden="true"><use href="#i-code"/></svg>Code</a>
             <button type="button" class="cite" aria-label="Copy BibTeX for worldmemarena (paper)" title="Copy BibTeX for this paper" hidden><span aria-hidden="true">{ }</span> BibTeX</button><button type="button" class="info" aria-controls="worldmemarena-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
             <div class="description" id="worldmemarena-details"><p>Can an agent remember what changed as it interacts with the world? I reviewed benchmark questions for clues that could give away the answer without testing memory. I also designed figures to explain how we evaluate an agent’s use of past observations.</p><p class="byline"><b>Authors</b> Chengzhi Liu, Yuzhe Yang, Sophia Xiao Pu, Yepeng Liu, Lin Long, Yichen Guo, Nuo Chen, Zhaotian Weng, <strong>Yiheng Zhong</strong>, Angxiao Zong, Elena Kochkina, Simerjot Kaur, Charese Smiley, Xiaomo Liu, James Zou, Sheng Liu, Yuheng Bu, Songyou Peng, Xin Eric Wang</p></div></div>
+            <button type="button" class="cover" data-caption="WorldMemArena · Figure 1" aria-haspopup="dialog" aria-label="Enlarge WorldMemArena · Figure 1" title="Enlarge WorldMemArena · Figure 1"><img alt="The WorldMemArena cycle of observation, memory updates, retrieval and action, alongside example tasks and results." width="4554" height="2509" loading="lazy" src="images/memory.webp?v=figures"><span aria-hidden="true">WorldMemArena · Figure 1</span></button>
         
             <template class="bib-entry">@inproceedings{liu2026worldmemarena,
   title = {{WorldMemArena: Evaluating Multimodal Agent Memory Through Action--World Interaction}},
@@ -196,7 +195,7 @@
 
 
         <!-- saif -->
-        <article id="saif" class="paper published" data-selected="1"><button type="button" class="cover" data-caption="SAIF · Figure 2" aria-haspopup="dialog" aria-label="Enlarge SAIF · Figure 2" title="Enlarge SAIF · Figure 2"><picture><source type="image/svg+xml" srcset="images/saif.svg"><img alt="SAIF tests nearby prompts and thresholds, estimates stability risk and combines predictions using reliability weights." width="2604" height="1706" loading="lazy" src="images/stability.webp?v=figures"></picture></button>
+        <article id="saif" class="paper published" data-selected="1">
             <div class="entry">
             <div class="meta"><span class="venue">IEEE BIBM 2026</span><span><span class="status">Accepted · </span>Short paper</span></div>
             <h3><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2603.13533">SAIF: A Stability-Aware Inference Framework for Medical Image Segmentation with Segment Anything Model</a></h3>
@@ -205,6 +204,7 @@
             <div class="actions"><a href="https://arxiv.org/abs/2603.13533" target="_blank" rel="noopener" aria-label="arXiv for saif"><svg class="icon i-arxiv" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a><a href="https://arxiv.org/pdf/2603.13533" target="_blank" rel="noopener" aria-label="PDF for saif"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a><a href="https://www3.cs.stonybrook.edu/~bibm2026/BIBM2026_Program_Schedule.html#:~:text=SAIF%3A%20A%20Stability-Aware%20Inference%20Framework" target="_blank" rel="noopener" aria-label="Program for saif"><svg class="icon i-book" aria-hidden="true"><use href="#i-book"/></svg>Program</a>
             <button type="button" class="cite" aria-label="Copy BibTeX for saif (paper)" title="Copy BibTeX for this paper" hidden><span aria-hidden="true">{ }</span> BibTeX</button><button type="button" class="info" aria-controls="saif-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
             <div class="description" id="saif-details"><p>Slight changes to a bounding box can shift the outline a model predicts. I helped design a method that checks which predictions stay consistent as the box and decision threshold change. I also helped plan tests across datasets with the model weights held fixed.</p><p class="byline"><b>IEEE BIBM authors</b> Ke Wu, Shiqi Chen, <strong>Yiheng Zhong</strong>, Hengxian Liu, Yingxue Su, Yifang Wang, Junhao Jin, Di Zhang</p><p class="byline"><b>arXiv preprint</b> Yiheng Zhong<sup>†</sup> and Guangyu Ren<sup>†</sup> · † Corresponding authors</p></div></div>
+            <button type="button" class="cover" data-caption="SAIF · Figure 2" aria-haspopup="dialog" aria-label="Enlarge SAIF · Figure 2" title="Enlarge SAIF · Figure 2"><img alt="SAIF tests nearby prompts and thresholds, estimates stability risk and combines predictions using reliability weights." width="2604" height="1706" loading="lazy" src="images/stability.webp?v=figures"><span aria-hidden="true">SAIF · Figure 2</span></button>
         
             <template class="bib-entry">@inproceedings{wu2026saif,
   title = {{SAIF: A Stability-Aware Inference Framework for Medical Image Segmentation with Segment Anything Model}},
@@ -218,7 +218,7 @@
 
 
         <!-- neighbor -->
-        <article id="neighbor" class="paper published" data-selected="1"><button type="button" class="cover" data-caption="Neighbor Does Matter · Figure 2" aria-haspopup="dialog" aria-label="Enlarge Neighbor Does Matter · Figure 2" title="Enlarge Neighbor Does Matter · Figure 2"><picture><source type="image/svg+xml" srcset="images/neighbor.svg"><img alt="The semi-supervised segmentation framework connects feature density estimation to soft density-guided contrastive learning." width="2420" height="1025" loading="lazy" src="images/contrastive.webp?v=figures"></picture></button>
+        <article id="neighbor" class="paper published" data-selected="1">
             <div class="entry">
             <div class="meta"><span class="venue">AAAI 2025</span><span><span class="status">Published · </span>Conference paper</span></div>
             <h3><a target="_blank" rel="noopener" href="https://doi.org/10.1609/aaai.v39i7.32776">Neighbor Does Matter: Density-Aware Contrastive Learning for Medical Semi-Supervised Segmentation</a></h3>
@@ -227,6 +227,7 @@
             <div class="actions"><a href="https://doi.org/10.1609/aaai.v39i7.32776" target="_blank" rel="noopener" aria-label="Paper for neighbor"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>Paper</a><a href="https://arxiv.org/abs/2412.19871" target="_blank" rel="noopener" aria-label="arXiv for neighbor"><svg class="icon i-arxiv" aria-hidden="true"><use href="#i-arxiv"/></svg>arXiv</a><a href="https://ojs.aaai.org/index.php/AAAI/article/download/32776/34931" target="_blank" rel="noopener" aria-label="PDF for neighbor"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg>PDF</a>
             <button type="button" class="cite" aria-label="Copy BibTeX for neighbor (paper)" title="Copy BibTeX for this paper" hidden><span aria-hidden="true">{ }</span> BibTeX</button><button type="button" class="info" aria-controls="neighbor-details" aria-expanded="false" hidden>Details <svg class="icon i-expand" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
             <div class="description" id="neighbor-details"><p>This work uses the density of neighboring features to help a segmentation model learn from images with few expert annotations. I visualized the predictions, analyzed the experimental results, and contributed to the manuscript.</p><p class="byline"><b>Authors</b> Feilong Tang, Zhongxing Xu, Ming Hu, Wenxue Li, Peng Xia, <strong>Yiheng Zhong</strong>, Hanjun Wu, Jionglong Su, Zongyuan Ge</p></div></div>
+            <button type="button" class="cover" data-caption="Neighbor Does Matter · Figure 2" aria-haspopup="dialog" aria-label="Enlarge Neighbor Does Matter · Figure 2" title="Enlarge Neighbor Does Matter · Figure 2"><img alt="The semi-supervised segmentation framework connects feature density estimation to soft density-guided contrastive learning." width="2420" height="1025" loading="lazy" src="images/contrastive.webp?v=figures"><span aria-hidden="true">Neighbor Does Matter · Figure 2</span></button>
         
             <template class="bib-entry">@article{tang2025neighbor,
   title = {{Neighbor Does Matter: Density-Aware Contrastive Learning for Medical Semi-Supervised Segmentation}},

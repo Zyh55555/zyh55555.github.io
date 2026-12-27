@@ -63,11 +63,22 @@ h1{font-size:clamp(3.65rem,6.3vw,5.7rem);line-height:1.1;letter-spacing:-.061em;
 .paper{display:flex;align-items:flex-start;gap:2rem;padding:1.95rem 0;scroll-margin-top:1rem}
 .paper+.paper{border-top:1px solid var(--fine)}
 .paper:first-of-type,.paper[hidden]+.paper.review:not([hidden]){border-top:0;padding-top:0}
-.paper .cover{display:block;position:relative;flex:none;width:27%;max-width:18.8rem;aspect-ratio:1.65;padding:.38rem;background:white;border:1px solid var(--rule);border-radius:10px;cursor:zoom-in}
-.paper .cover img{position:absolute;inset:2.5%;width:95%;height:95%;object-fit:contain}
-.paper .cover:hover,.paper .cover:focus-visible{border-color:var(--accent)}
-.paper .cover::after{content:'⤢';position:absolute;right:.35rem;top:.35rem;background:#fff;color:var(--accent);border:1px solid var(--rule);border-radius:.4rem;font-size:1.1rem;line-height:1.55rem;width:1.55rem;opacity:0;transition:opacity .15s}
-.paper .cover:hover::after,.paper .cover:focus-visible::after{opacity:1}
+/* A paper and its source figure share the same reading order on both pages. */
+.paper .cover{
+  display:block;text-align:left;flex:none;width:35%;max-width:24rem;
+  align-self:flex-start;color:var(--muted);cursor:zoom-in
+}
+.paper .cover img{
+  display:block;width:100%;height:auto;padding:.38rem;
+  border:1px solid var(--rule);background:white
+}
+.paper .cover span{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.44rem .06rem 0;gap:.4rem;font:italic .98rem/1.25 var(--serif)
+}
+.paper .cover span::after{content:'⤢';font:1.2rem/1 var(--sans);color:var(--accent)}
+.paper .cover:is(:hover,:focus-visible) img{border-color:var(--accent)}
+.paper .cover:is(:hover,:focus-visible) span{color:var(--accent)}
 html:has(#figure-viewer[open]){overflow:hidden}
 #figure-viewer{padding:0;border:0;border-radius:14px;color:var(--ink);background:white;width:min(94vw,93rem);max-width:96vw;max-height:96dvh;box-shadow:0 18px 70px #48270940}
 #figure-viewer::backdrop{background:#28190ed1}
@@ -129,7 +140,7 @@ footer a:first-child{color:var(--accent)}
 @media(max-width:1100px){
   .container{width:89%}
   .intro{padding-right:.5rem}
-  .paper .cover{width:27%}
+  .paper .cover{width:33%}
   .paper{gap:1.5rem}
   .header-inner{gap:1.9rem}
   .timeline article{grid-template-columns:26% 1fr}
@@ -183,8 +194,7 @@ footer a:first-child{color:var(--accent)}
   .filters{gap:.25rem}
   .filters button{padding:.39rem .81rem;font-size:.91rem}
   .paper{padding:1.65rem 0;display:block}
-  .paper .cover{width:100%;max-width:none;aspect-ratio:auto;margin-bottom:1.15rem}
-  .paper .cover img{position:static;display:block;width:100%;height:auto}
+  .paper .cover{width:100%;max-width:31rem;margin:1rem auto 0}
   .figure-tools{padding:.5rem;gap:.3rem}
   .paper h3,#papers[data-mode] .paper h3,h3{font-size:1.16rem;line-height:1.36}
   .actions{column-gap:1.1rem;row-gap:.5rem;margin-top:.55rem}
@@ -295,7 +305,6 @@ h2{letter-spacing:-.046em}
 .venue{border-radius:.3rem;font-weight:620}
 .filters button[aria-pressed="true"]{box-shadow:inset 0 0 0 1px #ecd3b8}
 .filters button:hover{background:#f5e7d5}
-.paper .cover{box-shadow:0 3px 12px #5e432005}
 .paper h3{letter-spacing:-.018em}
 #figure-viewer .figure-tools,nav.open{background:var(--paper)}
 #figure-viewer::backdrop{background:#28190ed1}
@@ -544,10 +553,10 @@ nav a{white-space:nowrap}
  [data-theme=dark] .hero::before{background:radial-gradient(ellipse at 82% 35%,#57331c52,transparent 58%)}
  [data-theme=dark] :is(.profiles a,.authors strong,.byline strong,.byline b,.date strong){color:var(--ink)}
  [data-theme=dark] :is(.chinese,.stories h3 span){color:#dcac8c}
- [data-theme=dark] :is(.cv,.skip:focus,.paper .cover::after){color:#301d13}
+ [data-theme=dark] :is(.cv,.skip:focus){color:#301d13}
  [data-theme=dark] .filters button[aria-pressed=true],[data-theme=dark] .venue{background:#493125;color:#ffc29a;box-shadow:inset 0 0 0 1px #634331}
  [data-theme=dark] .filters button:hover{background:var(--faint)}
- [data-theme=dark] .paper .cover{background:#fffefa}
+ [data-theme=dark] .paper .cover img{border-color:#fff}
  [data-theme=dark] .school-logo{background:#f8ead9;border-radius:.6rem;justify-content:center;padding:0}
  [data-theme=dark] .campus{border-color:var(--rule)}
  [data-theme=dark] .portrait{box-shadow:0 0 0 3px var(--paper),0 0 0 4px #996c4a}
@@ -595,14 +604,37 @@ nav a{white-space:nowrap}
 .album figure+figure{transform:rotate(3deg);margin-left:-.9rem;margin-top:.7rem}
 .album img{aspect-ratio:1.48;object-fit:cover}
 .album figure:hover,.album figure:focus-within{z-index:1}
-#visitors{border-top:1px solid var(--rule);text-align:center;padding:2.35rem 0 1.95rem}
-#visitor-title{font-size:clamp(1.42rem,2.1vw,1.68rem);letter-spacing:-.023em}
-#reader-map{width:min(100%,22.5rem);margin:1rem auto .78rem;line-height:1.3}
+/* A note to the reader, paired with the map on the reverse of the campus postcard. */
+#visitors{
+  border-top:1px solid var(--rule);padding:2.1rem 0;
+  display:grid;grid-template-columns:minmax(0,20rem) minmax(0,22.5rem);
+  grid-template-rows:1fr auto 1fr;justify-content:center;
+  column-gap:clamp(2rem,7vw,6.5rem);position:relative
+}
+#visitors::before{
+  content:"";position:absolute;inset:16% auto 16% 48%;
+  border-left:1px dashed var(--underline)
+}
+.reader-note{grid-area:2/1}
+.reader-note .eyebrow{font-size:.69rem;letter-spacing:.16em}
+#visitor-title{font-size:clamp(2rem,3.2vw,2.58rem);letter-spacing:-.035em;margin:.76rem 0 .96rem}
+#visitor-title em{display:block;font-weight:400;line-height:1.16}
+#reader-map{grid-area:1/2/4/3;align-self:center;min-width:0;width:100%;text-align:center;line-height:1.3}
 #reader-map #mapmyvisitors-widget{max-width:100%;margin:auto}
+#reader-map .mapmyvisitors-map-container{display:flex;flex-direction:column-reverse;align-items:center}
 #reader-map svg{max-width:100%}
-#reader-map .mapmyvisitors-visitors{font-size:.92rem!important;line-height:1.5!important;margin-bottom:.3rem;font-variant-numeric:tabular-nums}
-#visitors .privacy{font-size:.8rem;line-height:1.5;color:var(--muted);text-wrap:balance}
+#reader-map .mapmyvisitors-visitors{font-size:.9rem!important;line-height:1.5!important;margin-top:.65rem;font-variant-numeric:tabular-nums}
+#visitors .privacy{grid-area:3/1;align-self:start;font-size:.8rem;line-height:1.5;color:var(--muted)}
 [data-theme=dark] #reader-map{filter:invert(1) hue-rotate(180deg) contrast(1.1) brightness(1.45);mix-blend-mode:screen}
+@media(max-width:740px){
+  #visitors{display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center;padding:1.9rem 0}
+  #visitors::before,.reader-note .eyebrow::before{display:none}
+  .reader-note .eyebrow{justify-content:center;font-size:.63rem}
+  #visitor-title{font-size:clamp(1.5rem,5.35vw,1.92rem);text-wrap:balance;margin:.45rem 0 0}
+  #visitor-title em{display:inline}
+  #reader-map{max-width:22.5rem}
+  #visitors .privacy{align-self:center}
+}
 [data-theme=dark] .visit figure,[data-theme=dark] .stories figure,[data-theme=dark] .album figure{background:#3a302a;border-color:#604b40}
 [data-theme=dark] :is(.visit,.album) figcaption{color:#f4d8b9}
 @media(max-width:990px){
@@ -907,7 +939,7 @@ nav a[aria-current=page]{font-weight:600}
  .cb-prints figure:nth-child(n){transform:none}
 }
 
-/* The overview and the paper thumbnails use the same ink palette. */
+/* Research questions on the publications page. */
 .focus{
   --sea:#39766f;--copper:#b15b31;--line:#92715b;
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
@@ -923,13 +955,6 @@ nav a[aria-current=page]{font-weight:600}
 #publications .section-head{margin-bottom:1.95rem}
 #publications .filters{row-gap:.35rem}
 #papers h2#published{border:0;padding:0}
-.paper .cover:has(picture){padding:0;aspect-ratio:320/188;background:#fefbf5;overflow:hidden}
-.paper .cover picture img{display:block;inset:0;width:100%;height:100%;object-fit:contain}
-.paper .cover:has(picture)::after{
-  content:'View figure ↗';border-radius:.25rem;right:.5rem;top:.5rem;
-  padding:.15rem .52rem;width:auto;font-size:.79rem;line-height:1.6;
-  background:var(--paper);color:var(--accent)
-}
 @media(max-width:930px){
   .focus>div{padding-inline:.72rem}
   .focus h2{font-size:1.24rem}
