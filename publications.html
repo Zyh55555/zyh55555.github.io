@@ -30,7 +30,7 @@
     } catch {}
   </script>
   <link rel="icon" href="images/yz.svg?v=cloister" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=originals-1">
+  <link rel="stylesheet" href="style.css?v=questions-1">
   <script defer src="main.js?v=folio-1"></script>
 </head>
 <body id="top" data-page="publications">
@@ -60,80 +60,127 @@
       <h1 class="page-title" id="papers-title">Publications</h1>
       <section class="focus" aria-label="Research focus">
         <div>
-          <svg viewBox="0 0 260 116" role="img" aria-label="Scans from different sources mapped to a shared space of features">
+          <svg viewBox="0 0 284 136" role="img" aria-labelledby="modalities-title">
+            <title id="modalities-title">Medical imaging, clinical text, laboratory data and physiological signals contribute both shared and modality-specific features.</title>
             <defs>
-              <g id="focus-scan-tile" stroke="currentColor" stroke-width="1.35">
-                <rect x="-24" y="-24" width="48" height="48" rx="6" fill="var(--paper)"/>
-                <ellipse rx="19" ry="15" fill="currentColor" fill-opacity=".12"/>
-                <path d="M-15 1Q-17 -7 -11 -9T2 -8C6 -5 -4 -5 -6 1S-15 5 -15 1M13 -6C9 -10 6 -3 10 0C13 3 17 -1 13 -6M-10 10Q-15 6 -9 6M12 7Q12 4 8 5" fill="currentColor" fill-opacity=".56"/>
-                <circle cy="7" r="3" fill="currentColor" stroke="none"/>
+              <g id="focus-tile">
+                <rect x="-23" y="-23" width="46" height="46" rx="7" fill="currentColor" fill-opacity=".055" stroke="currentColor"/>
+              </g>
+              <g id="focus-scan">
+                <use href="#focus-tile"/>
+                <ellipse rx="18" ry="14.5" fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M-15 1Q-16 -6 -10 -9T2 -7C5 -5 -5 -5 -6 1S-15 5 -15 1M13 -6C9 -10 6 -3 10 0C13 3 17 -1 13 -6M-10 10Q-15 6 -9 6M12 7Q12 4 8 5" fill="currentColor" fill-opacity=".65"/>
+                <circle cy="7" r="3" fill="currentColor"/>
+              </g>
+              <g id="focus-shared" fill="var(--sea)">
+                <rect width="9" height="8" rx="2"/><rect x="11" width="9" height="8" rx="2" opacity=".55"/>
               </g>
             </defs>
-            <g class="diagram-stroke" fill="none" stroke-width="1.5" stroke-linecap="round">
-              <path d="M72 34C95 34 98 58 123 58M93 85C109 85 108 58 123 58M123 58H144L138 53M144 58L138 63" stroke="var(--line)"/>
-              <use href="#focus-scan-tile" transform="translate(44 34) rotate(-9)" color="var(--copper)"/>
-              <use href="#focus-scan-tile" transform="translate(67 79) rotate(6)" color="var(--sea)"/>
-              <g transform="translate(180 42) rotate(-29)" stroke="var(--copper)" fill="var(--copper)">
-                <ellipse rx="35" ry="20" fill-opacity=".08" stroke-dasharray="4 4"/>
-                <circle cx="-19" cy="5" r="3"/><circle cx="-10" cy="-8" r="3.5"/><circle cx="4" cy="3" r="3"/><circle cx="20" cy="-3" r="3"/>
-                <path d="M-11 5h7v7h-7ZM6 -11h7v7H6Z" fill="none"/>
+            <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
+              <use href="#focus-scan" x="40" y="29" color="var(--sea)"/>
+              <g transform="translate(108 29)" color="var(--copper)">
+                <use href="#focus-tile"/>
+                <path stroke="currentColor" d="M-12 -16H4L12 -8V16H-12ZM4 -16V-8H12M-6 -7H-2M-6 0H6M-6 6H3"/>
               </g>
-              <g transform="translate(208 82) rotate(-19)" stroke="var(--sea)" fill="var(--sea)">
-                <ellipse rx="35" ry="20" fill-opacity=".09" stroke-dasharray="4 4"/>
-                <circle cx="-15" cy="-6" r="3.5"/><circle cx="1" cy="-2" r="3"/><circle cx="19" cy="1" r="3.4"/>
-                <path d="M-19 4h7v7h-7ZM-2 6h7v7h-7ZM8 -12h7v7H8Z" fill="none"/>
+              <g transform="translate(176 29)" color="var(--sea)">
+                <use href="#focus-tile"/>
+                <path d="M-7 -15H7M-5 -15V-3L-13 10Q-16 15 -10 15H10Q16 15 13 10L5 -3V-15M-8 3H8" stroke="currentColor"/>
+                <path d="M-8 3L-14 13L-10 15H10L14 13L8 3Z" fill="currentColor" opacity=".45"/>
+                <circle cx="1" cy="-3" r="1.7" fill="currentColor"/>
               </g>
-            </g>
-          </svg>
-          <div><h2>Representation Learning</h2>
-          <p>How can models learn features that transfer across biomedical datasets?</p></div>
-        </div>
-        <div>
-          <svg viewBox="0 0 260 116" role="img" aria-label="Medical images, clinical notes and lab results combined into one feature vector">
-            <g stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" fill="none">
-              <g stroke="var(--line)">
-                <path d="M54 22C110 22 90 58 143 58M96 58H148M54 94C110 94 90 58 143 58M148 58l-6-5m6 5-6 5"/>
+              <g transform="translate(244 29)" color="var(--copper)">
+                <use href="#focus-tile"/>
+                <path stroke="currentColor" stroke-width="2.3" d="M-18 1H-12L-8 -6L-4 12L2 -15L7 6L11 1H18"/>
               </g>
-              <use href="#focus-scan-tile" transform="translate(30 22) scale(.81)" color="var(--sea)"/>
-              <g stroke="var(--copper)" transform="translate(54 38)">
-                <path d="M0 3Q0 0 3 0H23L33 10V37Q33 40 30 40H3Q0 40 0 37Z" fill="var(--copper)" fill-opacity=".07"/>
-                <path d="M23 0V10H33M7 10H15M7 18H26M7 24H26M7 30H19"/>
+              <g stroke="var(--line)" stroke-width="1.5">
+                <path d="M40 53v8m68-8v8m68-8v8m68-8v8M40 79C40 101 109 87 109 104M108 79C108 93 131 91 131 104M176 79C176 93 153 91 153 104M244 79C244 101 175 87 175 104"/>
+                <path d="M90 107h-6v24h6m104 0h6v-24h-6"/>
               </g>
-              <g transform="translate(11 77)" stroke="var(--sea)">
-                <rect width="38" height="34" rx="4" fill="var(--sea)" fill-opacity=".05"/>
-                <path d="M6 9H32M6 17H32M6 25H32" opacity=".65"/>
-                <g fill="var(--sea)"><circle cx="13" cy="9" r="2.6"/><circle cx="26" cy="17" r="2.6"/><circle cx="20" cy="25" r="2.6"/></g>
+              <use href="#focus-shared" x="20" y="66"/><use href="#focus-shared" x="88" y="66"/>
+              <use href="#focus-shared" x="156" y="66"/><use href="#focus-shared" x="224" y="66"/>
+              <g stroke="var(--copper)" stroke-width="8">
+                <path d="M46 70h8m60 0h3m65 0h12m56 0h6" stroke-linecap="square"/>
               </g>
-              <path stroke="var(--line)" d="M166 35h-7v46h7m77 0h7V35h-7"/>
-              <g stroke-width="7" stroke="var(--sea)">
-                <path d="M171 54v8m22-17v26m22-18v10m22-15v20"/>
-                <path d="M182 48v20m22-29v38m22-35v32" stroke="var(--copper)"/>
+              <g stroke-width="7">
+                <path d="M96 115v8m11-14v20m22-13v6m22-12v18m22-16v14" stroke="var(--sea)"/>
+                <path d="M118 113v12m22-16v20m22-14v8m22-11v14" stroke="var(--copper)"/>
               </g>
             </g>
           </svg>
-          <div><h2>Multimodal Learning</h2>
-          <p>How can a shared representation capture what medical images, clinical notes, and lab results each reveal?</p></div>
+          <div><h2>Multimodal Representation Learning</h2>
+          <p>How can models capture both shared and complementary information across biomedical modalities?</p></div>
         </div>
         <div>
-          <svg viewBox="0 0 260 116" role="img" aria-label="From incomplete scans and sparse annotations to consistent organ boundaries">
-            <g fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="8" y="23" width="58" height="61" rx="7" stroke="var(--line)" stroke-dasharray="4 5"/>
-              <path d="M22 49h30m-28 8h18" stroke="var(--line)" stroke-dasharray="2 4"/>
-              <use href="#focus-scan-tile" transform="translate(76 68) scale(1.32)" color="var(--sea)"/>
-              <path d="M57 71q-1 -15 17 -14M85 78l6 -8" stroke="var(--copper)" stroke-width="3.3"/>
-              <path d="M119 58h29l-6 -5m6 5-6 5" stroke="var(--line)"/>
-              <g transform="translate(205 57)">
-                <ellipse rx="46" ry="35" stroke="var(--sea)" fill="var(--sea)" fill-opacity=".065"/>
-                <ellipse rx="41" ry="30" stroke="var(--sea)" opacity=".55"/>
-                <circle cy="15" r="6" fill="var(--sea)" fill-opacity=".3" stroke="var(--sea)"/>
-                <path d="M-35 0Q-34 -20 -17 -21Q-6 -23 7 -17L4 -10Q-10 -9 -17 6L-23 12Q-32 10 -35 0Z" stroke="var(--copper)" fill="var(--copper)" fill-opacity=".6"/>
-                <path d="M-38 0Q-35 -21 -17 -24Q-6 -27 10 -19L7 -7Q-8 -6 -14 8L-23 16Q-35 14 -38 0Z" stroke="var(--copper)" stroke-dasharray="3 3"/>
-                <path d="M14 -6Q20 -20 29 -11T25 10Q18 13 16 5Z" stroke="var(--sea)" fill="var(--sea)" fill-opacity=".55"/>
+          <svg viewBox="0 0 284 136" role="img" aria-labelledby="transfer-title">
+            <title id="transfer-title">One pretrained medical model adapts to segmentation, classification, retrieval and report generation.</title>
+            <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
+              <g stroke="var(--line)" stroke-width="1.5">
+                <path d="M142 49v6c0 17-102-6-102 25m102-25c0 12-34 6-34 25m34-25c0 12 34 6 34 25m-34-25c0 17 102-6 102 25"/>
+                <path d="M36 76l4 4 4-4m60 0 4 4 4-4m60 0 4 4 4-4m60 0 4 4 4-4"/>
+              </g>
+              <rect x="92" y="3" width="100" height="46" rx="11" fill="var(--sea)" fill-opacity=".07" stroke="var(--sea)"/>
+              <g stroke="var(--sea)" stroke-width="1.25" opacity=".69">
+                <path d="M109 17L142 11 175 17 142 26 109 17 142 41 175 17M109 35L142 11 175 35 142 26 109 35 142 41 175 35"/>
+              </g>
+              <g fill="var(--sea)">
+                <circle cx="109" cy="17" r="4.3"/><circle cx="109" cy="35" r="4.3"/>
+                <circle cx="175" cy="17" r="4.3"/><circle cx="175" cy="35" r="4.3"/>
+              </g>
+              <g fill="var(--copper)">
+                <circle cx="142" cy="11" r="4"/><circle cx="142" cy="26" r="4"/><circle cx="142" cy="41" r="4"/>
+              </g>
+              <use href="#focus-scan" x="40" y="109" color="var(--sea)"/>
+              <path d="M25 110Q24 103 30 100T42 102C45 104 35 104 34 110S25 114 25 110Z" fill="var(--copper)" stroke="var(--copper)"/>
+              <g transform="translate(108 109)" color="var(--copper)">
+                <use href="#focus-tile"/>
+                <path stroke="currentColor" d="M-3 -10H13M-3 0H13M-3 10H13M-15 -1l3 3 6-7" stroke-width="2.3"/>
+                <g fill="currentColor" opacity=".5"><circle cx="-12" cy="-10" r="2"/><circle cx="-12" cy="10" r="2"/></g>
+              </g>
+              <g transform="translate(176 109)" color="var(--sea)">
+                <use href="#focus-tile"/>
+                <g stroke="currentColor">
+                  <path d="M-14 6V-14H6M-2 10H-9V-9H10V-3"/>
+                  <circle cx="5" cy="4" r="8" fill="currentColor" fill-opacity=".13"/>
+                  <path d="M11 10l6 6" stroke-width="3"/>
+                </g>
+              </g>
+              <g transform="translate(244 109)" color="var(--copper)">
+                <use href="#focus-tile"/>
+                <path stroke="currentColor" d="M9 -5V-15H-13V15H-2M-7 -8H3M-7 -2H1M-7 4H-4M1 10L13 -2L17 2L5 14L0 15Z"/>
+              </g>
+            </g>
+          </svg>
+          <div><h2>Medical Foundation Models</h2>
+          <p>How can we build foundation models that generalize across medical tasks, datasets, and patient populations?</p></div>
+        </div>
+        <div>
+          <svg viewBox="0 0 284 136" role="img" aria-labelledby="reliability-title">
+            <title id="reliability-title">Schematic of missing inputs and a shift in data distribution, with a calibration curve and uncertainty band.</title>
+            <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
+              <use href="#focus-scan" x="39" y="30" color="var(--sea)"/>
+              <rect x="73" y="7" width="46" height="46" rx="7" stroke="var(--copper)" stroke-dasharray="4 5"/>
+              <path stroke="var(--copper)" stroke-width="2.5" d="M88 30h16"/>
+              <g transform="translate(13 73)">
+                <path d="M0 52H110" stroke="var(--line)"/>
+                <path d="M2 51C22 51 18 4 36 4S53 51 77 51" stroke="var(--sea)" fill="var(--sea)" fill-opacity=".14"/>
+                <path d="M27 51C54 51 53 17 75 17S94 51 109 51" stroke="var(--copper)" stroke-dasharray="4 4" fill="var(--copper)" fill-opacity=".12"/>
+                <path d="M50 6H74l-5 -4m5 4-5 4" stroke="var(--line)"/>
+              </g>
+              <path d="M129 30C150 30 136 67 159 67M129 104C150 104 136 67 159 67H165l-5 -5m5 5-5 5" stroke="var(--line)" stroke-width="1.5"/>
+              <g transform="translate(179 22)">
+                <path d="M0 0V92H92" stroke="var(--line)"/>
+                <path d="M0 92L92 0" stroke="var(--copper)" stroke-dasharray="4 5"/>
+                <path d="M4 88L25 86L46 75L67 48L88 26V1L67 9L46 29L25 51L4 72Z" fill="var(--sea)" fill-opacity=".17"/>
+                <path d="M4 82L25 72L46 55L67 32L88 12" stroke="var(--sea)" stroke-width="2.4"/>
+                <g fill="var(--sea)">
+                  <circle cx="4" cy="82" r="3.8"/><circle cx="25" cy="72" r="3.8"/><circle cx="46" cy="55" r="3.8"/>
+                  <circle cx="67" cy="32" r="3.8"/><circle cx="88" cy="12" r="3.8"/>
+                </g>
               </g>
             </g>
           </svg>
           <div><h2>Reliable Medical AI</h2>
-          <p>How can models stay reliable when scans are missing or expert annotations are scarce?</p></div>
+          <p>How can we assess and improve the reliability of medical AI under uncertainty, missing data, and distribution shifts?</p></div>
         </div>
       </section>
       <div class="section-head">

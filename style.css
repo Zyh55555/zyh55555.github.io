@@ -618,7 +618,8 @@ nav a{white-space:nowrap}
 .reader-note{grid-area:2/1}
 .reader-note .eyebrow{font-size:.69rem;letter-spacing:.16em}
 #visitor-title{font-size:clamp(2rem,3.2vw,2.58rem);letter-spacing:-.035em;margin:.76rem 0 .96rem}
-#visitor-title em{display:block;font-weight:400;line-height:1.16}
+#visitor-title em{display:block;font-weight:400;line-height:1.16;text-wrap:balance}
+#visitor-title span{white-space:nowrap}
 #reader-map{grid-area:1/2/4/3;align-self:center;min-width:0;width:100%;text-align:center;line-height:1.3}
 #reader-map #mapmyvisitors-widget{max-width:100%;margin:auto}
 #reader-map .mapmyvisitors-map-container{display:flex;flex-direction:column-reverse;align-items:center}
@@ -631,7 +632,6 @@ nav a{white-space:nowrap}
   #visitors::before,.reader-note .eyebrow::before{display:none}
   .reader-note .eyebrow{justify-content:center;font-size:.63rem}
   #visitor-title{font-size:clamp(1.5rem,5.35vw,1.92rem);text-wrap:balance;margin:.45rem 0 0}
-  #visitor-title em{display:inline}
   #reader-map{max-width:22.5rem}
   #visitors .privacy{align-self:center}
 }
@@ -949,15 +949,18 @@ nav a[aria-current=page]{font-weight:600}
 [data-theme=dark] .focus{--sea:#8fcbc2;--copper:#ffb280;--line:#c8a485}
 .focus>div{padding-inline:clamp(.8rem,1.9vw,1.7rem)}
 .focus>div+div{border-left:1px solid var(--fine)}
-.focus svg{display:block;width:min(92%,15.8rem);height:auto;margin:0 auto 1.02rem}
-.focus h2{font-size:clamp(1.28rem,1.9vw,1.59rem);letter-spacing:-.031em;line-height:1.2}
+.focus svg{display:block;width:min(95%,16.5rem);height:auto;margin:0 auto .92rem}
+.focus h2{font-size:clamp(1.25rem,1.88vw,1.55rem);letter-spacing:-.031em;line-height:1.2;text-wrap:balance}
+@media(min-width:761px){
+  .focus h2{min-height:2.4em;display:grid;align-content:center}
+}
 .focus p{font-size:.956rem;color:var(--body);line-height:1.52;text-wrap:balance;max-width:37ch;margin:.56rem auto 0}
 #publications .section-head{margin-bottom:1.95rem}
 #publications .filters{row-gap:.35rem}
 #papers h2#published{border:0;padding:0}
 @media(max-width:930px){
   .focus>div{padding-inline:.72rem}
-  .focus h2{font-size:1.24rem}
+  .focus h2{font-size:clamp(1.09rem,2.2vw,1.24rem)}
   .focus p{font-size:.89rem}
 }
 @media(max-width:760px){
@@ -969,8 +972,11 @@ nav a[aria-current=page]{font-weight:600}
   .focus p{max-width:none;margin:.32rem 0 0;text-wrap:pretty;line-height:1.42}
   #publications .section-head{margin-bottom:1.65rem}
 }
-@media(max-width:370px){
-  .focus h2{font-size:1.06rem}
-  .focus svg{width:30%}
+@media(max-width:520px){
+  .focus>div{display:grid;grid-template-columns:minmax(0,1fr) 39%;gap:.55rem .65rem;padding-block:1.2rem}
+  .focus>div>div{display:contents}
+  .focus svg{grid-area:1/2;width:100%;max-width:none}
+  .focus h2{grid-area:1/1;font-size:clamp(1.05rem,4.8vw,1.32rem)}
+  .focus p{grid-column:1/-1;margin:0;font-size:.94rem;line-height:1.48}
 }
 @media print{.focus{display:none}}
