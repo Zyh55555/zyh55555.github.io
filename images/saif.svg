@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 188" width="320" height="188" role="img" aria-labelledby="title">
+  <title id="title">SAIF combines masks from perturbed box prompts and thresholds using stability weights</title>
+  <defs>
+    <pattern id="paper" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".74" fill="#e6d9c5"/></pattern>
+    <radialGradient id="tissue" cx=".45" cy=".4" r=".72"><stop stop-color="#fae6ce"/><stop offset=".62" stop-color="#dbb59d"/><stop offset="1" stop-color="#bb795f"/></radialGradient>
+    <g id="sample">
+      <rect x="-45" y="-45" width="90" height="90" rx="9" fill="url(#tissue)"/>
+      <path d="M-24 2C-27 -11 -13 -23 -3 -22S12 -29 21 -11S26 7 18 14S10 25 -4 20S-20 18 -24 2Z" fill="#8e523e"/>
+      <path d="M-19 1Q-19 -17 -4 -17L7 -17Q14 -19 18 -6T14 9Q14 21 1 15T-19 1" fill="#603625" opacity=".55"/>
+    </g>
+    <g id="region"><path d="M-25 3C-29 -12 -13 -24 -3 -23S13 -30 22 -12S27 8 19 15S10 26 -5 21S-21 19 -25 3Z"/></g>
+  </defs>
+  <path fill="#fefbf5" d="M0 0H320V188H0Z"/><path fill="url(#paper)" d="M0 0H320V143H0Z"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(73 76)">
+      <use href="#sample"/>
+      <g fill="none" stroke-width="2.1"><rect x="-36" y="-26" width="65" height="61" stroke="#fff5dc" stroke-dasharray="4 4"/><rect x="-29" y="-35" width="64" height="63" stroke="#387675"/><rect x="-32" y="-30" width="64" height="61" stroke="#a34622" stroke-dasharray="6 4"/></g>
+    </g>
+    <g fill="none" stroke-width="1.8"><path d="M125 40Q137 40 141 49" stroke="#bd805a"/><path d="M125 76h11" stroke="#697972"/><path d="M125 112Q137 112 141 103" stroke="#61908b"/></g>
+    <g transform="translate(153 76)">
+      <g fill="#d9a479" stroke="#9f5730" stroke-width="3"><use href="#region" transform="translate(-1 -32) scale(.52 .48)"/></g>
+      <use href="#region" transform="scale(.55 .62)" fill="#789c90" stroke="#396862" stroke-width="3"/>
+      <use href="#region" transform="translate(1 34) scale(.48 .5)" fill="#789c90" stroke="#396862" stroke-width="3"/>
+      <path d="M20 -33Q30 -33 34 -11M20 33Q30 33 34 11M20 0H43m-6 -5 6 5-6 5" stroke="#975235" fill="none" stroke-width="1.9"/>
+    </g>
+    <g transform="translate(248 76)">
+      <use href="#sample"/><use href="#region" fill="#477a74" stroke="#fffcdf" stroke-width="2"/>
+      <path d="M-10 0l7 7L11 -8" stroke="#fff5d9" stroke-width="3.2" fill="none"/>
+    </g>
+  </g>
+  <g font-family="Helvetica,Arial,sans-serif" font-size="15" text-anchor="middle" fill="#503d30" font-weight="500"><text x="73" y="163">Shifted boxes</text><text x="244" y="163">Weighted mask</text></g>
+</svg>

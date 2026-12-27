@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 188" width="320" height="188" role="img" aria-labelledby="title">
+  <title id="title">Anatomical descriptions guide prompt-free segmentation of a CT slice</title>
+  <defs>
+    <pattern id="paper" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".74" fill="#e6d9c5"/></pattern>
+    <linearGradient id="scan" x2=".25" y2="1"><stop stop-color="#4b5354"/><stop offset="1" stop-color="#252e31"/></linearGradient>
+    <g id="liver"><path d="M-42 -4Q-38 -22 -18 -23Q-1 -23 11 -17Q12 -11 3 -10Q-7 -9 -12 -4L-21 6Q-25 11 -27 17Q-43 9 -42 -4Z"/></g>
+    <g id="ct">
+      <rect x="-54" y="-44" width="108" height="88" rx="7" fill="url(#scan)"/>
+      <ellipse rx="49" ry="34" fill="#737a79" stroke="#cbd0cb" stroke-width="1.6"/>
+      <ellipse rx="45" ry="30" fill="#9da29e" stroke="#555f60" stroke-width="3.5"/>
+      <path d="M-27 22Q-23 4 -9 8T9 10Q23 5 27 22Q2 37 -27 22Z" fill="#626c6c"/>
+      <path d="M-5 12Q0 9 5 12L6 15L10 17L7 20L3 19L0 25L-3 19L-9 20L-10 17L-6 15Z" fill="#f7f3e9"/>
+      <circle cx="4" cy="5" r="3.5" fill="#d8d8ca"/><circle cx="-4" cy="4" r="3" fill="#dadad2"/>
+      <path d="M14 -19Q26 -21 29 -13T19 -4Q11 -5 14 -19" fill="#535e60"/>
+      <path d="M-4 -7l6 -1m4 2l8 -4M-12 1l6 -4" stroke="#717a79" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#d6d7ce"><use href="#liver"/><path d="M34 -14Q48 -2 35 11T27 8Q34 2 31 -8Z"/>
+      <path d="M-21 20C-28 14 -20 3 -14 6S-16 11 -12 16Q-13 23 -21 20M12 20C9 17 17 16 14 10Q18 1 23 11Q27 23 12 20"/></g>
+    </g>
+  </defs>
+  <path fill="#fefbf5" d="M0 0H320V188H0Z"/><path fill="url(#paper)" d="M0 0H320V143H0Z"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <use href="#ct" transform="translate(74 64) scale(.89)"/>
+    <g transform="translate(55 72)">
+      <rect x="2" y="3" width="86" height="57" rx="6" fill="#502a17" opacity=".09"/>
+      <rect width="86" height="57" rx="6" stroke="#be895e" stroke-width="1.5" fill="#fff9ee"/>
+      <use href="#liver" transform="translate(36 25) scale(.64)" fill="#c36c41" stroke="#8d482b" stroke-width="2.4"/>
+      <path d="M51 16H74M51 23H65M51 30H72M11 42H73M11 49H53" stroke="#ba9273" stroke-width="2.3"/>
+    </g>
+    <path d="M151 77h26m-7 -6 7 6-7 6" stroke="#975235" stroke-width="2" fill="none"/>
+    <g transform="translate(243 77)">
+      <use href="#ct"/>
+      <use href="#liver" fill="#d4794d" stroke="#ffe5bd" stroke-width="1.2"/>
+      <path d="M34 -14Q48 -2 35 11T27 8Q34 2 31 -8Z" fill="#e5ac4b" stroke="#fff1bf"/>
+      <path d="M-21 20C-28 14 -20 3 -14 6S-16 11 -12 16Q-13 23 -21 20M12 20C9 17 17 16 14 10Q18 1 23 11Q27 23 12 20" fill="#468f85" stroke="#c9f1df"/>
+    </g>
+  </g>
+  <g font-family="Helvetica,Arial,sans-serif" font-size="15" text-anchor="middle" fill="#503d30" font-weight="500"><text x="82" y="163">Anatomical priors</text><text x="242" y="163">Organ masks</text></g>
+</svg>

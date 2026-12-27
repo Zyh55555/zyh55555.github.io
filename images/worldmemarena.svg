@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 188" width="320" height="188" role="img" aria-labelledby="title">
+  <title id="title">An agent updates its memory of the environment and retrieves observations to guide its next action</title>
+  <defs>
+    <pattern id="paper" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".74" fill="#e6d9c5"/></pattern>
+    <g id="cube" stroke="#824328" stroke-width="1.25" stroke-linejoin="round">
+      <path d="M0 -11 19 -1V20L0 30 -19 20V-1Z" fill="#c2633b"/>
+      <path d="M0 9 19 -1V20L0 30Z" fill="#964c32"/>
+      <path d="M0 -11 19 -1 0 9 -19 -1Z" fill="#efa76b"/>
+    </g>
+  </defs>
+  <path fill="#fefbf5" d="M0 0H320V188H0Z"/><path fill="url(#paper)" d="M0 0H320V188H0Z"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(74 93)">
+      <path d="M0 -31 56 -2V6L0 35 -56 6V-2Z" fill="#d1b696" stroke="#a48e75" stroke-width="1.5"/>
+      <path d="M0 -31 56 -2 0 27 -56 -2Z" fill="#f6e5ca" stroke="#ac957d" stroke-width="1.4"/>
+      <path d="M-37 -12 19 17M-19 -21 37 8M37 -12 -19 17M19 -21 -37 8" stroke="#c9ad8c" fill="none"/>
+      <use href="#cube" transform="translate(-15 -26) scale(.91)"/>
+      <g transform="translate(16 -16)" stroke="#376865" stroke-width="1.35"><path d="M-12 -11V15C-12 23 12 23 12 15V-11Z" fill="#5f9892"/><ellipse cy="-11" rx="12" ry="6.5" fill="#a6ccc0"/></g>
+      <circle cx="0" cy="3" r="9.5" fill="#e6b04e" stroke="#a86b2f" stroke-width="1.4"/>
+      <path d="M-5 1q1 -4 5 -4" fill="none" stroke="#fff3c4" stroke-width="2"/>
+    </g>
+    <g transform="translate(206 72)">
+      <rect x="21" y="-19" width="61" height="57" rx="5" fill="#92b2a5" stroke="#46766e" stroke-width="1.5"/>
+      <rect x="11" y="-9" width="61" height="57" rx="5" fill="#ecd0a3" stroke="#a5774d" stroke-width="1.5"/>
+      <rect x="1" y="1" width="61" height="57" rx="5" fill="#fffaf1" stroke="#895338" stroke-width="1.6"/>
+      <use href="#cube" transform="translate(18 15) scale(.42)"/>
+      <path d="M33 16H52M33 23H47M11 37H52M11 45H40" stroke="#b18b63" stroke-width="2.6"/>
+    </g>
+    <g stroke-width="2" fill="none"><path d="M96 51Q146 10 221 42l-10 -11m10 11-15 1" stroke="#a75a32"/><path d="M198 125Q158 156 104 128m6 11-6 -11 13 -2" stroke="#3d7773"/></g>
+    <g font-family="Helvetica,Arial,sans-serif" font-size="14" text-anchor="middle"><text x="155" y="21" fill="#8b4426">Observe</text><text x="153" y="165" fill="#326762">Recall &amp; act</text></g>
+    <g font-family="Helvetica,Arial,sans-serif" font-size="15" text-anchor="middle" fill="#503d30" font-weight="500"><text x="74" y="148">World</text><text x="247" y="148">Memory</text></g>
+  </g>
+</svg>
