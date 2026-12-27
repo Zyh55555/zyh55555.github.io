@@ -57,17 +57,40 @@
     button.hidden=false;
   }
 
-  // Count homepage views on the public site only. No third-party script.
-  const visitors=document.getElementById('visitors');
-  if (visitors && location.hostname==='zyh55555.github.io' &&
-      navigator.doNotTrack!=='1' && !navigator.globalPrivacyControl) {
-    const img=visitors.querySelector('img');
-    img.addEventListener('error',()=>{visitors.hidden=true;});
-    img.addEventListener('load',()=>{
-      visitors.hidden=false;
-      if (location.hash==='#visitors') visitors.scrollIntoView({block:'start',behavior:'instant'});
+  // Load the public counter once. Theme changes must not count as new views.
+  const visitors = document.getElementById('visitors');
+  const map = document.getElementById('reader-map');
+  if (visitors && map && location.hostname === 'zyh55555.github.io' &&
+      navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl) {
+    const params = new URLSearchParams({
+      cl: 'decdb5', w: 'a', t: 'tt', d: map.dataset.mapId, co: 'fbf7ef',
+      cmo: '854127', cmn: 'e99a21', ct: '75391f'
     });
-    img.src=img.dataset.map;
+    const script = document.createElement('script');
+    script.id = 'mapmyvisitors';
+    script.async = true;
+    script.referrerPolicy = 'origin';
+    script.src = 'https://mapmyvisitors.com/map.js?' + params;
+
+    // The map needs a measurable parent before it draws its responsive SVG.
+    visitors.hidden = false;
+    visitors.style.visibility = 'hidden';
+    const observer = new MutationObserver(() => {
+      if (map.querySelector('svg, canvas, img')) finish(true);
+    });
+    const deadline = setTimeout(() => finish(false), 15000);
+    function finish(ready) {
+      observer.disconnect();
+      clearTimeout(deadline);
+      visitors.hidden = !ready;
+      visitors.style.removeProperty('visibility');
+      if (ready && location.hash === '#visitors') {
+        visitors.scrollIntoView({block:'start',behavior:'instant'});
+      }
+    }
+    observer.observe(map, {childList:true, subtree:true});
+    script.onerror = () => finish(false);
+    map.append(script);
   }
 })();
 

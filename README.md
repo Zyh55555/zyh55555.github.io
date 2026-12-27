@@ -38,4 +38,4 @@ The Yale and XJTLU shields are decorative illustrations beside the corresponding
 
 ## Visitor statistics
 
-The public homepage loads a Flag Counter image for country-level visits and page views. It is disabled for local previews and when the browser signals Do Not Track or Global Privacy Control. The map is omitted if the provider fails to load. The atlas filter is a display treatment. Hover or focus the map to see its original colors. No external analytics JavaScript runs. The counter starts with deployment and does not include historical traffic.
+The public home page loads MapMyVisitors once, only on zyh55555.github.io and only if Do Not Track and Global Privacy Control are off. Local previews do not count. If the widget cannot load, its section disappears. Pageviews include revisits and start from the switch to MapMyVisitors. The [old Flag Counter](https://info.flagcounter.com/HeoI) is a separate series. The data-map-id attribute holds the public ID for [this website’s map](https://mapmyvisitors.com/web/1ca8y).
