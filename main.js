@@ -15,6 +15,15 @@
     }
     refresh();
     selector.parentElement.hidden = false;
+    const picker = selector.parentElement;
+    let tabbing = false;
+    document.addEventListener('keydown', event => { tabbing = event.key === 'Tab'; }, true);
+    document.addEventListener('pointerdown', () => {
+      tabbing = false;
+      picker.classList.remove('keyboard-focus');
+    }, true);
+    selector.addEventListener('focus', () => picker.classList.toggle('keyboard-focus', tabbing));
+    selector.addEventListener('blur', () => picker.classList.remove('keyboard-focus'));
     selector.addEventListener('change', () => {
       apply(selector.value);
       try { localStorage.setItem('yz-theme',selector.value); } catch {}
