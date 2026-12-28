@@ -70,6 +70,14 @@
   reset.title='Reset world view';
   L.DomEvent.disableClickPropagation(reset);
   reset.onclick=()=>map.setView(home,world(),{animate:false});
+  const info=document.createElement('button');
+  info.type='button';
+  info.className='atlas-info';
+  info.hidden=true;
+  info.title='Close location details';
+  info.onclick=()=>{info.hidden=true};
+  host.after(info);
+  map.on('click zoomstart',()=>{info.hidden=true});
   const pins=L.layerGroup().addTo(map);
   let points=[], active=false;
   function draw(){
@@ -87,16 +95,25 @@
       const center=cluster?L.latLngBounds(items.map(i=>i.pos)).getCenter():items[0].pos;
       const icon=L.divIcon({className:'atlas-dot'+(items.some(i=>i.recent)?' hot':'')+(cluster?' group':''),
         html:cluster?String(items.length):'',iconSize:[24,24]});
-      const pin=L.marker(center,{icon,alt:'Visitor location',riseOnHover:true}).addTo(pins);
+      const pin=L.marker(center,{icon,autoPanOnFocus:false,alt:'Visitor location',riseOnHover:true}).addTo(pins);
       const caption=()=>{const span=document.createElement('span');
         span.textContent=cluster&&map.getZoom()<10?items.length+' locations · Zoom in':items.map(label).join('\n');
         return span;};
       pin.getElement().setAttribute('aria-label',cluster?items.length+' locations':'Show approximate visitor location');
       pin.bindTooltip(caption,{direction:'auto',opacity:1});
-      pin.on('click',()=>{
+      const select=()=>{
         pin.closeTooltip();
         if(cluster&&map.getZoom()<10) map.fitBounds(items.map(i=>i.pos),{padding:[42,42],maxZoom:10});
-        else L.popup({maxWidth:Math.min(host.clientWidth-60,240)}).setLatLng(center).setContent(caption()).openOn(map);
+        else {
+          info.textContent=caption().textContent+'  ×';
+          info.hidden=false;
+        }
+      };
+      const marker=pin.getElement();
+      marker.addEventListener('click',event=>{event.stopPropagation();select()});
+      marker.addEventListener('keydown',event=>{
+        if(event.key==='Enter'||event.key===' '){event.preventDefault();select()}
+        if(event.key==='Escape') info.hidden=true;
       });
     }
   }
