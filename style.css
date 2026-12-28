@@ -454,8 +454,7 @@ nav a{white-space:nowrap}
 .theme:hover,.copy-mail:hover{background:var(--faint);color:var(--accent)}
 .copy-mail{width:1.95rem;height:1.95rem}
 .copy-mail svg{width:1rem;height:1rem}
-.theme .sun,[data-theme=dark] .theme .moon{display:none}
-[data-theme=dark] .theme .sun{display:block}
+
 #notice:not(:empty){position:fixed;left:50%;bottom:2.1rem;z-index:20;transform:translateX(-50%);border-radius:.5rem;box-shadow:0 4px 16px #0002;background:var(--ink);color:var(--paper);font-size:.95rem;padding:.68rem 1.18rem;pointer-events:none;white-space:nowrap}
 #manual-copy{width:min(90vw,36rem);padding:1.5rem;border-radius:.8rem;background:var(--paper);color:var(--ink);border:1px solid var(--rule)}
 #manual-copy::backdrop{background:#1a140dbb}
@@ -980,3 +979,24 @@ nav a[aria-current=page]{font-weight:600}
   .focus p{grid-column:1/-1;margin:0;font-size:.94rem;line-height:1.48}
 }
 @media print{.focus{display:none}}
+
+/* Native theme picker with a mode-specific icon. */
+.theme{position:relative}
+.theme select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.theme:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.theme svg>*{display:none}
+[data-preference=auto] .theme .automatic,
+[data-preference=light] .theme .daylight,
+[data-preference=dark] .theme .night{display:block}
+@media screen {
+  [data-theme=dark] .cv[aria-current]{color:var(--accent)}
+  [data-theme=dark] #reader-map .atlas :is(.leaflet-control-zoom a,.atlas-reset,.leaflet-tooltip){
+    color:var(--ink);background:var(--faint);border-color:var(--rule)
+  }
+  [data-theme=dark] #reader-map .atlas-dot:not(.hot):not(.group)::before{background:#d69b78;border-color:#412b1c}
+  [data-theme=dark] #reader-map .leaflet-control-attribution{color:var(--muted)}
+}
+@media print{
+  header,.theme{display:none!important}
+  html,body,.resume,.resume *{background:white!important;color:black!important;text-shadow:none!important}
+}

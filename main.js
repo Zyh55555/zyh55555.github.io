@@ -1,34 +1,36 @@
 // Shared controls on the homepage and the web CV.
 (() => {
   'use strict';
-  const root = document.documentElement;
-  const mode = document.querySelector('button.theme');
-  const system = matchMedia('(prefers-color-scheme: dark)');
-  let chosen;
-  try { chosen = localStorage.getItem('yz-theme'); } catch {}
-  function render() {
-    const dark = chosen ? chosen === 'dark' : system.matches;
-    root.dataset.theme = dark ? 'dark' : 'light';
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#211c19' : '#fbf7ef';
-    mode.title = 'Switch to ' + (dark ? 'light' : 'dark') + ' mode';
-    mode.setAttribute('aria-label', mode.title);
-    mode.hidden = false;
-  }
-  if (mode) {
-    render();
-    mode.addEventListener('click', () => {
-      chosen = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('yz-theme',chosen); } catch {}
-      render();
+  const selector = document.querySelector('.theme select');
+  if (selector && window.siteTheme) {
+    const {apply, sync} = window.siteTheme;
+    function refresh() {
+      sync();
+      updateLabel();
+    }
+    function updateLabel() {
+      selector.value = document.documentElement.dataset.preference;
+      selector.title = 'Theme: ' + selector.selectedOptions[0].textContent +
+        (selector.value === 'auto' ? ' · Light 07:00–19:00, dark otherwise' : '');
+    }
+    refresh();
+    selector.parentElement.hidden = false;
+    selector.addEventListener('change', () => {
+      apply(selector.value);
+      try { localStorage.setItem('yz-theme',selector.value); } catch {}
+      updateLabel();
     });
-    system.addEventListener?.('change',render);
-    window.addEventListener('storage', ev => {
-      if (ev.key === 'yz-theme') { chosen = ev.newValue; render(); }
+    window.addEventListener('storage', e => {
+      if (e.key === 'yz-theme' || e.key === null) refresh();
     });
-    window.addEventListener('pageshow', () => {
-      try { chosen = localStorage.getItem('yz-theme'); } catch {}
-      render();
-    });
+    window.addEventListener('pageshow', refresh);
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    function tick() {
+      if (!document.hidden && selector.value === 'auto') apply('auto');
+      setTimeout(tick, 60000 - Date.now() % 60000);
+    }
+    tick();
   }
 
   const notice = document.getElementById('notice');

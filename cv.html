@@ -23,16 +23,30 @@
   <meta name="twitter:description" content="Education, research, publications, honors and service of Yiheng Zhong at Yale University.">
   <meta name="twitter:image" content="https://zyh55555.github.io/images/old-campus-card.jpg">
   <script>
-    try {
-      const choice = localStorage.getItem('yz-theme');
-      if (choice === 'dark' || (!choice && matchMedia('(prefers-color-scheme: dark)').matches))
-        document.documentElement.dataset.theme = 'dark';
-    } catch {}
+    // Resolve the local theme before the first stylesheet paints.
+    (() => {
+      const root = document.documentElement;
+      let mode = 'auto';
+      function apply(value) {
+        mode = ['light', 'dark'].includes(value) ? value : 'auto';
+        const hour = new Date().getHours();
+        const dark = mode === 'auto' ? hour < 7 || hour >= 19 : mode === 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        root.dataset.preference = mode;
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#211c19' : '#fbf7ef';
+      }
+      function sync() {
+        try { mode = localStorage.getItem('yz-theme'); } catch {}
+        apply(mode);
+      }
+      sync();
+      window.siteTheme = {apply, sync};
+    })();
   </script>
   <link rel="icon" href="images/yz.svg?v=cloister" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=folio-1">
+  <link rel="stylesheet" href="style.css?v=local-1">
   <link rel="stylesheet" href="cv.css?v=folio-1">
-  <script defer src="main.js?v=folio-1"></script>
+  <script defer src="main.js?v=local-1"></script>
   <script defer src="readership.js?v=3"></script>
 </head>
 <body id="top" data-page="cv">
@@ -51,9 +65,18 @@
         <a href="beyond.html">Beyond Research</a>
       </nav>
       <a class="cv" href="#cv" aria-current="page" aria-label="Curriculum vitae"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg> CV</a>
-      <button type="button" class="theme" aria-label="Switch to dark mode" hidden>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.2A8.8 8.8 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z"/><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.3 4.3l2.1 2.1m11.2 11.2 2.1 2.1M4.3 19.7l2.1-2.1M17.6 6.4l2.1-2.1"/></g></svg>
-</button>
+      <label class="theme" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <g class="automatic"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></g>
+          <g class="daylight"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.3 4.3l2.1 2.1m11.2 11.2 2.1 2.1M4.3 19.7l2.1-2.1M17.6 6.4l2.1-2.1"/></g>
+          <path class="night" d="M20 14.2A8.8 8.8 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z"/>
+        </svg>
+        <select aria-label="Color theme">
+          <option value="auto">Auto (local time)</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
       <button id="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><svg class="icon i-menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon i-close" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
   </header>
