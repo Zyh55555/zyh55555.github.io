@@ -100,17 +100,31 @@
         span.textContent=cluster&&map.getZoom()<10?items.length+' locations · Zoom in':items.map(label).join('\n');
         return span;};
       pin.getElement().setAttribute('aria-label',cluster?items.length+' locations':'Show approximate visitor location');
-      pin.bindTooltip(caption,{direction:'auto',opacity:1});
+      const marker=pin.getElement();
+      let hint;
+      function clearHint(){hint?.remove();hint=null}
+      marker.addEventListener('pointerenter',e=>{
+        if(e.pointerType==='touch'||hint) return;
+        hint=L.tooltip({direction:'auto',opacity:1}).setLatLng(center).setContent(caption()).addTo(map);
+      });
+      marker.addEventListener('pointerleave',clearHint);
+      pin.on('remove',clearHint);
       const select=()=>{
-        pin.closeTooltip();
+        clearHint();
         if(cluster&&map.getZoom()<10) map.fitBounds(items.map(i=>i.pos),{padding:[42,42],maxZoom:10});
         else {
           info.textContent=caption().textContent+'  ×';
           info.hidden=false;
         }
       };
-      const marker=pin.getElement();
-      marker.addEventListener('click',event=>{event.stopPropagation();select()});
+      marker.addEventListener('pointerdown',e=>{
+        if(e.button!==0) return;
+        e.preventDefault();
+        e.stopPropagation();
+        select();
+      });
+      marker.addEventListener('mousedown',e=>{e.preventDefault();e.stopPropagation()});
+      marker.addEventListener('click',e=>{e.stopPropagation();if(!e.detail) select()});
       marker.addEventListener('keydown',event=>{
         if(event.key==='Enter'||event.key===' '){event.preventDefault();select()}
         if(event.key==='Escape') info.hidden=true;
