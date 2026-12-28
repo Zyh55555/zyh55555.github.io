@@ -112,6 +112,13 @@
   <link rel="stylesheet" href="style.css?v=local-1">
   <script defer src="main.js?v=local-1"></script>
   <script defer src="readership.js?v=3"></script>
+  <style>
+    /* Match the embedded counter to the page after Leaflet takes over. */
+    [data-theme=dark] #reader-map.atlas-ready :is(#mapmyvisitors-widget,#mapmyvisitors-widget *,.mapmyvisitors-map-container,.mapmyvisitors-visitors):not(.atlas,.atlas *){
+      background:transparent!important;
+    }
+    [data-theme=dark] #reader-map.atlas-ready .mapmyvisitors-visitors{color:var(--accent)!important}
+  </style>
 </head>
 <body id="top" data-page="index">
   <a class="skip" href="#content">Skip to content</a>
