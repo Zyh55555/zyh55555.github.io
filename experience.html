@@ -63,6 +63,7 @@
   <main class="container" id="content" tabindex="-1">
     <section id="experience" aria-labelledby="exp-title" class="section">
       <h1 class="page-title" id="exp-title">Experience</h1>
+      <div role="navigation" class="place" aria-label="Experience sections"><a href="#education">Education</a> · <a href="#research">Research &amp; experience</a> · <a href="#collaborators">Collaborators</a></div>
       <h2 id="education" class="chapter">Education</h2>
       <div class="timeline education">
         <article><div class="date">2026 – 2028 <small>Expected</small></div>
@@ -88,8 +89,15 @@
           <div class="date">Jul 2026 – Present</div>
           <div>
             <h3>Medical image representation learning</h3>
-            <div class="place"><a href="https://www.yale.edu/" target="_blank" rel="noopener">Yale University</a> · <a href="https://medicine.yale.edu/profile/xiaofeng-liu/" target="_blank" rel="noopener">Prof. Xiaofeng Liu</a></div>
+            <div class="place"><a href="https://www.yale.edu/" target="_blank" rel="noopener">Yale University</a> · <a href="https://campuspress.yale.edu/xliu/" target="_blank" rel="noopener">XLiu Lab</a> · <a href="https://medicine.yale.edu/profile/xiaofeng-liu/" target="_blank" rel="noopener">Prof. Xiaofeng Liu</a></div>
             <p>I study how to capture anatomical differences between patients when only a small fraction of scans have expert annotations. I’ve tested models that combine visual features and anatomical descriptions across six datasets.</p>
+          </div>
+        </article>
+        <article>
+          <div class="date">Jun – Aug 2026</div>
+          <div><h3>Anatomical variation in medical image segmentation</h3>
+            <div class="place"><a href="https://medicine.yale.edu/profile/xiaofeng-liu/" target="_blank" rel="noopener">Prof. Xiaofeng Liu</a></div>
+            <p>I modeled how anatomy varies across patients in <a href="publications.html#hpr-sam">HPR-SAM</a> and <a href="publications.html#vcdp">VCDP</a>. In <a href="publications.html#shta">SHTA</a>, I used expert annotations to correct how the model assigns image regions to organs.</p>
           </div>
         </article>
         <article>
@@ -97,7 +105,28 @@
           <div>
             <h3>Multimodal agent evaluation</h3>
             <div class="place"><a href="https://worldmemarena-mem.github.io/" target="_blank" rel="noopener">WorldMemArena</a> · <a href="https://cs.ucsb.edu/people/faculty/xin-eric-wang" target="_blank" rel="noopener">Prof. Xin Eric Wang</a></div>
-            <p>I refined benchmark questions to test what agents remember across sessions and designed figures to show how the evaluation works.</p>
+            <p>For <a href="publications.html#worldmemarena">WorldMemArena</a>, I refined benchmark questions to test what agents remember across sessions and designed figures to show how the evaluation works.</p>
+          </div>
+        </article>
+        <article>
+          <div class="date">Nov 2025 – Mar 2026</div>
+          <div><h3>Segmentation stability</h3>
+            <div class="place">Prof. Di Zhang</div>
+            <p>I co-developed <a href="publications.html#saif">SAIF</a> to measure how much segmentation results change when a user adjusts a prompt box or a threshold.</p>
+          </div>
+        </article>
+        <article>
+          <div class="date">Jun 2025 – Mar 2026</div>
+          <div><h3>Learning from rare anatomical structures</h3>
+            <div class="place">Prof. Jingxin Liu and <a href="https://medicine.yale.edu/profile/xiaofeng-liu/" target="_blank" rel="noopener">Prof. Xiaofeng Liu</a></div>
+            <p>In <a href="publications.html#scdl">Semantic Class Distribution Learning</a>, I designed and implemented a way to represent each class as a distribution to help models recognize underrepresented structures.</p>
+          </div>
+        </article>
+        <article>
+          <div class="date">Oct 2024 – Feb 2025</div>
+          <div><h3>Prompt-free organ segmentation</h3>
+            <div class="place">Prof. Jionglong Su, Prof. Zongyuan Ge and Prof. Imran Razzak</div>
+            <p>For <a href="publications.html#pg-sam">PG-SAM</a>, I combined anatomical descriptions with image features and built a decoder that refines organ boundaries without manual prompts.</p>
           </div>
         </article>
         <article id="suzhou">
@@ -120,11 +149,25 @@
           </div>
         </article>
         <article>
+          <div class="date">Jun – Sep 2024</div>
+          <div><h3>CT reconstruction</h3>
+            <div class="place">Prof. Jingxin Liu</div>
+            <p>I developed a two-stage network to locate and reduce <a href="publications.html#ct">metal artifacts in CT scans</a>.</p>
+          </div>
+        </article>
+        <article>
           <div class="date">Jun – Aug 2024</div>
           <div>
             <h3>Research Intern</h3>
             <div class="place">Shanghai Shi Cha Intelligent Technology</div>
             <p>I worked with cardiologists to standardize how they collected and labeled physiological signals, then trained models on heart rate variability and exercise testing data.</p>
+          </div>
+        </article>
+        <article>
+          <div class="date">Dec 2023 – Mar 2024</div>
+          <div><h3>Semi-supervised segmentation</h3>
+            <div class="place">Prof. Jionglong Su and Prof. Zongyuan Ge</div>
+            <p>For <a href="publications.html#neighbor">Neighbor Does Matter</a>, I visualized segmentation masks and analyzed how contrastive learning worked with limited annotations.</p>
           </div>
         </article>
         <article>
@@ -135,6 +178,14 @@
             <p>I built Python prototypes for educational software and tested computer vision models with PyTorch and OpenCV.</p>
           </div>
         </article>
+      </div>
+      <h2 class="chapter" id="collaborators">Selected collaborators</h2>
+      <div class="timeline">
+        <article style="padding-block:1rem"><h3><a href="https://scholar.google.com/citations?user=uSpNjioAAAAJ&amp;hl=en" target="_blank" rel="noopener">Yingzhen Hu</a></h3><div><div class="place">Xi’an Jiaotong-Liverpool University</div><p><a href="publications.html#sam-dce">SAM-DCE</a></p></div></article>
+        <article style="padding-block:1rem"><h3><a href="https://scholar.google.com/citations?user=WJeYrb0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Taimingwang Liu</a></h3><div><div class="place">Xi’an Jiaotong-Liverpool University</div><p><a href="https://doi.org/10.3390/inventions9050097" target="_blank" rel="noopener">Microchannel heat exchangers</a></p></div></article>
+        <article style="padding-block:1rem"><h3><a href="https://scholar.google.com/citations?user=fqj39UwAAAAJ&amp;hl=en" target="_blank" rel="noopener">Yingxue Su</a></h3><div><div class="place">Carnegie Mellon University</div><p><a href="publications.html#scdl">Semantic class distribution learning</a></p></div></article>
+        <article style="padding-block:1rem"><h3><a href="https://scholar.google.com/citations?user=UYn5fBUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Yifang Wang</a></h3><div><div class="place">University College London</div><p><a href="publications.html#dpft">Probabilistic forecasting</a></p></div></article>
+        <article style="padding-block:1rem"><h3><a href="https://scholar.google.com/citations?user=w0P2QlUAAAAJ&amp;hl=en" target="_blank" rel="noopener">Keying Zhu</a></h3><div><div class="place">Xi’an Jiaotong-Liverpool University</div><p><a href="publications.html#ct">CT metal artifact reduction</a></p></div></article>
       </div>
     </section>
   </main>
