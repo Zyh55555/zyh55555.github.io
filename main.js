@@ -110,8 +110,8 @@
           document.head.append(item);
         });
         const cdn='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/';
-        Promise.all([load('link',cdn+'leaflet.css'),load('link','visitor-atlas.css?v=1'),
-          load('script',cdn+'leaflet.js'),load('script','https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js')]).then(()=>load('script','visitor-atlas.js?v=1'))
+        Promise.all([load('link',cdn+'leaflet.css'),load('link','visitor-atlas.css?v=2'),
+          load('script',cdn+'leaflet.js'),load('script','https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js')]).then(()=>load('script','visitor-atlas.js?v=2'))
           .catch(()=>{/* Keep the original widget when the map cannot load. */});
       }
       if (location.hash === '#visitors') {

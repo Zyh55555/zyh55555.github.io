@@ -94,6 +94,7 @@
       pin.getElement().setAttribute('aria-label',cluster?items.length+' locations':'Show approximate visitor location');
       pin.bindTooltip(caption,{direction:'auto',opacity:1});
       pin.on('click',()=>{
+        pin.closeTooltip();
         if(cluster&&map.getZoom()<10) map.fitBounds(items.map(i=>i.pos),{padding:[42,42],maxZoom:10});
         else L.popup({maxWidth:Math.min(host.clientWidth-60,240)}).setLatLng(center).setContent(caption()).openOn(map);
       });
@@ -108,7 +109,7 @@
   }
   let timer;
   const observer=new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(sync,120)});
-  observer.observe(source,{childList:true,subtree:true,attributes:true,attributeFilter:['cx','cy','transform','fill']});
+  observer.observe(source,{childList:true,subtree:true,attributes:true,attributeFilter:['cx','cy','transform']});
   map.on('zoomend',draw);
   let oldWidth=host.clientWidth;
   new ResizeObserver(()=>{

@@ -27,3 +27,8 @@
 [data-theme=dark] .atlas .leaflet-overlay-pane{filter:invert(1) sepia(.65) brightness(2)}
 .atlas .leaflet-control-attribution{background:var(--paper)}
 .atlas .leaflet-control-attribution a{color:var(--muted)}
+#reader-map.atlas-ready .mapmyvisitors-map{opacity:0!important;clip-path:inset(100%)}
+#reader-map.atlas-ready .mapmyvisitors-map-container{position:relative;overflow:hidden}
+#reader-map.atlas-ready .mapmyvisitors-map-container>:not(.mapmyvisitors-visitors){opacity:0!important;pointer-events:none}
+.atlas .leaflet-tooltip{width:max-content;max-width:132px;pointer-events:none;text-align:center}
+.atlas .leaflet-popup-content{width:max-content!important;max-width:175px}
