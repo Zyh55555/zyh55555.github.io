@@ -1,32 +1,28 @@
 // Shared controls on the homepage and the web CV.
 (() => {
   'use strict';
-  const selector = document.querySelector('.theme select');
-  if (selector && window.siteTheme) {
+  const themeButton = document.querySelector('button.theme');
+  if (themeButton && window.siteTheme) {
     const {apply, sync} = window.siteTheme;
+    const root = document.documentElement;
+    const next = {auto:'light', light:'dark', dark:'auto'};
+    const label = {auto:'Auto (local time)', light:'Light', dark:'Dark'};
+    function updateLabel() {
+      const mode = root.dataset.preference;
+      const hint = label[mode] + ' · Click for ' + label[next[mode]];
+      themeButton.dataset.hint = hint;
+      themeButton.setAttribute('aria-label', 'Theme: ' + hint);
+    }
     function refresh() {
       sync();
       updateLabel();
     }
-    function updateLabel() {
-      selector.value = document.documentElement.dataset.preference;
-      selector.title = 'Theme: ' + selector.selectedOptions[0].textContent +
-        (selector.value === 'auto' ? ' · Light 07:00–19:00, dark otherwise' : '');
-    }
     refresh();
-    selector.parentElement.hidden = false;
-    const picker = selector.parentElement;
-    let tabbing = false;
-    document.addEventListener('keydown', event => { tabbing = event.key === 'Tab'; }, true);
-    document.addEventListener('pointerdown', () => {
-      tabbing = false;
-      picker.classList.remove('keyboard-focus');
-    }, true);
-    selector.addEventListener('focus', () => picker.classList.toggle('keyboard-focus', tabbing));
-    selector.addEventListener('blur', () => picker.classList.remove('keyboard-focus'));
-    selector.addEventListener('change', () => {
-      apply(selector.value);
-      try { localStorage.setItem('yz-theme',selector.value); } catch {}
+    themeButton.hidden = false;
+    themeButton.addEventListener('click', () => {
+      const mode = next[root.dataset.preference];
+      apply(mode);
+      try { localStorage.setItem('yz-theme',mode); } catch {}
       updateLabel();
     });
     window.addEventListener('storage', e => {
@@ -36,7 +32,7 @@
     window.addEventListener('focus', refresh);
     document.addEventListener('visibilitychange', refresh);
     function tick() {
-      if (!document.hidden && selector.value === 'auto') apply('auto');
+      if (!document.hidden && root.dataset.preference === 'auto') apply('auto');
       setTimeout(tick, 60000 - Date.now() % 60000);
     }
     tick();
