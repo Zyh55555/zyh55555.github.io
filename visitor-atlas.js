@@ -77,7 +77,6 @@
   info.title='Close location details';
   info.onclick=()=>{info.hidden=true};
   host.after(info);
-  map.on('click zoomstart',()=>{info.hidden=true});
   const pins=L.layerGroup().addTo(map);
   let points=[], active=false;
   function draw(){

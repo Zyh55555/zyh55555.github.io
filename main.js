@@ -111,7 +111,7 @@
         });
         const cdn='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/';
         Promise.all([load('link',cdn+'leaflet.css'),load('link','visitor-atlas.css?v=3'),
-          load('script',cdn+'leaflet.js'),load('script','https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js')]).then(()=>load('script','visitor-atlas.js?v=4'))
+          load('script',cdn+'leaflet.js'),load('script','https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js')]).then(()=>load('script','visitor-atlas.js?v=5'))
           .catch(()=>{/* Keep the original widget when the map cannot load. */});
       }
       if (location.hash === '#visitors') {
