@@ -41,6 +41,12 @@
       }
       sync();
       window.siteTheme = {apply, sync};
+      // Keep shared URLs clean after fetching the matching page revision.
+      const url = new URL(location.href);
+      if (url.searchParams.get('rev') === 'local2' && location.protocol === 'https:') {
+        url.searchParams.delete('rev');
+        history.replaceState(history.state, '', url);
+      }
     })();
   </script>
   <link rel="icon" href="images/yz.svg?v=cloister" type="image/svg+xml">
@@ -59,15 +65,15 @@
       </filter><symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2.75H6A1.75 1.75 0 0 0 4.25 4.5v15A1.75 1.75 0 0 0 6 21.25h12a1.75 1.75 0 0 0 1.75-1.75v-11L14 2.75Z"/><path d="M14 3v6h5M8 13h8M8 17h6"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.25" y="4.5" width="19.5" height="15" rx="2.5"/><path d="m3.5 6 8.5 7L20.5 6"/></symbol><symbol id="i-scholar" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1 0 9.4l5 4a7.5 7.5 0 0 1 14 0l5-4L12 1Z"/><circle stroke="none" fill="currentColor" cx="12" cy="16" r="6.1"/></symbol><symbol id="i-orcid" viewBox="0 0 24 24"><circle stroke="none" fill="currentColor" cx="12" cy="12" r="11.5"/><g stroke="white" stroke-linecap="butt" stroke-width="1.6"><path d="M7.6 9.2V18M11 7h2.5c6.6 0 6.6 10 0 10H11Z"/><circle cx="7.6" cy="6.85" r=".35" fill="white"/></g></symbol><symbol id="i-code" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.57.11.78-.25.78-.55v-2.15c-3.19.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.09 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.69 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.74 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04a4.47 4.47 0 0 1 1.18 3.08c0 4.42-2.7 5.39-5.25 5.68.41.36.78 1.05.78 2.13v3.18c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></symbol><symbol id="i-arxiv" viewBox="0 0 24 24"><path d="M4 3.5 19.8 20M19 5.1 5 20.5M7 1.5 21 16"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-7-2-10-1.5v15.6c4-1 7-.5 10 1 3-1.5 6-2 10-1V3.5C19 3 15 3 12 5Zm0 0v15"/></symbol></defs></svg>
   <header>
     <div class="container header-inner">
-      <a class="wordmark" href="index.html" aria-label="Yiheng Zhong home">YZ<span>.</span></a>
+      <a class="wordmark" href="index.html?rev=local2" aria-label="Yiheng Zhong home">YZ<span>.</span></a>
       <nav aria-label="Main" id="navigation">
-        <a href="index.html">Home</a>
-        <a href="publications.html">Publications</a>
-        <a href="experience.html" aria-current="page">Experience</a>
-        <a href="honors.html">Honors &amp; Service</a>
-        <a href="beyond.html">Beyond Research</a>
+        <a href="index.html?rev=local2">Home</a>
+        <a href="publications.html?rev=local2">Publications</a>
+        <a href="experience.html?rev=local2" aria-current="page">Experience</a>
+        <a href="honors.html?rev=local2">Honors &amp; Service</a>
+        <a href="beyond.html?rev=local2">Beyond Research</a>
       </nav>
-      <a class="cv" href="cv.html" target="_blank" rel="noopener" aria-label="Open curriculum vitae in a new tab"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg> CV</a>
+      <a class="cv" href="cv.html?rev=local2" target="_blank" rel="noopener" aria-label="Open curriculum vitae in a new tab"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg> CV</a>
       <label class="theme" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <g class="automatic"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z"/></g>
@@ -120,7 +126,7 @@
           <div class="date">Jun – Aug 2026</div>
           <div><h3>Anatomical variation in medical image segmentation</h3>
             <div class="place"><a href="https://medicine.yale.edu/profile/xiaofeng-liu/" target="_blank" rel="noopener">Prof. Xiaofeng Liu</a></div>
-            <p>I modeled how anatomy varies across patients in <a href="publications.html#hpr-sam">HPR-SAM</a> and <a href="publications.html#vcdp">VCDP</a>. In <a href="publications.html#shta">SHTA</a>, I used expert annotations to correct how the model assigns image regions to organs.</p>
+            <p>I modeled how anatomy varies across patients in <a href="publications.html?rev=local2#hpr-sam">HPR-SAM</a> and <a href="publications.html?rev=local2#vcdp">VCDP</a>. In <a href="publications.html?rev=local2#shta">SHTA</a>, I used expert annotations to correct how the model assigns image regions to organs.</p>
           </div>
         </article>
         <article>
@@ -128,28 +134,28 @@
           <div>
             <h3>Multimodal agent evaluation</h3>
             <div class="place"><a href="https://worldmemarena-mem.github.io/" target="_blank" rel="noopener">WorldMemArena</a> · <a href="https://cs.ucsb.edu/people/faculty/xin-eric-wang" target="_blank" rel="noopener">Prof. Xin Eric Wang</a></div>
-            <p>For <a href="publications.html#worldmemarena">WorldMemArena</a>, I refined benchmark questions to test what agents remember across sessions and designed figures to show how the evaluation works.</p>
+            <p>For <a href="publications.html?rev=local2#worldmemarena">WorldMemArena</a>, I refined benchmark questions to test what agents remember across sessions and designed figures to show how the evaluation works.</p>
           </div>
         </article>
         <article>
           <div class="date">Nov 2025 – Mar 2026</div>
           <div><h3>Segmentation stability</h3>
             <div class="place">Prof. Di Zhang</div>
-            <p>I co-developed <a href="publications.html#saif">SAIF</a> to measure how much segmentation results change when a user adjusts a prompt box or a threshold.</p>
+            <p>I co-developed <a href="publications.html?rev=local2#saif">SAIF</a> to measure how much segmentation results change when a user adjusts a prompt box or a threshold.</p>
           </div>
         </article>
         <article>
           <div class="date">Jun 2025 – Mar 2026</div>
           <div><h3>Learning from rare anatomical structures</h3>
             <div class="place">Prof. Jingxin Liu and <a href="https://medicine.yale.edu/profile/xiaofeng-liu/" target="_blank" rel="noopener">Prof. Xiaofeng Liu</a></div>
-            <p>In <a href="publications.html#scdl">Semantic Class Distribution Learning</a>, I designed and implemented a way to represent each class as a distribution to help models recognize underrepresented structures.</p>
+            <p>In <a href="publications.html?rev=local2#scdl">Semantic Class Distribution Learning</a>, I designed and implemented a way to represent each class as a distribution to help models recognize underrepresented structures.</p>
           </div>
         </article>
         <article>
           <div class="date">Oct 2024 – Feb 2025</div>
           <div><h3>Prompt-free organ segmentation</h3>
             <div class="place">Prof. Jionglong Su, Prof. Zongyuan Ge and Prof. Imran Razzak</div>
-            <p>For <a href="publications.html#pg-sam">PG-SAM</a>, I combined anatomical descriptions with image features and built a decoder that refines organ boundaries without manual prompts.</p>
+            <p>For <a href="publications.html?rev=local2#pg-sam">PG-SAM</a>, I combined anatomical descriptions with image features and built a decoder that refines organ boundaries without manual prompts.</p>
           </div>
         </article>
         <article id="suzhou">
@@ -175,7 +181,7 @@
           <div class="date">Jun – Sep 2024</div>
           <div><h3>CT reconstruction</h3>
             <div class="place">Prof. Jingxin Liu</div>
-            <p>I developed a two-stage network to locate and reduce <a href="publications.html#ct">metal artifacts in CT scans</a>.</p>
+            <p>I developed a two-stage network to locate and reduce <a href="publications.html?rev=local2#ct">metal artifacts in CT scans</a>.</p>
           </div>
         </article>
         <article>
@@ -190,7 +196,7 @@
           <div class="date">Dec 2023 – Mar 2024</div>
           <div><h3>Semi-supervised segmentation</h3>
             <div class="place">Prof. Jionglong Su and Prof. Zongyuan Ge</div>
-            <p>For <a href="publications.html#neighbor">Neighbor Does Matter</a>, I visualized segmentation masks and analyzed how contrastive learning worked with limited annotations.</p>
+            <p>For <a href="publications.html?rev=local2#neighbor">Neighbor Does Matter</a>, I visualized segmentation masks and analyzed how contrastive learning worked with limited annotations.</p>
           </div>
         </article>
         <article>
