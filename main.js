@@ -100,6 +100,20 @@
       }
       const stats = map.querySelector('a[href^="http://mapmyvisitors.com/"]');
       if (stats) stats.protocol = 'https:';
+      if (graphic && typeof ResizeObserver !== "undefined" && document.head) {
+        const load = (tag, url) => new Promise((resolve,reject)=>{
+          const item=document.createElement(tag);
+          if(tag==='link'){item.rel='stylesheet';item.href=url}
+          else item.src=url;
+          item.onload=resolve;
+          item.onerror=reject;
+          document.head.append(item);
+        });
+        const cdn='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/';
+        Promise.all([load('link',cdn+'leaflet.css'),load('link','visitor-atlas.css?v=1'),
+          load('script',cdn+'leaflet.js'),load('script','https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js')]).then(()=>load('script','visitor-atlas.js?v=1'))
+          .catch(()=>{/* Keep the original widget when the map cannot load. */});
+      }
       if (location.hash === '#visitors') {
         visitors.scrollIntoView({block:'start',behavior:'instant'});
       }

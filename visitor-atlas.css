@@ -1,0 +1,29 @@
+#reader-map{position:relative;isolation:isolate}
+#reader-map .atlas{position:absolute;inset:0 0 auto;visibility:hidden;z-index:0;height:clamp(210px,59vw,248px);border-radius:10px;background:#ede5d8;isolation:isolate}
+#reader-map.atlas-ready .atlas{position:relative;visibility:visible}
+#reader-map.atlas-ready .mapmyvisitors-map{position:absolute!important;visibility:hidden!important;pointer-events:none;top:0;left:0;z-index:-1}
+#reader-map.atlas-ready .mapmyvisitors-visitors{color:var(--accent)!important}
+[data-theme=dark] #reader-map.atlas-ready{filter:none;mix-blend-mode:normal}
+.atlas .leaflet-tile-pane{filter:sepia(.33) saturate(1.15) brightness(.99)}
+[data-theme=dark] .atlas .leaflet-tile-pane{filter:invert(1) sepia(.65) brightness(1.6)}
+[data-theme=dark] #reader-map .atlas{background:#302822}
+.atlas .atlas-dot{display:grid;place-items:center;background:transparent;border:0}
+.atlas-dot::before{content:'';width:9px;height:9px;border:1.5px solid #fff9ef;border-radius:50%;background:#854127;box-shadow:0 1px 3px #45251450}
+.atlas-dot.hot::before{width:13px;height:13px;background:#e99a21;box-shadow:0 0 0 4px #e99a212b}
+.atlas-dot.group{background:#854127;color:#fff;border-radius:100%;border:2px solid #fff9ef;font:600 12px var(--sans)}
+.atlas-dot.group.hot{background:#f3ad40;color:#43220c}
+.atlas-dot.group::before{display:none}
+.atlas .leaflet-control-zoom,.atlas .atlas-reset{border:none;box-shadow:0 1px 5px #52241133;border-radius:6px;overflow:hidden}
+.atlas .leaflet-control-zoom a,.atlas .atlas-reset{background:#fffaf2;color:#75391f}
+.atlas .atlas-reset{position:absolute;right:10px;top:10px;z-index:800;padding:7px 11px;font:600 12px var(--sans)}
+.atlas .leaflet-control-attribution{background:#fffaf2ed;font-size:10px}
+.atlas .leaflet-control-attribution a{color:#704c37}
+.atlas .leaflet-tooltip,.atlas .leaflet-popup-content{white-space:pre-line;max-width:196px;color:#522d1a;font:500 12px/1.45 var(--sans)}
+.atlas .leaflet-popup-content{max-height:105px;overflow:auto}
+@media(min-width:741px){#visitors{grid-template-columns:minmax(0,18rem) minmax(0,29rem)}#visitors::before{left:40%}}
+@media(max-width:740px){#reader-map{max-width:29rem}}
+#reader-map .atlas{background:var(--paper)}
+.atlas .leaflet-tile-pane{filter:grayscale(1) sepia(.32) contrast(.91)}
+[data-theme=dark] .atlas .leaflet-overlay-pane{filter:invert(1) sepia(.65) brightness(2)}
+.atlas .leaflet-control-attribution{background:var(--paper)}
+.atlas .leaflet-control-attribution a{color:var(--muted)}
