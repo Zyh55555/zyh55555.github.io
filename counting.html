@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Visit preferences | Yiheng Zhong</title>
+  <link rel="icon" href="images/yz.svg?v=cloister" type="image/svg+xml">
+  <script>
+    const hour = new Date().getHours();
+    let mode;
+    try { mode = localStorage.getItem('yz-theme'); } catch {}
+    document.documentElement.dataset.theme = ['dark', 'light'].includes(mode)
+      ? mode : (hour < 7 || hour >= 19 ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="style.css?v=cycle1">
+  <style>
+    main.settings {width:min(87%,34rem);margin:clamp(3rem,14vh,10rem) auto 3rem}
+    .settings h1 {font-size:clamp(2.35rem,7vw,3.6rem);letter-spacing:-.045em}
+    .settings p:not(.eyebrow) {color:var(--body);margin-bottom:1rem}
+    .settings .choice {margin:1.7rem 0 1.2rem;padding:1.4rem 0;border-block:1px solid var(--rule)}
+    .settings #status {color:var(--ink);font-weight:600}
+    .settings button {min-height:44px;border-radius:.45rem;background:var(--accent);color:var(--paper);font-weight:600;padding:.65rem 1rem}
+    .settings button:hover {background:var(--deep)}
+    .settings .links {display:flex;gap:1.25rem;flex-wrap:wrap}
+    .settings a {color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+    .settings #scope {font-size:.92rem;color:var(--muted);margin-bottom:1.6rem}
+  </style>
+</head>
+<body>
+  <main class="settings">
+    <p class="eyebrow">Yiheng Zhong</p>
+    <h1>Visit preferences</h1>
+    <p>Exclude this browser to keep your page views and clicks out of the site’s statistics. The visitor map will also stay off, since loading it adds a view.</p>
+    <div class="choice">
+      <noscript>Counting is off while JavaScript is disabled.</noscript>
+      <p id="status" role="status"></p>
+      <button id="toggle" type="button" hidden>Exclude this browser</button>
+    </div>
+    <p id="scope">Saved only in this browser. Repeat on other devices or after clearing site data. This settings page never counts as a visit.</p>
+    <p class="links">
+      <a href="index.html?rev=counts1">Back to homepage</a>
+      <a href="https://mapmyvisitors.com/web/1ca8y" target="_blank" rel="noopener noreferrer">View visitor map ↗</a>
+    </p>
+  </main>
+  <script>
+    (() => {
+      const key = 'yz-exclude-visits';
+      const status = document.getElementById('status');
+      const toggle = document.getElementById('toggle');
+      function update() {
+        try {
+          const excluded = localStorage.getItem(key) === '1';
+          const prior = (localStorage.getItem('readership-v2') || localStorage.getItem('readership-v1')) === 'off';
+          const privacy = navigator.doNotTrack === '1' || navigator.globalPrivacyControl || prior;
+          status.textContent = excluded ? 'This browser is excluded.'
+            : privacy ? 'Counting is off under your existing privacy settings.' : 'This browser is included in visit counts.';
+          toggle.textContent = excluded ? 'Remove exclusion' : 'Exclude this browser';
+          toggle.hidden = false;
+        } catch {
+          status.textContent = 'Storage is unavailable. Counting is off, but the preference cannot be saved.';
+          toggle.hidden = true;
+        }
+      }
+      toggle.addEventListener('click', () => {
+        try {
+          if (localStorage.getItem(key) === '1') localStorage.removeItem(key);
+          else localStorage.setItem(key, '1');
+          update();
+        } catch {
+          status.textContent = 'Could not save this preference. Check your browser’s site storage settings.';
+        }
+      });
+      addEventListener('storage', update);
+      addEventListener('pageshow', update);
+      update();
+    })();
+  </script>
+</body>
+</html>

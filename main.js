@@ -1,6 +1,18 @@
 // Shared controls on the homepage and the web CV.
 (() => {
   'use strict';
+  // Both counters check the same local preference. Never infer identity from a network.
+  window.siteCountingAllowed = function () {
+    if (location.origin !== 'https://zyh55555.github.io' ||
+        navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return false;
+    try {
+      const legacy = localStorage.getItem('readership-v2') || localStorage.getItem('readership-v1');
+      return legacy !== 'off' && localStorage.getItem('yz-exclude-visits') !== '1';
+    } catch {
+      return false;
+    }
+  };
+
   const themeButton = document.querySelector('button.theme');
   if (themeButton && window.siteTheme) {
     const {apply, sync} = window.siteTheme;
@@ -67,8 +79,7 @@
   // Load the public counter once. Theme changes must not count as new views.
   const visitors = document.getElementById('visitors');
   const map = document.getElementById('reader-map');
-  if (visitors && map && location.hostname === 'zyh55555.github.io' &&
-      navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl) {
+  if (visitors && map && window.siteCountingAllowed()) {
     const params = new URLSearchParams({
       cl: 'decdb5', w: 'a', t: 'tt', d: map.dataset.mapId, co: 'fbf7ef',
       cmo: '854127', cmn: 'e99a21', ct: '75391f'

@@ -2,11 +2,11 @@
   if(location.origin!=='https://zyh55555.github.io') return;
   const pages={'/':'Home','/index.html':'Home','/cv.html':'CV','/publications.html':'Publications','/beyond.html':'Beyond','/experience.html':'Experience','/honors.html':'Honors'};
   const page=pages[location.pathname];
-  if(!page||navigator.globalPrivacyControl||navigator.doNotTrack==="1")return;
+  // main.js runs first (both scripts defer). If unavailable, do not record.
+  const allowed = () => window.siteCountingAllowed?.() === true;
+  if(!page || !allowed()) return;
   try {
-    const declined=(localStorage.getItem('readership-v2')||localStorage.getItem('readership-v1'))==='off';
     for(const k of ['readership-v1-session','readership-v2-session'])localStorage.removeItem(k);
-    if(declined)return;
   }catch{return}
   const note=document.createElement('p');
   note.style.cssText='text-align:center;font:12px/1.6 system-ui;color:var(--muted);margin:14px 5%';
@@ -24,6 +24,8 @@
     }catch{return 'Direct / unknown'}
   }
   function send(data){
+    // A different tab can change the setting after this page has loaded.
+    if (!allowed()) return;
     fetch('https://yiheng-readership.johnzhongjohn.workers.dev/count',{method:'POST',credentials:'omit',keepalive:true,referrerPolicy:'no-referrer',body:JSON.stringify(data)}).catch(()=>{});
   }
   send({page,source:source()});
