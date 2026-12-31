@@ -93,6 +93,8 @@
           "beyond",
           "beyond-title",
           "music",
+          "cb-basement",
+          "soundcheck",
           "clumsy",
           "celn",
           "d3022",
@@ -105,7 +107,7 @@
         for (const [page, ids] of Object.entries(pages)) {
           if (!ids.includes(id)) continue;
           const query = new URLSearchParams(location.search);
-          query.set('rev', 'pdf1');
+          query.set('rev', page === 'beyond' ? 'soundcheck' : 'pdf1');
           location.replace(page+'.html?'+query+(id === page ? '' : '#'+id));
           break;
         }
@@ -143,7 +145,7 @@
         <a href="publications.html?rev=pdf1">Publications</a>
         <a href="experience.html?rev=pdf1">Experience</a>
         <a href="honors.html?rev=pdf1">Honors &amp; Service</a>
-        <a href="beyond.html?rev=pdf1">Beyond Research</a>
+        <a href="beyond.html?rev=soundcheck">Beyond Research</a>
       </nav>
       <a class="cv" href="Yiheng_Zhong_CV.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="Open CV (PDF) in a new tab"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg> CV</a>
       <button type="button" class="theme" aria-label="Change color theme" hidden>

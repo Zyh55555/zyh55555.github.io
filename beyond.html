@@ -43,7 +43,7 @@
       window.siteTheme = {apply, sync};
       // Keep shared URLs clean after fetching the matching page revision.
       const url = new URL(location.href);
-      if (['counts1', 'pdf1'].includes(url.searchParams.get('rev')) && location.protocol === 'https:') {
+      if (['counts1', 'pdf1', 'soundcheck'].includes(url.searchParams.get('rev')) && location.protocol === 'https:') {
         url.searchParams.delete('rev');
         history.replaceState(history.state, '', url);
       }
@@ -51,6 +51,24 @@
   </script>
   <link rel="icon" href="images/yz.svg?v=cloister" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=cycle1">
+  <style>
+    #soundcheck {
+      grid-template-columns: minmax(12rem, 18rem) minmax(0, 38rem);
+      justify-content: center;
+      gap: clamp(2rem, 5vw, 4.5rem);
+    }
+    #soundcheck figure {width:clamp(11rem,16vw,12.75rem);justify-self:center;padding:.65rem}
+    #soundcheck figcaption {font-size:1rem;margin:.62rem 0 .05rem}
+    #soundcheck .eyebrow {margin:0 0 .84rem;letter-spacing:.1em}
+    #soundcheck .other-side {display:inline-block;margin-top:1.25rem}
+    #figure-viewer:not(.cb-view):has(img[src$="cb-showcase.jpg"]) {width:min(94vw,40rem)}
+    #figure-viewer:not(.cb-view) #figure-canvas.zoomed img[src$="cb-showcase.jpg"] {width:683px;margin:auto}
+    @media (max-width:740px) {
+      #soundcheck {grid-template-columns:minmax(0,1fr);gap:1.5rem}
+      #soundcheck figure {width:9.25rem;padding:.5rem}
+      #soundcheck .story-text {width:min(100%,40rem);margin:auto}
+    }
+  </style>
   <script defer src="main.js?v=counts1"></script>
   <script defer src="readership.js?v=5"></script>
 </head>
@@ -67,7 +85,7 @@
         <a href="publications.html?rev=pdf1">Publications</a>
         <a href="experience.html?rev=pdf1">Experience</a>
         <a href="honors.html?rev=pdf1">Honors &amp; Service</a>
-        <a href="beyond.html?rev=pdf1" aria-current="page">Beyond Research</a>
+        <a href="beyond.html?rev=soundcheck" aria-current="page">Beyond Research</a>
       </nav>
       <a class="cv" href="Yiheng_Zhong_CV.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="Open CV (PDF) in a new tab"><svg class="icon i-file" aria-hidden="true"><use href="#i-file"/></svg> CV</a>
       <button type="button" class="theme" aria-label="Change color theme" hidden>
@@ -155,12 +173,28 @@
             <h2 id="cb-title">CB Basement <span lang="zh-Hans">CB地下室</span></h2>
             <p>At XJTLU, bands from <a href="https://engage.xjtlu.edu.cn/en/club/78" target="_blank" rel="noopener">SS Music Studio</a> rehearsed on Level G of the Central Building (CB), home to our library. To find CB Basement, though, you had to take the passage between the North and South campuses.</p>
             <p>Runyu Wu<span lang="zh-Hans">（吴润宇）</span>, whom we called <span lang="zh-Hans">硬</span>, opened a little shop there and turned it into a shared creative space. I spent some of my happiest days there, making music and art, studying, or just hanging out with friends.</p>
-            <p>I joined a band called <em>Nihilism Lab</em><span lang="zh-Hans">（虚无实验室）</span> on saxophone. Our second gig was a theatre showcase put on by <a href="https://engage.xjtlu.edu.cn/zh/club/171" target="_blank" rel="noopener">MOVIE@XJTLU</a>, our campus film club.</p>
-            <p>That’s where I met my partner. She was the club’s vice president at the time.</p>
+            <p>I also joined <em>Nihilism Lab</em><span lang="zh-Hans">（虚无实验室）</span> as the band’s saxophonist.</p>
             <button class="gallery-toggle" id="cb-open" type="button" aria-haspopup="dialog" aria-controls="figure-viewer" hidden>
               <span class="gallery-stack" aria-hidden="true"><i></i><i></i><i></i></span>
               <span>Photos &amp; posters (20)</span><span aria-hidden="true">→</span>
             </button>
+          </div>
+        </article>
+        <article id="soundcheck" aria-labelledby="soundcheck-title">
+          <figure>
+            <button type="button" class="cover snapshot" aria-label="Enlarge the poster for 盛放" aria-haspopup="dialog" aria-controls="figure-viewer" data-caption="盛放 · XJTLU Film Society · April 16, 2023">
+              <img src="images/cb-showcase.jpg" width="683" height="1707" loading="lazy" alt="Pink poster for 盛放, the XJTLU Film Society’s stage show in FB155, with SS Music Studio on the program">
+            </button>
+            <figcaption lang="zh-Hans">《盛放》</figcaption>
+          </figure>
+          <div class="story-text">
+            <div class="eyebrow"><time datetime="2023-04-16">April 16, 2023</time> · FB155</div>
+            <h2 id="soundcheck-title">How I met Qianxu</h2>
+            <p>The first song I ever played for my partner isn’t on this poster.</p>
+            <p>Nihilism Lab’s second gig was <span lang="zh-Hans">《盛放》</span>, a stage show put on by the <a href="https://engage.xjtlu.edu.cn/zh/club/171" target="_blank" rel="noopener">XJTLU Film Society</a>. Just before soundcheck, <a href="https://chenqianxu058-netizen.github.io/" target="_blank" rel="noopener">Qianxu Chen</a>, then the society’s vice president, ran up to me and asked, “Could you play <em>GG Bond</em>?”</p>
+            <p>I nodded. When soundcheck started, the first thing I played on my sax was <em>GG Bond</em>.</p>
+            <p>Qianxu and I met properly later, at Hong Gongguan<span lang="zh-Hans">（红公馆）</span> in Nanjing’s Laomendong<span lang="zh-Hans">（老门东）</span> neighborhood.</p>
+            <a class="other-side" href="https://chenqianxu058-netizen.github.io/beyond.html#soundcheck" target="_blank" rel="noopener">Read Qianxu’s side of the story <span aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article id="celn">
