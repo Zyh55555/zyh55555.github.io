@@ -1,6 +1,6 @@
 (()=>{
   if(location.origin!=='https://zyh55555.github.io') return;
-  const pages={'/':'Home','/index.html':'Home','/cv.html':'CV','/publications.html':'Publications','/beyond.html':'Beyond','/experience.html':'Experience','/honors.html':'Honors'};
+  const pages={'/':'Home','/index.html':'Home','/publications.html':'Publications','/beyond.html':'Beyond','/experience.html':'Experience','/honors.html':'Honors'};
   const page=pages[location.pathname];
   // main.js runs first (both scripts defer). If unavailable, do not record.
   const allowed = () => window.siteCountingAllowed?.() === true;
@@ -38,6 +38,6 @@
       const action=el.matches('.cover')?'Figure':el.hostname==='github.com'?'Code':el.hostname==='arxiv.org'?'arXiv':'Paper';
       send({action,paper});
     }else if(el.hostname==='scholar.google.com')send({action:'Scholar'});
-    else if(el.pathname==='/cv.html'&&el.target==='_blank')send({action:'CV link'});
+    else if(el.pathname==='/Yiheng_Zhong_CV.pdf'&&el.target==='_blank')send({action:'CV link'});
   },true);
 })();
